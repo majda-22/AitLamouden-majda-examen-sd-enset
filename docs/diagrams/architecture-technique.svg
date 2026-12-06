@@ -1,0 +1,259 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 880" width="1400" height="880" font-family="Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arrow-dark" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="arrow-dashed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+    </marker>
+    <marker id="arrow-indigo" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#4f46e5"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1d4ed8"/>
+    </marker>
+    <marker id="arrow-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#ea580c"/>
+    </marker>
+    <filter id="shadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.12"/>
+    </filter>
+    <linearGradient id="axonGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#2563eb"/>
+      <stop offset="100%" stop-color="#1e40af"/>
+    </linearGradient>
+    <linearGradient id="kafkaGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0369a1"/>
+      <stop offset="100%" stop-color="#0c4a6e"/>
+    </linearGradient>
+    <linearGradient id="dbGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#1e40af"/>
+      <stop offset="50%" stop-color="#3b82f6"/>
+      <stop offset="100%" stop-color="#1e40af"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1400" height="880" fill="#ffffff"/>
+
+  <!-- Title -->
+  <text x="700" y="38" text-anchor="middle" font-size="22" font-weight="700" fill="#0f172a">Architecture Technique — Système Distribué CQRS / Event Sourcing</text>
+  <text x="700" y="60" text-anchor="middle" font-size="13" fill="#64748b">Spring Cloud • Axon Framework &amp; Server • Apache Kafka &amp; Streams • MySQL • Keycloak • Angular</text>
+
+  <!-- ==================== LAYER 1: FRONTEND & SECURITY ==================== -->
+  <!-- Frontend Angular -->
+  <rect x="270" y="84" width="440" height="58" rx="8" fill="#2e7d32" filter="url(#shadow)"/>
+  <text x="490" y="109" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff">Frontend Angular</text>
+  <text x="490" y="129" text-anchor="middle" font-size="12" fill="#dcfce7">Interface Utilisateur SPA (Port 4200)</text>
+
+  <!-- Keycloak -->
+  <rect x="870" y="84" width="320" height="58" rx="8" fill="#4338ca" filter="url(#shadow)"/>
+  <text x="1030" y="109" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff">Keycloak IAM</text>
+  <text x="1030" y="129" text-anchor="middle" font-size="12" fill="#e0e7ff">OAuth2 / OIDC • Tokens JWT (Port 8080)</text>
+
+  <!-- Frontend <-> Keycloak -->
+  <line x1="710" y1="113" x2="862" y2="113" stroke="#4f46e5" stroke-width="2" marker-start="url(#arrow-indigo)" marker-end="url(#arrow-indigo)"/>
+  <rect x="745" y="96" width="84" height="18" rx="4" fill="#ffffff"/>
+  <text x="787" y="109" text-anchor="middle" font-size="11" font-weight="600" fill="#4338ca">OIDC / Login</text>
+
+  <!-- ==================== LAYER 2: SPRING CLOUD INFRASTRUCTURE ==================== -->
+  <!-- Config Service -->
+  <rect x="160" y="190" width="260" height="62" rx="6" fill="#1e293b" filter="url(#shadow)"/>
+  <text x="290" y="216" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">Config Service</text>
+  <text x="290" y="236" text-anchor="middle" font-size="12" fill="#cbd5e1">Configuration Centralisée (Port 9999)</text>
+
+  <!-- API Gateway -->
+  <rect x="520" y="190" width="300" height="62" rx="6" fill="#1e293b" filter="url(#shadow)"/>
+  <text x="670" y="216" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">API Gateway</text>
+  <text x="670" y="236" text-anchor="middle" font-size="12" fill="#cbd5e1">Routage • Load Balancing • JWT (Port 8888)</text>
+
+  <!-- Eureka Discovery -->
+  <rect x="920" y="190" width="270" height="62" rx="6" fill="#1e293b" filter="url(#shadow)"/>
+  <text x="1055" y="216" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">Eureka Discovery</text>
+  <text x="1055" y="236" text-anchor="middle" font-size="12" fill="#cbd5e1">Annuaire de Services (Port 8761)</text>
+
+  <!-- Frontend -> Gateway -->
+  <path d="M 490 142 L 490 166 L 640 166 L 640 183" fill="none" stroke="#334155" stroke-width="2.2" marker-end="url(#arrow-dark)"/>
+  <rect x="515" y="155" width="102" height="18" rx="4" fill="#ffffff"/>
+  <text x="566" y="168" text-anchor="middle" font-size="11" font-weight="600" fill="#334155">HTTPS + Bearer JWT</text>
+
+  <!-- Keycloak -> Gateway (JWT JWK) -->
+  <path d="M 1030 142 L 1030 166 L 730 166 L 730 183" fill="none" stroke="#4f46e5" stroke-width="1.8" stroke-dasharray="5,4" marker-end="url(#arrow-indigo)"/>
+  <rect x="832" y="155" width="110" height="18" rx="4" fill="#ffffff"/>
+  <text x="887" y="168" text-anchor="middle" font-size="11" font-weight="600" fill="#4338ca">JWK / Validation JWT</text>
+
+  <!-- Gateway <-> Config / Eureka -->
+  <line x1="520" y1="221" x2="428" y2="221" stroke="#64748b" stroke-width="1.8" stroke-dasharray="5,4" marker-end="url(#arrow-dashed)"/>
+  <line x1="820" y1="221" x2="912" y2="221" stroke="#64748b" stroke-width="1.8" stroke-dasharray="5,4" marker-end="url(#arrow-dashed)"/>
+
+  <!-- Routing Bus from Gateway to 4 Services -->
+  <line x1="670" y1="252" x2="670" y2="288" stroke="#334155" stroke-width="2.2"/>
+  <line x1="203" y1="288" x2="1196" y2="288" stroke="#334155" stroke-width="2.2"/>
+  <line x1="203" y1="288" x2="203" y2="313" stroke="#334155" stroke-width="2.2" marker-end="url(#arrow-dark)"/>
+  <line x1="534" y1="288" x2="534" y2="313" stroke="#334155" stroke-width="2.2" marker-end="url(#arrow-dark)"/>
+  <line x1="865" y1="288" x2="865" y2="313" stroke="#334155" stroke-width="2.2" marker-end="url(#arrow-dark)"/>
+  <line x1="1196" y1="288" x2="1196" y2="313" stroke="#334155" stroke-width="2.2" marker-end="url(#arrow-dark)"/>
+
+  <!-- Config & Eureka dashed bus to services -->
+  <line x1="290" y1="252" x2="290" y2="274" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4,4"/>
+  <line x1="1055" y1="252" x2="1055" y2="274" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4,4"/>
+  <line x1="230" y1="274" x2="1165" y2="274" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4,4"/>
+  <line x1="230" y1="274" x2="230" y2="313" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4,4" marker-end="url(#arrow-dashed)"/>
+  <line x1="561" y1="274" x2="561" y2="313" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4,4" marker-end="url(#arrow-dashed)"/>
+  <line x1="892" y1="274" x2="892" y2="313" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4,4" marker-end="url(#arrow-dashed)"/>
+  <line x1="1165" y1="274" x2="1165" y2="313" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4,4" marker-end="url(#arrow-dashed)"/>
+
+  <!-- ==================== LAYER 3: MICROSERVICES ==================== -->
+  <!-- 1. Customer-Service -->
+  <g filter="url(#shadow)">
+    <rect x="61" y="320" width="285" height="145" rx="8" fill="#f8fafc" stroke="#2563eb" stroke-width="2"/>
+    <path d="M 61 328 Q 61 320 69 320 L 338 320 Q 346 320 346 328 L 346 356 L 61 356 Z" fill="#2563eb"/>
+    <text x="203" y="343" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">Customer-Service (8081)</text>
+    <rect x="76" y="370" width="120" height="50" rx="5" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
+    <text x="136" y="391" text-anchor="middle" font-size="12" font-weight="700" fill="#1e40af">Command</text>
+    <text x="136" y="408" text-anchor="middle" font-size="10.5" fill="#475569">CustomerAggregate</text>
+    <rect x="211" y="370" width="120" height="50" rx="5" fill="#f0fdf4" stroke="#22c55e" stroke-width="1.5"/>
+    <text x="271" y="391" text-anchor="middle" font-size="12" font-weight="700" fill="#166534">Query</text>
+    <text x="271" y="408" text-anchor="middle" font-size="10.5" fill="#475569">Projections • REST</text>
+    <text x="203" y="448" text-anchor="middle" font-size="11" font-weight="600" fill="#64748b">CQRS + Event Sourcing (Axon)</text>
+  </g>
+
+  <!-- 2. Inventory-Service -->
+  <g filter="url(#shadow)">
+    <rect x="392" y="320" width="285" height="145" rx="8" fill="#f8fafc" stroke="#d97706" stroke-width="2"/>
+    <path d="M 392 328 Q 392 320 400 320 L 669 320 Q 677 320 677 328 L 677 356 L 392 356 Z" fill="#d97706"/>
+    <text x="534" y="343" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">Inventory-Service (8082)</text>
+    <rect x="407" y="370" width="120" height="50" rx="5" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.5"/>
+    <text x="467" y="391" text-anchor="middle" font-size="12" font-weight="700" fill="#92400e">Command</text>
+    <text x="467" y="408" text-anchor="middle" font-size="10.5" fill="#475569">Product / Category</text>
+    <rect x="542" y="370" width="120" height="50" rx="5" fill="#f0fdf4" stroke="#22c55e" stroke-width="1.5"/>
+    <text x="602" y="391" text-anchor="middle" font-size="12" font-weight="700" fill="#166534">Query</text>
+    <text x="602" y="408" text-anchor="middle" font-size="10.5" fill="#475569">Projections • REST</text>
+    <text x="534" y="448" text-anchor="middle" font-size="11" font-weight="600" fill="#64748b">CQRS + Event Sourcing (Axon)</text>
+  </g>
+
+  <!-- 3. Order-Service -->
+  <g filter="url(#shadow)">
+    <rect x="723" y="320" width="285" height="145" rx="8" fill="#f8fafc" stroke="#16a34a" stroke-width="2"/>
+    <path d="M 723 328 Q 723 320 731 320 L 1000 320 Q 1008 320 1008 328 L 1008 356 L 723 356 Z" fill="#16a34a"/>
+    <text x="865" y="343" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">Order-Service (8083)</text>
+    <rect x="738" y="370" width="120" height="50" rx="5" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
+    <text x="798" y="391" text-anchor="middle" font-size="12" font-weight="700" fill="#1e40af">Command</text>
+    <text x="798" y="408" text-anchor="middle" font-size="10.5" fill="#475569">OrderAggregate</text>
+    <rect x="873" y="370" width="120" height="50" rx="5" fill="#f0fdf4" stroke="#22c55e" stroke-width="1.5"/>
+    <text x="933" y="391" text-anchor="middle" font-size="12" font-weight="700" fill="#166534">Query</text>
+    <text x="933" y="408" text-anchor="middle" font-size="10.5" fill="#475569">Orders • OrderLines</text>
+    <text x="865" y="448" text-anchor="middle" font-size="11" font-weight="600" fill="#64748b">CQRS + Event Sourcing + Producer</text>
+  </g>
+
+  <!-- 4. Analytics-Service -->
+  <g filter="url(#shadow)">
+    <rect x="1054" y="320" width="285" height="145" rx="8" fill="#f8fafc" stroke="#7c3aed" stroke-width="2"/>
+    <path d="M 1054 328 Q 1054 320 1062 320 L 1331 320 Q 1339 320 1339 328 L 1339 356 L 1054 356 Z" fill="#7c3aed"/>
+    <text x="1196" y="343" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">Analytics-Service (8084)</text>
+    <rect x="1072" y="369" width="249" height="40" rx="5" fill="#f5f3ff" stroke="#8b5cf6" stroke-width="1.5"/>
+    <text x="1196" y="387" text-anchor="middle" font-size="12" font-weight="700" fill="#5b21b6">Kafka Streams Topology</text>
+    <text x="1196" y="402" text-anchor="middle" font-size="10.5" fill="#475569">Fenêtre temporelle 5s (Count &amp; Total)</text>
+    <rect x="1072" y="416" width="249" height="36" rx="5" fill="#ecfeff" stroke="#06b6d4" stroke-width="1.5"/>
+    <text x="1196" y="438" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0e7490">State Store + SSE (/analytics)</text>
+  </g>
+
+  <!-- ==================== MYSQL DATABASES (CQRS READ MODELS) ==================== -->
+  <!-- Customer DB -->
+  <line x1="250" y1="465" x2="250" y2="496" stroke="#334155" stroke-width="2" marker-end="url(#arrow-dark)"/>
+  <g filter="url(#shadow)">
+    <path d="M 138 510 L 138 552 A 65 11 0 0 0 268 552 L 268 510 Z" fill="url(#dbGrad)"/>
+    <ellipse cx="203" cy="510" rx="65" ry="11" fill="#60a5fa" stroke="#1e40af" stroke-width="1.2"/>
+    <text x="203" y="537" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff">MySQL</text>
+    <text x="203" y="553" text-anchor="middle" font-size="11" fill="#dbeafe">customer_db</text>
+  </g>
+
+  <!-- Inventory DB -->
+  <line x1="581" y1="465" x2="581" y2="496" stroke="#334155" stroke-width="2" marker-end="url(#arrow-dark)"/>
+  <g filter="url(#shadow)">
+    <path d="M 469 510 L 469 552 A 65 11 0 0 0 599 552 L 599 510 Z" fill="url(#dbGrad)"/>
+    <ellipse cx="534" cy="510" rx="65" ry="11" fill="#60a5fa" stroke="#1e40af" stroke-width="1.2"/>
+    <text x="534" y="537" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff">MySQL</text>
+    <text x="534" y="553" text-anchor="middle" font-size="11" fill="#dbeafe">inventory_db</text>
+  </g>
+
+  <!-- Order DB -->
+  <line x1="912" y1="465" x2="912" y2="496" stroke="#334155" stroke-width="2" marker-end="url(#arrow-dark)"/>
+  <g filter="url(#shadow)">
+    <path d="M 800 510 L 800 552 A 65 11 0 0 0 930 552 L 930 510 Z" fill="url(#dbGrad)"/>
+    <ellipse cx="865" cy="510" rx="65" ry="11" fill="#60a5fa" stroke="#1e40af" stroke-width="1.2"/>
+    <text x="865" y="537" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff">MySQL</text>
+    <text x="865" y="553" text-anchor="middle" font-size="11" fill="#dbeafe">order_db</text>
+  </g>
+
+  <!-- ==================== LAYER 4: EVENT INFRASTRUCTURE ==================== -->
+  <!-- Axon Server (Horizontal Cylinder) -->
+  <g filter="url(#shadow)">
+    <rect x="61" y="636" width="790" height="96" rx="22" fill="url(#axonGrad)"/>
+    <ellipse cx="83" cy="684" rx="22" ry="48" fill="#3b82f6" stroke="#1d4ed8" stroke-width="1.5"/>
+    <text x="466" y="676" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">Axon Server (HTTP 8024 • gRPC 8124)</text>
+    <text x="466" y="702" text-anchor="middle" font-size="13" fill="#dbeafe">Command Bus  •  Event Bus  •  Event Store</text>
+  </g>
+
+  <!-- Apache Kafka Broker (Horizontal Cylinder) -->
+  <g filter="url(#shadow)">
+    <rect x="915" y="636" width="424" height="96" rx="22" fill="url(#kafkaGrad)"/>
+    <ellipse cx="937" cy="684" rx="22" ry="48" fill="#0284c7" stroke="#0c4a6e" stroke-width="1.5"/>
+    <text x="1136" y="676" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">Apache Kafka Broker (9092)</text>
+    <text x="1136" y="702" text-anchor="middle" font-size="13" fill="#e0f2fe">Topic : orders-topic (Événements Commandes)</text>
+  </g>
+
+  <!-- Axon Connections (avoiding DB cylinders cleanly on the left edge of each card) -->
+  <line x1="98" y1="473" x2="98" y2="628" stroke="#1d4ed8" stroke-width="2.2" marker-start="url(#arrow-blue)" marker-end="url(#arrow-blue)"/>
+  <line x1="429" y1="473" x2="429" y2="628" stroke="#1d4ed8" stroke-width="2.2" marker-start="url(#arrow-blue)" marker-end="url(#arrow-blue)"/>
+  <line x1="760" y1="473" x2="760" y2="628" stroke="#1d4ed8" stroke-width="2.2" marker-start="url(#arrow-blue)" marker-end="url(#arrow-blue)"/>
+
+  <rect x="64" y="582" width="68" height="18" rx="4" fill="#eff6ff"/>
+  <text x="98" y="595" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1d4ed8">gRPC CQRS</text>
+  <rect x="395" y="582" width="68" height="18" rx="4" fill="#eff6ff"/>
+  <text x="429" y="595" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1d4ed8">gRPC CQRS</text>
+  <rect x="726" y="582" width="68" height="18" rx="4" fill="#eff6ff"/>
+  <text x="760" y="595" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1d4ed8">gRPC CQRS</text>
+
+  <!-- Kafka Connections: Order -> Kafka -> Analytics -->
+  <line x1="974" y1="465" x2="974" y2="628" stroke="#ea580c" stroke-width="2.4" marker-end="url(#arrow-orange)"/>
+  <rect x="936" y="582" width="76" height="18" rx="4" fill="#fff7ed"/>
+  <text x="974" y="595" text-anchor="middle" font-size="10.5" font-weight="600" fill="#c2410c">Publish Event</text>
+
+  <line x1="1196" y1="636" x2="1196" y2="473" stroke="#ea580c" stroke-width="2.4" marker-end="url(#arrow-orange)"/>
+  <rect x="1142" y="544" width="108" height="18" rx="4" fill="#fff7ed"/>
+  <text x="1196" y="557" text-anchor="middle" font-size="10.5" font-weight="600" fill="#c2410c">Kafka Streams (5s)</text>
+
+  <!-- ==================== LEGEND ==================== -->
+  <rect x="61" y="772" width="1278" height="72" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="86" y="800" font-size="12" font-weight="700" fill="#334155">Légende :</text>
+
+  <!-- Item 1 -->
+  <line x1="170" y1="796" x2="220" y2="796" stroke="#334155" stroke-width="2.2" marker-end="url(#arrow-dark)"/>
+  <text x="230" y="800" font-size="12" fill="#475569">REST / SSE (Synchrone)</text>
+
+  <!-- Item 2 -->
+  <line x1="420" y1="796" x2="470" y2="796" stroke="#64748b" stroke-width="1.8" stroke-dasharray="5,4" marker-end="url(#arrow-dashed)"/>
+  <text x="480" y="800" font-size="12" fill="#475569">Eureka Discovery / Config</text>
+
+  <!-- Item 3 -->
+  <line x1="690" y1="796" x2="740" y2="796" stroke="#1d4ed8" stroke-width="2.2" marker-start="url(#arrow-blue)" marker-end="url(#arrow-blue)"/>
+  <text x="750" y="800" font-size="12" fill="#475569">Axon gRPC (Commands &amp; Events)</text>
+
+  <!-- Item 4 -->
+  <line x1="1010" y1="796" x2="1060" y2="796" stroke="#ea580c" stroke-width="2.4" marker-end="url(#arrow-orange)"/>
+  <text x="1070" y="800" font-size="12" fill="#475569">Flux Kafka (orders-topic)</text>
+
+  <!-- Second line of legend -->
+  <line x1="170" y1="825" x2="220" y2="825" stroke="#4f46e5" stroke-width="2" stroke-dasharray="5,4" marker-end="url(#arrow-indigo)"/>
+  <text x="230" y="829" font-size="12" fill="#475569">OAuth2 / OIDC &amp; JWK (Keycloak)</text>
+
+  <rect x="480" y="815" width="22" height="16" rx="4" fill="#2563eb"/>
+  <text x="510" y="829" font-size="12" fill="#475569">Base de lecture MySQL (Read Model CQRS)</text>
+
+  <rect x="820" y="815" width="22" height="16" rx="3" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.2"/>
+  <text x="850" y="829" font-size="12" fill="#475569">Côté Command (Écriture)</text>
+
+  <rect x="1050" y="815" width="22" height="16" rx="3" fill="#f0fdf4" stroke="#22c55e" stroke-width="1.2"/>
+  <text x="1080" y="829" font-size="12" fill="#475569">Côté Query (Lecture)</text>
+</svg>
