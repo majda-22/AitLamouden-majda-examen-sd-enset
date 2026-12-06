@@ -19,7 +19,7 @@
 ## Sommaire & Avancement
 
 - [x] **1. Architecture technique du projet**
-- [ ] **2. Diagramme de classes global du projet**
+- [x] **2. Diagramme de classes global du projet**
 - [ ] **3. Déploiement d'Axon Server et Apache Kafka Broker**
 - [ ] **4. Micro-service `customer-service`**
 - [ ] **5. Micro-service `inventory-service`**
@@ -55,3 +55,25 @@ L'application repose sur une architecture distribuée orientée événements com
 | **Analytics-Service** | Agrégation temps réel sur fenêtre de 5 s et flux SSE (`/analytics`) | Spring Cloud Stream, Kafka Streams | `8084` |
 | **Axon Server** | Bus de commandes, bus d'événements et Event Store distribué | Axon Server | `8024` (HTTP) / `8124` (gRPC) |
 | **Apache Kafka** | Broker de messages pour le streaming analytique (`orders-topic`) | Apache Kafka | `9092` |
+
+---
+
+## 2. Diagramme de classes global du projet
+
+Chaque micro-service encapsule son propre domaine (*Bounded Context*). Les relations intra-service sont modélisées par des associations/compositions UML classiques, tandis que les liens inter-services reposent uniquement sur des références logiques par identifiant (`customerId`, `productId`) afin de préserver l'indépendance des bases de données.
+
+![Diagramme de classes global](docs/diagrams/diagramme-classes.png)
+
+*Figure 2 — Diagramme de classes global du modèle métier ([source éditable SVG](docs/diagrams/diagramme-classes.svg)).*
+
+### Dictionnaire du modèle métier
+
+| Micro-service | Entité / Énumération | Attributs / Valeurs clés | Relations |
+| :--- | :--- | :--- | :--- |
+| **`customer-service`** | `Customer` | `id`, `name`, `address`, `email`, `phone` | Référencé par `Order.customerId` |
+| **`inventory-service`** | `Category` | `id`, `name`, `description` | `1` — `*` `Product` |
+| **`inventory-service`** | `Product` | `id`, `name`, `price`, `quantity`, `state` | Appartient à `Category` ; utilise `ProductState` |
+| **`inventory-service`** | `ProductState` | `DISPONIBLE`, `RUPTURE`, `PRODUCTION`, `ABANDON` | Énumération d'état produit |
+| **`order-service`** | `Order` | `id`, `orderDate`, `deliveryDate`, `deliveryAddress`, `status`, `customerId` | `1` ◆— `1..*` `OrderLine` ; `«ref ID»` → `Customer` |
+| **`order-service`** | `OrderLine` | `id`, `productId`, `quantity`, `unitPrice`, `discount` | Appartient à `Order` ; `«ref ID»` → `Product` |
+| **`order-service`** | `OrderStatus` | `CREE`, `ACTIVEE`, `ABANDONNEE`, `EN_PREPARATION`, `EXPEDIEE`, `LIVREE` | Énumération de cycle de vie commande |
