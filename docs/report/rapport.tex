@@ -1,0 +1,96 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{DejaVu Sans}
+\usepackage[provide=*,french]{babel}
+\usepackage{graphicx,tikz,tabularx,array,xcolor,hyperref,fancyhdr}
+\definecolor{navy}{HTML}{334FA0}
+\definecolor{green}{HTML}{60A53E}
+\definecolor{orange}{HTML}{D86C35}
+\definecolor{ink}{HTML}{26324B}
+\hypersetup{colorlinks=true,urlcolor=navy,linkcolor=navy,
+  pdftitle={Examen Systèmes Distribués Agentiques},pdfauthor={Majda Ait Lamoden}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\renewcommand{\arraystretch}{1.35}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Examen Systèmes Distribués Agentiques}
+\fancyfoot[L]{\small Majda Ait Lamoden · BDCC}
+\fancyfoot[R]{\thepage}
+\setlength{\headheight}{15pt}
+\newcommand{\evidence}[3]{%
+  \textbf{#1}\par
+  \IfFileExists{docs/screenshots/#2}{%
+    \begin{center}\includegraphics[width=\linewidth,height=43mm,keepaspectratio]{docs/screenshots/#2}\end{center}
+  }{%
+    \begin{center}\fcolorbox{navy}{navy!4}{\parbox[c][31mm][c]{0.93\linewidth}{\centering
+      \textcolor{navy}{\textbf{CAPTURE MANUELLE À INSÉRER}}\\[3mm]
+      {\small\texttt{\detokenize{#2}}}\\[2mm]
+      {\small Aucune capture fournie.}}}\end{center}
+  }%
+  {\small #3}\par\medskip
+}
+\begin{document}
+\begin{titlepage}
+\color{ink}
+\vspace*{12mm}
+{\large ENSET\hfill Rapport de POC}\par
+\vspace{12mm}
+{\color{navy}\rule{\linewidth}{2pt}}
+\vspace{9mm}
+{\Huge\bfseries Examen Systèmes\\[3mm] Distribués Agentiques\par}
+\vspace{10mm}
+{\Large Gestion bancaire\\[2mm] Bénéficiaires · Virements · Assistant MCP\par}
+\vspace{18mm}
+\begin{tabular}{@{}ll}
+\textbf{Étudiante} & Majda Ait Lamoden\\
+\textbf{Filière} & BDCC\\
+\textbf{Enseignant} & Pr. Mohamed YOUSSFI\\
+\textbf{Durée de l’épreuve} & 3 heures
+\end{tabular}
+\vfill
+\fcolorbox{navy}{navy!5}{\parbox{0.93\linewidth}{
+\textbf{Livraison intermédiaire — Question 1}\\[2mm]
+Socle Maven validé. Formalités externes à compléter.\\
+Les captures de preuve restent à fournir manuellement.}}\par
+\vspace{10mm}
+{\small Spring Boot · Spring Cloud · Axon Framework / Server\\
+Technologies prévues par le sujet ; services à développer aux étapes suivantes.}
+\end{titlepage}
+
+\section*{1. Préparation et consignes à respecter}
+\textbf{Résultat local.} Un parent Maven et six modules JAR, avec répertoires Java et ressources. Aucun service exécutable n’est encore implémenté.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,every node/.style={font=\scriptsize,align=center}]
+\node[fill=navy,text=white,rounded corners,minimum width=7cm,minimum height=1cm] (parent) at (0,0) {examen-sd-agentiques\\Parent Maven · packaging pom};
+\foreach \x/\label/\col in {-5.7/beneficiary/green,-3.42/transfer/green,-1.14/chat-bot/green,1.14/discovery/orange,3.42/gateway/orange,5.7/config/orange}{
+  \node[fill=\col,text=white,rounded corners,minimum width=2.1cm,minimum height=.9cm] (m) at (\x,-1.9) {\label\\service};
+  \draw[navy] (parent.south) -- (0,-.9) -- (\x,-.9) -- (m.north);
+}
+\end{tikzpicture}
+\end{center}
+{\footnotesize Liens d’agrégation Maven, sans représentation des communications réseau.\\
+Source éditable : \texttt{docs/diagrams/q1-modules.svg}.}
+
+\subsection*{Vérification réelle}
+\texttt{mvn -o -B validate} : \textbf{BUILD SUCCESS}, sept projets en \textbf{SUCCESS}. Exécution avec Java 17 et Maven 3.9.16. Le journal est conservé dans \texttt{docs/verification/q1-maven-validate.txt}.
+
+Cette vérification contrôle les POM et le réacteur. Elle ne constitue ni une compilation ni un test métier. Le chemin Maven propre à cet environnement figure dans le README.
+
+\subsection*{Formalités et remise}
+{\small
+\begin{tabularx}{\linewidth}{@{}>{\bfseries}p{35mm}X@{}}
+Dépôt GitHub & \href{https://github.com/majda-22/AitLamouden-majda-examen-sd-enset}{AitLamouden-majda-examen-sd-enset} existe ;\\
+\end{tabularx}}
+
+\subsection*{Suite du travail, sur accord explicite}
+Q2 Architecture et UML → Q3 Bénéficiaires → Q4 Virements → Q5 MCP → Q6 Services techniques → Q7 Interface web → Q8 DevOps → Q9 Sécurité.
+
+
+\newpage
+\section*{Preuves à compléter manuellement}
+\evidence{1 · Validation du projet Maven}{q1-maven-validation.png}{Afficher la commande, les sept statuts SUCCESS et BUILD SUCCESS dans le terminal. Cette preuve porte uniquement sur la validation Maven.}
+
+\end{document}

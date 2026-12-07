@@ -1,0 +1,8 @@
+Constat lors de la préparation de la question 1, le 7 décembre 2026.
+Source : métadonnées du dépôt obtenues par le connecteur GitHub.
+Dépôt : majda-22/AitLamouden-majda-examen-sd-enset
+Visibilité observée : public.
+Droits de la connexion : pull=true, push=false, admin=false.
+Aucune modification de visibilité, aucun commit, aucun push effectué.
+La commande locale gh auth status signale une authentification invalide.
+Le Google Sheet n'a pas été fourni et n'a pas été rempli.

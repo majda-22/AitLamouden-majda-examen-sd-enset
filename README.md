@@ -1,79 +1,93 @@
-# Examen Systèmes Distribués
+# Examen Systèmes Distribués Agentiques
 
----
+**Majda Ait Lamoden · BDCC**
 
-<div align="center">
+Pr. Mohamed YOUSSFI · Durée : 3 h
 
-### Rapport de Projet — Architecture Microservices, Event Sourcing & CQRS
+[Rapport PDF](docs/report/rapport.pdf) · [Guide des captures](docs/GUIDE_CAPTURES.md) · [Source du rapport](docs/report/rapport.tex)
 
-| | |
-| :--- | :--- |
-| **Étudiant** | Amine Edarkaoui |
-| **Filière** | II-BDCC 3 |
-| **Stack technique** | Spring Boot / Spring Cloud • Axon Framework & Server • Apache Kafka & Streams • MySQL • Keycloak • Angular • Docker |
+## Avancement
 
-</div>
+| Question | Livrable | État |
+| --- | --- | --- |
+| 1 | Préparation, dépôt, projet Maven et rapport | Socle local vérifié ; formalités externes à compléter |
+| 2 | Architecture technique et diagramme de classes global | À traiter après accord |
+| 3 | Bénéficiaires : CQRS, Event Sourcing, validation du RIB | À traiter |
+| 4 | Virements : règles métier, CQRS et transitions d’état | À traiter |
+| 5 | Assistant conversationnel connecté par MCP | À traiter |
+| 6 | Discovery, Gateway réactive et Config | À traiter |
+| 7 | Interface web React ou Angular | À traiter |
+| 8 | Docker, Compose et pipeline DevOps | À traiter |
+| 9 | Proposition de sécurité | À traiter |
 
----
+## 1. Préparation et consignes à respecter
 
-## Sommaire & Avancement
+### Projet Maven
 
-- [x] **1. Architecture technique du projet**
-- [x] **2. Diagramme de classes global du projet**
-- [ ] **3. Déploiement d'Axon Server et Apache Kafka Broker**
-- [ ] **4. Micro-service `customer-service`**
-- [ ] **5. Micro-service `inventory-service`**
-- [ ] **6. Micro-service `order-service`**
-- [ ] **7. Services techniques Spring Cloud (`discovery`, `config`, `gateway`)**
-- [ ] **8. Micro-service `analytics-service` (Kafka Streams — fenêtre de 5s)**
-- [ ] **9. Application Frontend Angular**
-- [ ] **10. Sécurisation OAuth2 / OIDC avec Keycloak**
-- [ ] **11. Orchestration Docker (`docker-compose.yml`)**
+![Organisation des modules Maven](docs/diagrams/q1-modules.svg)
 
----
+*Un parent Maven et six modules JAR. Les modules sont des squelettes ; aucune application Spring Boot n’est encore implémentée.*
 
-## 1. Architecture technique du projet
+Java 17 est disponible. Depuis `output/`, avec Maven installé :
 
-L'application repose sur une architecture distribuée orientée événements combinant **CQRS** (*Command Query Responsibility Segregation*) et **Event Sourcing** via **Axon Framework / Axon Server**, complétée par **Apache Kafka** et **Kafka Streams** pour le traitement analytique en temps réel. Chaque micro-service métier est découplé en deux parties indépendantes (`Command` et `Query`) avec sa propre base de lecture **MySQL**.
+```bash
+mvn -o -B validate
+```
 
-![Architecture technique du projet](docs/diagrams/architecture-technique.png)
+Dans cet environnement, Maven est disponible hors du PATH :
 
-*Figure 1 — Architecture technique globale du système distribué ([source éditable SVG](docs/diagrams/architecture-technique.svg)).*
+```bash
+/home/majdaal/.m2/wrapper/dists/apache-maven-3.9.16/56ba1f9f/bin/mvn -o -B validate
+```
 
-### Composants et ports réseau
+**Résultat obtenu :** `BUILD SUCCESS`, parent et six modules `SUCCESS`. [Journal réel](docs/verification/q1-maven-validate.txt). Cette commande valide les POM et le réacteur ; elle ne compile pas de code et ne teste pas de services.
 
-| Composant | Rôle principal | Technologie | Port(s) |
-| :--- | :--- | :--- | :--- |
-| **Frontend** | Interface SPA client & tableau de bord temps réel | Angular | `4200` |
-| **Keycloak IAM** | Authentification OAuth2 / OIDC et émission de JWT | Keycloak | `8080` |
-| **API Gateway** | Point d'entrée unique, routage dynamique, validation JWT | Spring Cloud Gateway | `8888` |
-| **Discovery Service** | Enregistrement et découverte dynamique des services | Netflix Eureka Server | `8761` |
-| **Config Service** | Gestion centralisée des configurations | Spring Cloud Config | `9999` |
-| **Customer-Service** | Gestion des clients (`Command` / `Query` + `customer_db`) | Spring Boot, Axon, MySQL | `8081` |
-| **Inventory-Service** | Gestion des catégories et produits (`Command` / `Query` + `inventory_db`) | Spring Boot, Axon, MySQL | `8082` |
-| **Order-Service** | Gestion des commandes (`Command` / `Query` + `order_db`) & producteur Kafka | Spring Boot, Axon, MySQL, Kafka | `8083` |
-| **Analytics-Service** | Agrégation temps réel sur fenêtre de 5 s et flux SSE (`/analytics`) | Spring Cloud Stream, Kafka Streams | `8084` |
-| **Axon Server** | Bus de commandes, bus d'événements et Event Store distribué | Axon Server | `8024` (HTTP) / `8124` (gRPC) |
-| **Apache Kafka** | Broker de messages pour le streaming analytique (`orders-topic`) | Apache Kafka | `9092` |
+### Formalités et remise
 
----
+| Consigne | Situation réelle / action restante |
+| --- | --- |
+| Dépôt GitHub privé | [Dépôt fourni](https://github.com/majda-22/AitLamouden-majda-examen-sd-enset) existant, observé public. Le rendre privé pendant l’épreuve. La connexion disponible n’a pas les droits de modification ; `gh` local doit être reconnecté. |
+| Google Sheet | Lien non fourni ; inscription non effectuée. |
+| Commits toutes les 15 min | À effectuer manuellement, sur les changements réalisés. Aucun commit automatique. |
+| Rapport PDF avec captures | PDF initial généré ; emplacements réservés, captures à fournir manuellement. |
+| Fin d’épreuve | Rendre le dépôt public, vérifier son contenu et remettre code source + PDF dans Classroom. Remise non effectuée. |
 
-## 2. Diagramme de classes global du projet
+Message de commit proposé :
 
-Chaque micro-service encapsule son propre domaine (*Bounded Context*). Les relations intra-service sont modélisées par des associations/compositions UML classiques, tandis que les liens inter-services reposent uniquement sur des références logiques par identifiant (`customerId`, `productId`) afin de préserver l'indépendance des bases de données.
+```text
+chore(q1): préparer les six modules Maven et le rapport initial
+```
 
-![Diagramme de classes global](docs/diagrams/diagramme-classes.png)
+Le dépôt Git local préexistant est conservé, sans nouveau commit ni modification de son historique. Les suppressions de ses anciens diagrammes étaient présentes avant cette intervention.
 
-*Figure 2 — Diagramme de classes global du modèle métier ([source éditable SVG](docs/diagrams/diagramme-classes.svg)).*
+### Emplacements des captures — aucune capture fournie
 
-### Dictionnaire du modèle métier
+**Capture 1 — Validation Maven à insérer.** Le réacteur et `BUILD SUCCESS` doivent être visibles.
 
-| Micro-service | Entité / Énumération | Attributs / Valeurs clés | Relations |
-| :--- | :--- | :--- | :--- |
-| **`customer-service`** | `Customer` | `id`, `name`, `address`, `email`, `phone` | Référencé par `Order.customerId` |
-| **`inventory-service`** | `Category` | `id`, `name`, `description` | `1` — `*` `Product` |
-| **`inventory-service`** | `Product` | `id`, `name`, `price`, `quantity`, `state` | Appartient à `Category` ; utilise `ProductState` |
-| **`inventory-service`** | `ProductState` | `DISPONIBLE`, `RUPTURE`, `PRODUCTION`, `ABANDON` | Énumération d'état produit |
-| **`order-service`** | `Order` | `id`, `orderDate`, `deliveryDate`, `deliveryAddress`, `status`, `customerId` | `1` ◆— `1..*` `OrderLine` ; `«ref ID»` → `Customer` |
-| **`order-service`** | `OrderLine` | `id`, `productId`, `quantity`, `unitPrice`, `discount` | Appartient à `Order` ; `«ref ID»` → `Product` |
-| **`order-service`** | `OrderStatus` | `CREE`, `ACTIVEE`, `ABANDONNEE`, `EN_PREPARATION`, `EXPEDIEE`, `LIVREE` | Énumération de cycle de vie commande |
+<!-- Décommenter uniquement après avoir fourni la capture réelle :
+![Validation Maven du projet](docs/screenshots/q1-maven-validation.png)
+-->
+
+**Capture 2 — Dépôt privé à insérer après correction de sa visibilité.**
+
+<!-- Décommenter uniquement après avoir fourni la capture réelle :
+![Dépôt GitHub privé](docs/screenshots/q1-github-prive.png)
+-->
+
+**Capture 3 — Inscription Google Sheet à insérer après réception du lien et inscription.**
+
+<!-- Décommenter uniquement après avoir fourni la capture réelle :
+![Inscription au Google Sheet](docs/screenshots/q1-google-sheet.png)
+-->
+
+Suivre le [guide détaillé](docs/GUIDE_CAPTURES.md) pour capturer, nommer et insérer les images, puis régénérer le PDF. Le rapport reste incomplet tant que ces preuves ne sont pas fournies.
+
+## Régénérer le rapport
+
+Depuis `output/`, avec XeLaTeX installé :
+
+```bash
+xelatex -interaction=nonstopmode -halt-on-error -output-directory=docs/report docs/report/rapport.tex
+```
+
+Les images présentes sous les noms attendus sont automatiquement intégrées au PDF. Le README s’actualise en retirant les commentaires autour des images correspondantes.
