@@ -1,0 +1,27 @@
+\documentclass[tikz,border=5mm]{standalone}
+\usepackage{fontspec}
+\setmainfont{DejaVu Sans}
+\usetikzlibrary{arrows.meta}
+\definecolor{navy}{HTML}{334FA0}
+\definecolor{green}{HTML}{60A53E}
+\definecolor{orange}{HTML}{D86C35}
+\begin{document}
+\begin{tikzpicture}[font=\small,
+  state/.style={draw=navy,fill=navy!6,rounded corners,minimum width=4cm,minimum height=1.1cm,align=center},
+  flow/.style={-{Stealth},thick,draw=navy}]
+\node[font=\Large\bfseries,text=navy] at (3,8) {Virements : transitions d’état autorisées};
+\node[state] (pending) at (0,4) {\textbf{PENDING}\\État initial};
+\node[state,draw=green,fill=green!15] (executed) at (7,6) {\textbf{EXECUTED}\\Terminal};
+\node[state,draw=orange,fill=orange!12] (rejected) at (7,4) {\textbf{REJECTED}\\Terminal};
+\node[state] (canceled) at (7,2) {\textbf{CANCELED}\\Terminal};
+\fill[navy] (-4,4) circle (.1);
+\draw[flow] (-4,4) -- node[above,font=\footnotesize]{création} (pending);
+\draw[flow] (pending) -- (executed);
+\draw[flow] (pending) -- (rejected);
+\draw[flow] (pending) -- (canceled);
+\node[align=center,text=orange!80!black] at (3,.1) {Toute autre transition, y compris vers le même état : HTTP 409.\\Aucun nouvel événement n’est émis en cas de refus.};
+\node[align=center,text=navy,font=\footnotesize] at (3,-1.4) {Création : montant > 100 DH et solde simulé de 10 000 DH suffisant.\\
+TransferCreatedEvent fixe PENDING ; TransferStatusChangedEvent applique l’état terminal.\\
+Les règles sont portées par l’agrégat rechargé depuis l’Event Store.};
+\end{tikzpicture}
+\end{document}

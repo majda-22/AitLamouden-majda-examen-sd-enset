@@ -1,0 +1,87 @@
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.5.0)
+
+2026-12-07T10:30:45.215Z  INFO 57874 --- [transfer-service] [           main] ma.enset.transfer.TransferApplication    : Starting TransferApplication v1.0.0-SNAPSHOT using Java 17.0.21.1 with PID 57874 (/home/majdaal/Downloads/mock-exam/output/transfer-service/target/transfer-service-1.0.0-SNAPSHOT.jar started by majdaal in /home/majdaal/Downloads/mock-exam/output)
+2026-12-07T10:30:45.219Z  INFO 57874 --- [transfer-service] [           main] ma.enset.transfer.TransferApplication    : No active profile set, falling back to 1 default profile: "default"
+2026-12-07T10:30:45.430Z  WARN 57874 --- [transfer-service] [           main] o.s.c.annotation.AnnotationTypeMapping   : Support for convention-based annotation attribute overrides is deprecated and will be removed in Spring Framework 7.0. Please annotate the following attributes in @org.axonframework.spring.stereotype.Aggregate with appropriate @AliasFor declarations: [type]
+2026-12-07T10:30:45.440Z  WARN 57874 --- [transfer-service] [           main] o.s.c.annotation.AnnotationTypeMapping   : Support for convention-based annotation attribute overrides is deprecated and will be removed in Spring Framework 7.0. Please annotate the following attributes in @org.axonframework.eventsourcing.EventSourcingHandler with appropriate @AliasFor declarations: [payloadType]
+2026-12-07T10:30:45.442Z  WARN 57874 --- [transfer-service] [           main] o.s.c.annotation.AnnotationTypeMapping   : Support for convention-based annotation attribute overrides is deprecated and will be removed in Spring Framework 7.0. Please annotate the following attributes in @org.axonframework.eventsourcing.EventSourcingHandler with appropriate @AliasFor declarations: [payloadType]
+2026-12-07T10:30:45.446Z  WARN 57874 --- [transfer-service] [           main] o.s.c.annotation.AnnotationTypeMapping   : Support for convention-based annotation attribute overrides is deprecated and will be removed in Spring Framework 7.0. Please annotate the following attributes in @org.axonframework.commandhandling.CommandHandler with appropriate @AliasFor declarations: [payloadType]
+2026-12-07T10:30:45.469Z  WARN 57874 --- [transfer-service] [           main] o.s.c.annotation.AnnotationTypeMapping   : Support for convention-based annotation attribute overrides is deprecated and will be removed in Spring Framework 7.0. Please annotate the following attributes in @org.axonframework.eventhandling.EventHandler with appropriate @AliasFor declarations: [payloadType]
+2026-12-07T10:30:47.350Z  INFO 57874 --- [transfer-service] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-07T10:30:47.960Z  INFO 57874 --- [transfer-service] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 566 ms. Found 1 JPA repository interface.
+2026-12-07T10:30:49.302Z  WARN 57874 --- [transfer-service] [           main] trationDelegate$BeanPostProcessorChecker : Bean 'org.springframework.ai.mcp.server.common.autoconfigure.annotations.McpServerAnnotationScannerAutoConfiguration' of type [org.springframework.ai.mcp.server.common.autoconfigure.annotations.McpServerAnnotationScannerAutoConfiguration] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying). Is this bean getting eagerly injected/applied to a currently created BeanPostProcessor [serverAnnotatedMethodBeanPostProcessor]? Check the corresponding BeanPostProcessor declaration and its dependencies/advisors. If this bean does not have to be post-processed, declare it with ROLE_INFRASTRUCTURE.
+2026-12-07T10:30:49.305Z  WARN 57874 --- [transfer-service] [           main] trationDelegate$BeanPostProcessorChecker : Bean 'serverAnnotatedBeanRegistry' of type [org.springframework.ai.mcp.server.common.autoconfigure.annotations.McpServerAnnotationScannerAutoConfiguration$ServerMcpAnnotatedBeans] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying). Is this bean getting eagerly injected/applied to a currently created BeanPostProcessor [serverAnnotatedMethodBeanPostProcessor]? Check the corresponding BeanPostProcessor declaration and its dependencies/advisors. If this bean does not have to be post-processed, declare it with ROLE_INFRASTRUCTURE.
+2026-12-07T10:30:49.330Z  WARN 57874 --- [transfer-service] [           main] trationDelegate$BeanPostProcessorChecker : Bean 'spring.ai.mcp.server.annotation-scanner-org.springframework.ai.mcp.server.common.autoconfigure.annotations.McpServerAnnotationScannerProperties' of type [org.springframework.ai.mcp.server.common.autoconfigure.annotations.McpServerAnnotationScannerProperties] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying). Is this bean getting eagerly injected/applied to a currently created BeanPostProcessor [serverAnnotatedMethodBeanPostProcessor]? Check the corresponding BeanPostProcessor declaration and its dependencies/advisors. If this bean does not have to be post-processed, declare it with ROLE_INFRASTRUCTURE.
+2026-12-07T10:30:49.698Z  INFO 57874 --- [transfer-service] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 19082 (http)
+2026-12-07T10:30:49.717Z  INFO 57874 --- [transfer-service] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-07T10:30:49.717Z  INFO 57874 --- [transfer-service] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.41]
+2026-12-07T10:30:49.765Z  INFO 57874 --- [transfer-service] [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-12-07T10:30:49.767Z  INFO 57874 --- [transfer-service] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 4464 ms
+2026-12-07T10:30:50.145Z  INFO 57874 --- [transfer-service] [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-12-07T10:30:50.267Z  INFO 57874 --- [transfer-service] [           main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.6.15.Final
+2026-12-07T10:30:50.353Z  INFO 57874 --- [transfer-service] [           main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-12-07T10:30:50.902Z  INFO 57874 --- [transfer-service] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-07T10:30:50.951Z  INFO 57874 --- [transfer-service] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-07T10:30:51.247Z  INFO 57874 --- [transfer-service] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection conn0: url=jdbc:h2:file:/home/majdaal/Downloads/mock-exam/output/.runtime/q5-verification-zwn6lqrf/transfer user=SA
+2026-12-07T10:30:51.249Z  INFO 57874 --- [transfer-service] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-07T10:30:51.312Z  INFO 57874 --- [transfer-service] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-1)']
+	Database driver: undefined/unknown
+	Database version: 2.3.232
+	Autocommit mode: undefined/unknown
+	Isolation level: undefined/unknown
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-07T10:30:52.517Z  INFO 57874 --- [transfer-service] [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-07T10:30:52.574Z  INFO 57874 --- [transfer-service] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-07T10:30:53.049Z  INFO 57874 --- [transfer-service] [           main] o.a.config.AxonIQConsoleModule           : 
+################################################################################################
+## You have not configured AxonIQ Console. AxonIQ Console provides out-of-the box monitoring  ##
+## and management capabilities for your Axon Application, starting with it is free.           ##
+## Visit https://console.axoniq.io for more information!                                      ##
+## Suppress this message by setting system property disable-axoniq-console-message to true.   ##
+################################################################################################
+
+2026-12-07T10:30:54.718Z  WARN 57874 --- [transfer-service] [           main] o.s.m.provider.tool.SyncMcpToolProvider  : No tool methods found in the provided tool objects: []
+2026-12-07T10:30:54.749Z  INFO 57874 --- [transfer-service] [           main] o.s.a.m.s.c.a.McpServerAutoConfiguration : Enable tools capabilities, notification: true
+2026-12-07T10:30:54.751Z  INFO 57874 --- [transfer-service] [           main] o.s.a.m.s.c.a.McpServerAutoConfiguration : Registered tools: 2
+2026-12-07T10:30:55.065Z  INFO 57874 --- [transfer-service] [           main] o.s.b.a.h2.H2ConsoleAutoConfiguration    : H2 console available at '/h2-console'. Database available at 'jdbc:h2:file:/home/majdaal/Downloads/mock-exam/output/.runtime/q5-verification-zwn6lqrf/transfer'
+2026-12-07T10:30:55.807Z  INFO 57874 --- [transfer-service] [           main] i.a.a.c.impl.AxonServerManagedChannel    : Requesting connection details from localhost:8124
+2026-12-07T10:30:56.190Z  INFO 57874 --- [transfer-service] [           main] i.a.a.c.impl.AxonServerManagedChannel    : Successfully connected to localhost:8124
+2026-12-07T10:30:56.217Z  INFO 57874 --- [transfer-service] [           main] i.a.a.connector.impl.ControlChannelImpl  : Connected instruction stream for context 'default'. Sending client identification
+2026-12-07T10:30:56.243Z  INFO 57874 --- [transfer-service] [           main] i.a.a.c.command.impl.CommandChannelImpl  : CommandChannel for context 'default' connected, 0 command handlers registered
+2026-12-07T10:30:56.247Z  INFO 57874 --- [transfer-service] [           main] i.a.a.c.command.impl.CommandChannelImpl  : Registered handler for command 'ma.enset.transfer.common.CreateTransferCommand' in context 'default'
+2026-12-07T10:30:56.265Z  INFO 57874 --- [transfer-service] [           main] i.a.a.c.command.impl.CommandChannelImpl  : Registered handler for command 'ma.enset.transfer.common.ChangeTransferStatusCommand' in context 'default'
+2026-12-07T10:30:56.313Z  INFO 57874 --- [transfer-service] [           main] i.a.a.c.query.impl.QueryChannelImpl      : QueryChannel for context 'default' connected, 0 registrations resubscribed
+2026-12-07T10:30:56.324Z  INFO 57874 --- [transfer-service] [           main] i.a.a.c.query.impl.QueryChannelImpl      : Registered handler for query 'ma.enset.transfer.query.TransferQueries$ById : ma.enset.transfer.query.Transfer' in context 'default'
+2026-12-07T10:30:56.326Z  INFO 57874 --- [transfer-service] [           main] i.a.a.c.query.impl.QueryChannelImpl      : Registered handler for query 'ma.enset.transfer.query.TransferQueries$All : ma.enset.transfer.query.TransferQueries$AllResult' in context 'default'
+2026-12-07T10:30:56.573Z  INFO 57874 --- [transfer-service] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 19082 (http) with context path '/'
+2026-12-07T10:30:56.595Z  INFO 57874 --- [transfer-service] [           main] ma.enset.transfer.TransferApplication    : Started TransferApplication in 12.349 seconds (process running for 13.285)
+2026-12-07T10:30:56.905Z  INFO 57874 --- [transfer-service] [io-19082-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-07T10:30:56.905Z  INFO 57874 --- [transfer-service] [io-19082-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-12-07T10:30:56.910Z  INFO 57874 --- [transfer-service] [io-19082-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 4 ms
+2026-12-07T10:30:56.974Z  INFO 57874 --- [transfer-service] [or[transfers]-0] o.a.e.TrackingEventProcessor             : Worker assigned to segment Segment[0/0] for processing
+2026-12-07T10:30:57.013Z  INFO 57874 --- [transfer-service] [or[transfers]-0] o.a.e.TrackingEventProcessor             : Using current Thread for last segment worker: TrackingSegmentWorker{processor=transfers, segment=Segment[0/0]}
+2026-12-07T10:30:57.035Z  INFO 57874 --- [transfer-service] [or[transfers]-0] o.a.e.TrackingEventProcessor             : Fetched token: ReplayToken{currentToken=null, tokenAtReset=IndexTrackingToken{globalIndex=13}, context=null} for segment: Segment[0/0]
+2026-12-07T10:30:57.689Z  INFO 57874 --- [transfer-service] [io-19082-exec-2] i.m.server.McpAsyncServer                : Client initialize request - Protocol: 2025-03-26, Capabilities: ClientCapabilities[experimental=null, roots=null, sampling=null, elicitation=null], Info: Implementation[name=q5-verification, title=null, version=1.0]
+2026-12-07T10:31:01.516Z  INFO 57874 --- [transfer-service] [o-19082-exec-10] i.m.server.McpAsyncServer                : Client initialize request - Protocol: 2025-06-18, Capabilities: ClientCapabilities[experimental=null, roots=null, sampling=null, elicitation=null], Info: Implementation[name=bank-chatbot - transfers, title=transfers, version=1.0.0]
+2026-12-07T10:31:06.865Z  INFO 57874 --- [transfer-service] [io-19082-exec-8] i.m.server.McpAsyncServer                : Client initialize request - Protocol: 2025-06-18, Capabilities: ClientCapabilities[experimental=null, roots=null, sampling=null, elicitation=null], Info: Implementation[name=bank-chatbot - transfers, title=transfers, version=1.0.0]
+2026-12-07T10:31:09.345Z  INFO 57874 --- [transfer-service] [ionShutdownHook] o.s.b.w.e.tomcat.GracefulShutdown        : Commencing graceful shutdown. Waiting for active requests to complete
+2026-12-07T10:31:09.348Z  INFO 57874 --- [transfer-service] [tomcat-shutdown] o.s.b.w.e.tomcat.GracefulShutdown        : Graceful shutdown complete
+2026-12-07T10:31:09.350Z  INFO 57874 --- [transfer-service] [ionShutdownHook] o.a.e.TrackingEventProcessor             : Shutdown state set for Processor 'transfers'.
+2026-12-07T10:31:09.351Z  INFO 57874 --- [transfer-service] [ionShutdownHook] o.a.e.TrackingEventProcessor             : Processor 'transfers' awaiting termination...
+2026-12-07T10:31:09.481Z  INFO 57874 --- [transfer-service] [or[transfers]-0] o.a.e.TrackingEventProcessor             : Released claim
+2026-12-07T10:31:09.483Z  INFO 57874 --- [transfer-service] [or[transfers]-0] o.a.e.TrackingEventProcessor             : Worker for segment Segment[0/0] stopped.
+2026-12-07T10:31:09.496Z  INFO 57874 --- [transfer-service] [ionShutdownHook] i.a.a.c.command.impl.CommandChannelImpl  : Deregistered handler for command 'ma.enset.transfer.common.CreateTransferCommand' in context 'default'
+2026-12-07T10:31:09.498Z  INFO 57874 --- [transfer-service] [ionShutdownHook] i.a.a.c.command.impl.CommandChannelImpl  : Deregistered handler for command 'ma.enset.transfer.common.ChangeTransferStatusCommand' in context 'default'
+2026-12-07T10:31:10.257Z  INFO 57874 --- [transfer-service] [ionShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-12-07T10:31:10.265Z  INFO 57874 --- [transfer-service] [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2026-12-07T10:31:10.342Z  INFO 57874 --- [transfer-service] [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.

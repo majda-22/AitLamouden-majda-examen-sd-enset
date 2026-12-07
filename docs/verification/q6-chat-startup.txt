@@ -1,0 +1,109 @@
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.5.0)
+
+2026-12-07T10:53:45.857Z  INFO 63172 --- [chat-bot-service] [           main] ma.enset.chatbot.ChatBotApplication      : Starting ChatBotApplication v1.0.0-SNAPSHOT using Java 17.0.21.1 with PID 63172 (/home/majdaal/Downloads/mock-exam/output/chat-bot-service/target/chat-bot-service-1.0.0-SNAPSHOT.jar started by majdaal in /home/majdaal/Downloads/mock-exam/output)
+2026-12-07T10:53:45.860Z  INFO 63172 --- [chat-bot-service] [           main] ma.enset.chatbot.ChatBotApplication      : No active profile set, falling back to 1 default profile: "default"
+2026-12-07T10:53:45.946Z  INFO 63172 --- [chat-bot-service] [           main] o.s.c.c.c.ConfigServerConfigDataLoader   : Fetching config from server at : http://127.0.0.1:19999
+2026-12-07T10:53:45.947Z  INFO 63172 --- [chat-bot-service] [           main] o.s.c.c.c.ConfigServerConfigDataLoader   : Located environment: name=chat-bot-service, profiles=[default], label=null, version=null, state=null
+2026-12-07T10:53:47.620Z  INFO 63172 --- [chat-bot-service] [           main] o.s.cloud.context.scope.GenericScope     : BeanFactory id=7c6a4cae-2e2a-3ffd-b7dd-990480fbd54c
+2026-12-07T10:53:48.343Z  INFO 63172 --- [chat-bot-service] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 20083 (http)
+2026-12-07T10:53:48.360Z  INFO 63172 --- [chat-bot-service] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-07T10:53:48.360Z  INFO 63172 --- [chat-bot-service] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.41]
+2026-12-07T10:53:48.403Z  INFO 63172 --- [chat-bot-service] [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-12-07T10:53:48.406Z  INFO 63172 --- [chat-bot-service] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 2454 ms
+2026-12-07T10:53:49.559Z  INFO 63172 --- [chat-bot-service] [ient-1-Worker-0] i.m.client.LifecycleInitializer          : Server response with Protocol: 2025-06-18, Capabilities: ServerCapabilities[completions=null, experimental=null, logging=LoggingCapabilities[], prompts=null, resources=null, tools=ToolCapabilities[listChanged=true]], Info: Implementation[name=beneficiary-service, title=null, version=1.0.0] and Instructions null
+2026-12-07T10:53:49.653Z  INFO 63172 --- [chat-bot-service] [ient-2-Worker-0] i.m.client.LifecycleInitializer          : Server response with Protocol: 2025-06-18, Capabilities: ServerCapabilities[completions=null, experimental=null, logging=LoggingCapabilities[], prompts=null, resources=null, tools=ToolCapabilities[listChanged=true]], Info: Implementation[name=transfer-service, title=null, version=1.0.0] and Instructions null
+2026-12-07T10:53:50.371Z  INFO 63172 --- [chat-bot-service] [           main] DiscoveryClientOptionalArgsConfiguration : Eureka HTTP Client uses RestTemplate.
+2026-12-07T10:53:50.440Z  WARN 63172 --- [chat-bot-service] [           main] iguration$LoadBalancerCaffeineWarnLogger : Spring Cloud LoadBalancer is currently working with the default cache. While this cache implementation is useful for development and tests, it's recommended to use Caffeine cache in production.You can switch to using Caffeine cache, by adding it and org.springframework.cache.caffeine.CaffeineCacheManager to the classpath.
+2026-12-07T10:53:50.448Z  INFO 63172 --- [chat-bot-service] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 2 endpoints beneath base path '/actuator'
+2026-12-07T10:53:50.473Z  WARN 63172 --- [chat-bot-service] [           main] o.s.m.p.s.SyncMcpSamplingProvider        : No sampling methods found
+2026-12-07T10:53:50.475Z  WARN 63172 --- [chat-bot-service] [           main] o.s.m.p.e.SyncMcpElicitationProvider     : No elicitation methods found
+2026-12-07T10:53:50.528Z  INFO 63172 --- [chat-bot-service] [           main] o.s.c.n.eureka.InstanceInfoFactory       : Setting initial instance status as: STARTING
+2026-12-07T10:53:50.571Z  INFO 63172 --- [chat-bot-service] [           main] com.netflix.discovery.DiscoveryClient    : Initializing Eureka in region us-east-1
+2026-12-07T10:53:50.577Z  INFO 63172 --- [chat-bot-service] [           main] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-12-07T10:53:50.595Z  INFO 63172 --- [chat-bot-service] [           main] com.netflix.discovery.DiscoveryClient    : Disable delta property : false
+2026-12-07T10:53:50.595Z  INFO 63172 --- [chat-bot-service] [           main] com.netflix.discovery.DiscoveryClient    : Single vip registry refresh property : null
+2026-12-07T10:53:50.595Z  INFO 63172 --- [chat-bot-service] [           main] com.netflix.discovery.DiscoveryClient    : Force full registry fetch : false
+2026-12-07T10:53:50.595Z  INFO 63172 --- [chat-bot-service] [           main] com.netflix.discovery.DiscoveryClient    : Application is null : false
+2026-12-07T10:53:50.595Z  INFO 63172 --- [chat-bot-service] [           main] com.netflix.discovery.DiscoveryClient    : Registered Applications size is zero : true
+2026-12-07T10:53:50.595Z  INFO 63172 --- [chat-bot-service] [           main] com.netflix.discovery.DiscoveryClient    : Application version is -1: true
+2026-12-07T10:53:50.595Z  INFO 63172 --- [chat-bot-service] [           main] com.netflix.discovery.DiscoveryClient    : Getting all instance registry info from the eureka server
+2026-12-07T10:53:50.995Z  INFO 63172 --- [chat-bot-service] [           main] com.netflix.discovery.DiscoveryClient    : The response status is 200
+2026-12-07T10:53:50.998Z  INFO 63172 --- [chat-bot-service] [           main] com.netflix.discovery.DiscoveryClient    : Starting heartbeat executor: renew interval is: 30
+2026-12-07T10:53:51.002Z  INFO 63172 --- [chat-bot-service] [           main] c.n.discovery.InstanceInfoReplicator     : InstanceInfoReplicator onDemand update allowed rate per min is 4
+2026-12-07T10:53:51.005Z  INFO 63172 --- [chat-bot-service] [           main] com.netflix.discovery.DiscoveryClient    : Discovery Client initialized at timestamp 1796640831004 with initial instances count: 3
+2026-12-07T10:53:51.008Z  INFO 63172 --- [chat-bot-service] [           main] o.s.c.n.e.s.EurekaServiceRegistry        : Registering application CHAT-BOT-SERVICE with eureka with status UP
+2026-12-07T10:53:51.009Z  INFO 63172 --- [chat-bot-service] [           main] com.netflix.discovery.DiscoveryClient    : Saw local status change event StatusChangeEvent [timestamp=1796640831009, current=UP, previous=STARTING]
+2026-12-07T10:53:51.013Z  INFO 63172 --- [chat-bot-service] [foReplicator-%d] com.netflix.discovery.DiscoveryClient    : DiscoveryClient_CHAT-BOT-SERVICE/chat-bot-service:20083: registering service...
+2026-12-07T10:53:51.025Z  INFO 63172 --- [chat-bot-service] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 20083 (http) with context path '/'
+2026-12-07T10:53:51.027Z  INFO 63172 --- [chat-bot-service] [           main] .s.c.n.e.s.EurekaAutoServiceRegistration : Updating port to 20083
+2026-12-07T10:53:51.064Z  INFO 63172 --- [chat-bot-service] [foReplicator-%d] com.netflix.discovery.DiscoveryClient    : DiscoveryClient_CHAT-BOT-SERVICE/chat-bot-service:20083 - registration status: 204
+2026-12-07T10:53:51.081Z  INFO 63172 --- [chat-bot-service] [           main] ma.enset.chatbot.ChatBotApplication      : Started ChatBotApplication in 7.068 seconds (process running for 7.776)
+2026-12-07T10:53:51.365Z  INFO 63172 --- [chat-bot-service] [io-20083-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-07T10:53:51.366Z  INFO 63172 --- [chat-bot-service] [io-20083-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-12-07T10:53:51.368Z  INFO 63172 --- [chat-bot-service] [io-20083-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 2 ms
+2026-12-07T10:54:12.267Z  WARN 63172 --- [chat-bot-service] [       Thread-9] i.m.client.LifecycleInitializer          : Handling exception
+
+java.net.ConnectException: null
+	at java.net.http/jdk.internal.net.http.common.Utils.toConnectException(Utils.java:1107) ~[java.net.http:na]
+	at java.net.http/jdk.internal.net.http.PlainHttpConnection.connectAsync(PlainHttpConnection.java:203) ~[java.net.http:na]
+	at java.net.http/jdk.internal.net.http.PlainHttpConnection.checkRetryConnect(PlainHttpConnection.java:238) ~[java.net.http:na]
+	at java.net.http/jdk.internal.net.http.PlainHttpConnection.lambda$connectAsync$1(PlainHttpConnection.java:214) ~[java.net.http:na]
+	at java.base/java.util.concurrent.CompletableFuture.uniHandle(CompletableFuture.java:934) ~[na:na]
+	at java.base/java.util.concurrent.CompletableFuture$UniHandle.tryFire(CompletableFuture.java:911) ~[na:na]
+	at java.base/java.util.concurrent.CompletableFuture.postComplete(CompletableFuture.java:510) ~[na:na]
+	at java.base/java.util.concurrent.CompletableFuture$AsyncSupply.run(CompletableFuture.java:1773) ~[na:na]
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136) ~[na:na]
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635) ~[na:na]
+	at java.base/java.lang.Thread.run(Thread.java:840) ~[na:na]
+Caused by: java.nio.channels.ClosedChannelException: null
+	at java.base/sun.nio.ch.SocketChannelImpl.ensureOpen(SocketChannelImpl.java:195) ~[na:na]
+	at java.base/sun.nio.ch.SocketChannelImpl.beginConnect(SocketChannelImpl.java:760) ~[na:na]
+	at java.base/sun.nio.ch.SocketChannelImpl.connect(SocketChannelImpl.java:848) ~[na:na]
+	at java.net.http/jdk.internal.net.http.PlainHttpConnection.lambda$connectAsync$0(PlainHttpConnection.java:187) ~[java.net.http:na]
+	at java.base/java.security.AccessController.doPrivileged(AccessController.java:569) ~[na:na]
+	at java.net.http/jdk.internal.net.http.PlainHttpConnection.connectAsync(PlainHttpConnection.java:189) ~[java.net.http:na]
+	... 9 common frames omitted
+
+2026-12-07T10:55:30.160Z  INFO 63172 --- [chat-bot-service] [ionShutdownHook] o.s.c.n.e.s.EurekaServiceRegistry        : Unregistering application CHAT-BOT-SERVICE with eureka with status DOWN
+2026-12-07T10:55:30.161Z  INFO 63172 --- [chat-bot-service] [ionShutdownHook] com.netflix.discovery.DiscoveryClient    : Saw local status change event StatusChangeEvent [timestamp=1796640930160, current=DOWN, previous=UP]
+2026-12-07T10:55:30.162Z  INFO 63172 --- [chat-bot-service] [foReplicator-%d] com.netflix.discovery.DiscoveryClient    : DiscoveryClient_CHAT-BOT-SERVICE/chat-bot-service:20083: registering service...
+2026-12-07T10:55:30.167Z  INFO 63172 --- [chat-bot-service] [ionShutdownHook] o.s.b.w.e.tomcat.GracefulShutdown        : Commencing graceful shutdown. Waiting for active requests to complete
+2026-12-07T10:55:30.172Z  INFO 63172 --- [chat-bot-service] [foReplicator-%d] com.netflix.discovery.DiscoveryClient    : DiscoveryClient_CHAT-BOT-SERVICE/chat-bot-service:20083 - registration status: 204
+2026-12-07T10:55:30.173Z  INFO 63172 --- [chat-bot-service] [tomcat-shutdown] o.s.b.w.e.tomcat.GracefulShutdown        : Graceful shutdown complete
+2026-12-07T10:55:30.205Z  INFO 63172 --- [chat-bot-service] [ionShutdownHook] com.netflix.discovery.DiscoveryClient    : Shutting down DiscoveryClient ...
+2026-12-07T10:55:30.206Z ERROR 63172 --- [chat-bot-service] [      Thread-10] reactor.core.publisher.Operators         : Operator called default onErrorDropped
+
+reactor.core.Exceptions$ErrorCallbackNotImplemented: java.net.ConnectException
+Caused by: java.net.ConnectException: null
+	at java.net.http/jdk.internal.net.http.common.Utils.toConnectException(Utils.java:1107) ~[java.net.http:na]
+	at java.net.http/jdk.internal.net.http.PlainHttpConnection.connectAsync(PlainHttpConnection.java:203) ~[java.net.http:na]
+	at java.net.http/jdk.internal.net.http.PlainHttpConnection.checkRetryConnect(PlainHttpConnection.java:238) ~[java.net.http:na]
+	at java.net.http/jdk.internal.net.http.PlainHttpConnection.lambda$connectAsync$1(PlainHttpConnection.java:214) ~[java.net.http:na]
+	at java.base/java.util.concurrent.CompletableFuture.uniHandle(CompletableFuture.java:934) ~[na:na]
+	at java.base/java.util.concurrent.CompletableFuture$UniHandle.tryFire(CompletableFuture.java:911) ~[na:na]
+	at java.base/java.util.concurrent.CompletableFuture.postComplete(CompletableFuture.java:510) ~[na:na]
+	at java.base/java.util.concurrent.CompletableFuture$AsyncSupply.run(CompletableFuture.java:1773) ~[na:na]
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136) ~[na:na]
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635) ~[na:na]
+	at java.base/java.lang.Thread.run(Thread.java:840) ~[na:na]
+Caused by: java.nio.channels.ClosedChannelException: null
+	at java.base/sun.nio.ch.SocketChannelImpl.ensureOpen(SocketChannelImpl.java:195) ~[na:na]
+	at java.base/sun.nio.ch.SocketChannelImpl.beginConnect(SocketChannelImpl.java:760) ~[na:na]
+	at java.base/sun.nio.ch.SocketChannelImpl.connect(SocketChannelImpl.java:848) ~[na:na]
+	at java.net.http/jdk.internal.net.http.PlainHttpConnection.lambda$connectAsync$0(PlainHttpConnection.java:187) ~[java.net.http:na]
+	at java.base/java.security.AccessController.doPrivileged(AccessController.java:569) ~[na:na]
+	at java.net.http/jdk.internal.net.http.PlainHttpConnection.connectAsync(PlainHttpConnection.java:189) ~[java.net.http:na]
+	... 9 common frames omitted
+
+2026-12-07T10:55:33.207Z  INFO 63172 --- [chat-bot-service] [ionShutdownHook] com.netflix.discovery.DiscoveryClient    : Unregistering ...
+2026-12-07T10:55:33.207Z  WARN 63172 --- [chat-bot-service] [coveryClient-%d] c.netflix.discovery.TimedSupervisorTask  : task supervisor shutting down, can't accept the task
+2026-12-07T10:55:33.226Z  INFO 63172 --- [chat-bot-service] [ionShutdownHook] com.netflix.discovery.DiscoveryClient    : DiscoveryClient_CHAT-BOT-SERVICE/chat-bot-service:20083 - deregister  status: 200
+2026-12-07T10:55:33.228Z  INFO 63172 --- [chat-bot-service] [ionShutdownHook] com.netflix.discovery.DiscoveryClient    : Completed shut down of DiscoveryClient

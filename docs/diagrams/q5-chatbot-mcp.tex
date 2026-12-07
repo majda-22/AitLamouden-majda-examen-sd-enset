@@ -1,0 +1,31 @@
+\documentclass[tikz,border=5mm]{standalone}
+\usepackage{fontspec}
+\setmainfont{DejaVu Sans}
+\usetikzlibrary{arrows.meta}
+\definecolor{navy}{HTML}{334FA0}
+\definecolor{green}{HTML}{60A53E}
+\definecolor{orange}{HTML}{D86C35}
+\begin{document}
+\begin{tikzpicture}[font=\small,
+  box/.style={draw=navy,fill=navy!5,rounded corners,align=center,text width=6cm,minimum height=1.2cm},
+  flow/.style={-{Stealth},thick,draw=navy},
+  label/.style={fill=white,font=\footnotesize,align=center,inner sep=2pt}]
+\node[font=\Large\bfseries,text=navy] at (10,15) {Assistant conversationnel et lectures MCP};
+\node[box,text width=8cm] (chat) at (7,12) {\textbf{chat-bot-service}\\POST /api/chat · ChatClient + clients MCP\\UUID de conversation · mémoire de 20 messages};
+\node[box,text width=5cm,draw=orange,fill=orange!10] (model) at (18,12) {Modèle compatible OpenAI\\Sélection des outils et réponse\\Clé : variable d’environnement};
+\node[box,draw=green,fill=green!12] (ben) at (3,8.5) {beneficiary-service · /mcp\\list\_beneficiaries / get\_beneficiary};
+\node[box,draw=green,fill=green!12] (trans) at (11,8.5) {transfer-service · /mcp\\list\_transfers / get\_transfer};
+\node[box] (bquery) at (3,5.5) {QueryGateway\\Gestionnaires All / ById};
+\node[box] (tquery) at (11,5.5) {QueryGateway\\Gestionnaires All / ById};
+\node[box,draw=green,fill=green!8] (bdb) at (3,3) {H2 bénéficiaires\\Modèle de lecture};
+\node[box,draw=green,fill=green!8] (tdb) at (11,3) {H2 virements\\Modèle de lecture};
+\draw[flow,<->] (chat.east) -- node[label]{API compatible OpenAI\\messages et appels d’outils} (model.west);
+\draw[flow,<->] (chat.south west) -- node[label]{MCP / Streamable HTTP} (ben.north);
+\draw[flow,<->] (chat.south east) -- node[label]{MCP / Streamable HTTP} (trans.north);
+\draw[flow,<->] (ben) -- (bquery);
+\draw[flow,<->] (trans) -- (tquery);
+\draw[flow,<->] (bquery) -- (bdb);
+\draw[flow,<->] (tquery) -- (tdb);
+\node[align=center,text=navy,font=\footnotesize] at (10,.8) {Quatre outils de lecture uniquement ; aucun accès aux commandes ni écriture bancaire.\\Les vues H2 sont alimentées par les projections Axon décrites aux questions 3 et 4.\\Tests : vrais services MCP et fournisseur IA simulé localement ; fournisseur réel à valider.};
+\end{tikzpicture}
+\end{document}

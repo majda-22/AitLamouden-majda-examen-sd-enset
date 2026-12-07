@@ -1,0 +1,27 @@
+\documentclass[tikz,border=5mm]{standalone}
+\usepackage{fontspec}
+\setmainfont{DejaVu Sans}
+\usetikzlibrary{arrows.meta}
+\definecolor{navy}{HTML}{334FA0}
+\definecolor{green}{HTML}{60A53E}
+\definecolor{orange}{HTML}{D86C35}
+\begin{document}
+\begin{tikzpicture}[font=\small,
+  box/.style={draw=navy,fill=navy!5,rounded corners,align=center,text width=6cm,minimum height=1.2cm},
+  flow/.style={-{Stealth},thick,draw=navy},
+  label/.style={fill=white,font=\footnotesize,align=center,inner sep=2pt}]
+\node[font=\Large\bfseries,text=navy] at (8,14.5) {Interface React et intégration API};
+\node[box,text width=9cm] (react) at (8,12.5) {\textbf{Navigateur · React}\\Bénéficiaires · Virements · Assistant\\Interface adaptative ordinateur / mobile};
+\node[box,draw=green,fill=green!12,text width=9cm] (vite) at (8,9.5) {\textbf{Vite · 5173 en développement}\\Proxy de /api vers Gateway\\Une même origine pour le navigateur};
+\node[box,draw=green,fill=green!12,text width=9cm] (gateway) at (8,6.5) {\textbf{Gateway · 8888}\\Routage lb:// par Eureka};
+\node[box,draw=orange,fill=orange!10] (ben) at (0,3) {beneficiary-service\\Création et lectures};
+\node[box,draw=orange,fill=orange!10] (trans) at (8,3) {transfer-service\\Création, états et lectures};
+\node[box,draw=orange,fill=orange!10] (chat) at (16,3) {chat-bot-service\\Conversation et outils MCP};
+\draw[flow,<->] (react) -- node[label]{fetch /api · JSON} (vite);
+\draw[flow,<->] (vite) -- node[label]{HTTP / JSON} (gateway);
+\draw[flow,<->] (gateway.south west) -- (ben.north);
+\draw[flow,<->] (gateway.south) -- (trans.north);
+\draw[flow,<->] (gateway.south east) -- (chat.north);
+\node[text=navy,align=center,font=\footnotesize] at (8,.6) {Après une commande acquittée, l’interface attend la projection puis actualise la lecture.\\Les états terminaux n’exposent plus d’action de changement.\\Aucune clé IA n’est transmise au navigateur ; le modèle reste configuré dans le backend.};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,278 @@
+{
+  "scope": "Spring Boot + Axon Server réel + H2",
+  "checks": [
+    {
+      "name": "Création PHYSIQUE",
+      "status": 201,
+      "response": {
+        "id": "0b8f5451-c95c-4a33-8d3b-aa9fb9696c62"
+      }
+    },
+    {
+      "name": "Lecture PHYSIQUE",
+      "status": 200,
+      "response": {
+        "id": "0b8f5451-c95c-4a33-8d3b-aa9fb9696c62",
+        "lastName": "Test",
+        "firstName": "Majda",
+        "rib": "123456789012345678901234",
+        "personType": "PHYSIQUE"
+      }
+    },
+    {
+      "name": "Création MORALE",
+      "status": 201,
+      "response": {
+        "id": "078eaa78-41ea-4dda-b411-084ce8d71820"
+      }
+    },
+    {
+      "name": "Lecture MORALE",
+      "status": 200,
+      "response": {
+        "id": "078eaa78-41ea-4dda-b411-084ce8d71820",
+        "lastName": "Test",
+        "firstName": "Majda",
+        "rib": "987654321098765432109876",
+        "personType": "MORALE"
+      }
+    },
+    {
+      "name": "RIB trop court",
+      "status": 400,
+      "response": {
+        "type": "about:blank",
+        "title": "Bad Request",
+        "status": 400,
+        "detail": "RIB refusé : 24 chiffres requis et RIB nul interdit (simulation).",
+        "instance": "/api/beneficiaries/commands",
+        "code": "INVALID_RIB"
+      }
+    },
+    {
+      "name": "RIB non numérique",
+      "status": 400,
+      "response": {
+        "type": "about:blank",
+        "title": "Bad Request",
+        "status": 400,
+        "detail": "RIB refusé : 24 chiffres requis et RIB nul interdit (simulation).",
+        "instance": "/api/beneficiaries/commands",
+        "code": "INVALID_RIB"
+      }
+    },
+    {
+      "name": "RIB nul refusé par simulation",
+      "status": 400,
+      "response": {
+        "type": "about:blank",
+        "title": "Bad Request",
+        "status": 400,
+        "detail": "RIB refusé : 24 chiffres requis et RIB nul interdit (simulation).",
+        "instance": "/api/beneficiaries/commands",
+        "code": "INVALID_RIB"
+      }
+    },
+    {
+      "name": "Nom vide",
+      "status": 400,
+      "response": {
+        "type": "about:blank",
+        "title": "Bad Request",
+        "status": 400,
+        "detail": "Les données du bénéficiaire sont invalides.",
+        "instance": "/api/beneficiaries/commands",
+        "fields": [
+          "lastName: must not be blank"
+        ]
+      }
+    },
+    {
+      "name": "Prénom vide",
+      "status": 400,
+      "response": {
+        "type": "about:blank",
+        "title": "Bad Request",
+        "status": 400,
+        "detail": "Les données du bénéficiaire sont invalides.",
+        "instance": "/api/beneficiaries/commands",
+        "fields": [
+          "firstName: must not be blank"
+        ]
+      }
+    },
+    {
+      "name": "Type manquant",
+      "status": 400,
+      "response": {
+        "type": "about:blank",
+        "title": "Bad Request",
+        "status": 400,
+        "detail": "Les données du bénéficiaire sont invalides.",
+        "instance": "/api/beneficiaries/commands",
+        "fields": [
+          "personType: must not be null"
+        ]
+      }
+    },
+    {
+      "name": "Type inconnu",
+      "status": 400,
+      "response": {
+        "type": "about:blank",
+        "title": "Bad Request",
+        "status": 400,
+        "detail": "Failed to read request",
+        "instance": "/api/beneficiaries/commands"
+      }
+    },
+    {
+      "name": "Nom trop long",
+      "status": 400,
+      "response": {
+        "type": "about:blank",
+        "title": "Bad Request",
+        "status": 400,
+        "detail": "Les données du bénéficiaire sont invalides.",
+        "instance": "/api/beneficiaries/commands",
+        "fields": [
+          "lastName: size must be between 0 and 100"
+        ]
+      }
+    },
+    {
+      "name": "RIB manquant",
+      "status": 400,
+      "response": {
+        "type": "about:blank",
+        "title": "Bad Request",
+        "status": 400,
+        "detail": "Les données du bénéficiaire sont invalides.",
+        "instance": "/api/beneficiaries/commands",
+        "fields": [
+          "rib: must not be blank"
+        ]
+      }
+    },
+    {
+      "name": "Identifiant inconnu",
+      "status": 404,
+      "response": {
+        "type": "about:blank",
+        "title": "Not Found",
+        "status": 404,
+        "detail": "Bénéficiaire introuvable",
+        "instance": "/api/beneficiaries/queries/742d9056-e34d-46ab-a265-0dbf254bdeb6"
+      }
+    },
+    {
+      "name": "UUID mal formé",
+      "status": 400,
+      "response": {
+        "type": "about:blank",
+        "title": "Bad Request",
+        "status": 400,
+        "detail": "Failed to convert 'id' with value: 'not-a-uuid'",
+        "instance": "/api/beneficiaries/queries/not-a-uuid"
+      }
+    },
+    {
+      "name": "Liste après les rejets",
+      "status": 200,
+      "response": [
+        {
+          "id": "b745f0e4-0e03-4e5f-95ef-f703e6c5a48a",
+          "lastName": "Test",
+          "firstName": "Majda",
+          "rib": "123456789012345678901234",
+          "personType": "PHYSIQUE"
+        },
+        {
+          "id": "f3c031ed-6163-4201-90d5-ab54d56378ff",
+          "lastName": "Test",
+          "firstName": "Majda",
+          "rib": "987654321098765432109876",
+          "personType": "MORALE"
+        },
+        {
+          "id": "b5b35230-af08-4788-8db8-ab463f3c5d24",
+          "lastName": "Test",
+          "firstName": "Majda",
+          "rib": "123456789012345678901234",
+          "personType": "PHYSIQUE"
+        },
+        {
+          "id": "3c40c63b-7830-437a-bce6-fdf184586492",
+          "lastName": "Test",
+          "firstName": "Majda",
+          "rib": "987654321098765432109876",
+          "personType": "MORALE"
+        },
+        {
+          "id": "0b8f5451-c95c-4a33-8d3b-aa9fb9696c62",
+          "lastName": "Test",
+          "firstName": "Majda",
+          "rib": "123456789012345678901234",
+          "personType": "PHYSIQUE"
+        },
+        {
+          "id": "078eaa78-41ea-4dda-b411-084ce8d71820",
+          "lastName": "Test",
+          "firstName": "Majda",
+          "rib": "987654321098765432109876",
+          "personType": "MORALE"
+        }
+      ]
+    },
+    {
+      "name": "Rejeu après redémarrage Axon et nouvelle base H2",
+      "status": 200,
+      "response": [
+        {
+          "id": "b745f0e4-0e03-4e5f-95ef-f703e6c5a48a",
+          "lastName": "Test",
+          "firstName": "Majda",
+          "rib": "123456789012345678901234",
+          "personType": "PHYSIQUE"
+        },
+        {
+          "id": "f3c031ed-6163-4201-90d5-ab54d56378ff",
+          "lastName": "Test",
+          "firstName": "Majda",
+          "rib": "987654321098765432109876",
+          "personType": "MORALE"
+        },
+        {
+          "id": "b5b35230-af08-4788-8db8-ab463f3c5d24",
+          "lastName": "Test",
+          "firstName": "Majda",
+          "rib": "123456789012345678901234",
+          "personType": "PHYSIQUE"
+        },
+        {
+          "id": "3c40c63b-7830-437a-bce6-fdf184586492",
+          "lastName": "Test",
+          "firstName": "Majda",
+          "rib": "987654321098765432109876",
+          "personType": "MORALE"
+        },
+        {
+          "id": "0b8f5451-c95c-4a33-8d3b-aa9fb9696c62",
+          "lastName": "Test",
+          "firstName": "Majda",
+          "rib": "123456789012345678901234",
+          "personType": "PHYSIQUE"
+        },
+        {
+          "id": "078eaa78-41ea-4dda-b411-084ce8d71820",
+          "lastName": "Test",
+          "firstName": "Majda",
+          "rib": "987654321098765432109876",
+          "personType": "MORALE"
+        }
+      ]
+    }
+  ],
+  "result": "PASS",
+  "replay": "Axon Server redémarré, nouvelle base H2 : mêmes bénéficiaires sans nouvelle commande de création."
+}

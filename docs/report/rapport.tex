@@ -20,16 +20,18 @@
 \fancyfoot[R]{\thepage}
 \setlength{\headheight}{15pt}
 \newcommand{\evidence}[3]{%
+  \par\noindent\begin{minipage}{\linewidth}
   \textbf{#1}\par
   \IfFileExists{docs/screenshots/#2}{%
-    \begin{center}\includegraphics[width=\linewidth,height=43mm,keepaspectratio]{docs/screenshots/#2}\end{center}
+    \begin{center}\includegraphics[width=\linewidth,height=65mm,keepaspectratio]{docs/screenshots/#2}\end{center}
   }{%
     \begin{center}\fcolorbox{navy}{navy!4}{\parbox[c][31mm][c]{0.93\linewidth}{\centering
       \textcolor{navy}{\textbf{CAPTURE MANUELLE À INSÉRER}}\\[3mm]
       {\small\texttt{\detokenize{#2}}}\\[2mm]
       {\small Aucune capture fournie.}}}\end{center}
   }%
-  {\small #3}\par\medskip
+  {\small #3}\par
+  \end{minipage}\par\medskip
 }
 \begin{document}
 \begin{titlepage}
@@ -51,16 +53,16 @@
 \end{tabular}
 \vfill
 \fcolorbox{navy}{navy!5}{\parbox{0.93\linewidth}{
-\textbf{Livraison intermédiaire — Questions 1 et 2}\\[2mm]
-Socle Maven validé et conception documentée.\\
+\textbf{Livraison intermédiaire — Questions 1 à 6}\\[2mm]
+Services métier, assistant MCP et services techniques.\\
 Capture Maven fournie ; formalités externes à compléter.}}\par
 \vspace{10mm}
 {\small Spring Boot · Spring Cloud · Axon Framework / Server\\
-Services à développer aux étapes suivantes ; interface React retenue pour le POC.}
+Services métier et MCP réalisés ; fournisseur IA réel à configurer et vérifier.}
 \end{titlepage}
 
 \section*{1. Préparation et consignes à respecter}
-\textbf{Résultat local.} Un parent Maven et six modules JAR, avec répertoires Java et ressources. Aucun service exécutable n’est encore implémenté.
+\textbf{Socle créé en question 1.} Un parent Maven et six modules JAR, avec répertoires Java et ressources. Les bénéficiaires sont développés en question 3 et les virements en question 4.
 
 \begin{center}
 \begin{tikzpicture}[x=1cm,y=1cm,every node/.style={font=\scriptsize,align=center}]
@@ -89,11 +91,11 @@ Dépôt GitHub & \href{https://github.com/majda-22/AitLamouden-majda-examen-sd-e
 Le commit local \texttt{be19bde} contient les livrables de la question 1. La capture Maven fournie montre le succès du parent et des six modules ; elle est intégrée à la fin de ce rapport.
 
 \subsection*{Suite du travail, sur accord explicite}
-Q3 Bénéficiaires → Q4 Virements → Q5 MCP → Q6 Services techniques → Q7 Interface web → Q8 DevOps → Q9 Sécurité.
+Q7 Interface web → Q8 DevOps → Q9 Sécurité.
 
 \newpage
 \section*{2. Architecture technique du projet}
-\textbf{Conception cible.} React pour l’interface, Spring Boot / Axon pour les services métier, Eureka pour la découverte et H2 pour chaque base de lecture. Les composants ne sont pas encore déployés.
+\textbf{Conception établie en question 2.} React pour l’interface, Spring Boot / Axon pour les services métier, Eureka pour la découverte et H2 pour chaque base de lecture. Le service bénéficiaires est réalisé à la question suivante.
 
 \begin{center}
 \includegraphics[width=\linewidth,height=155mm,keepaspectratio]{docs/diagrams/q2-architecture.pdf}
@@ -113,11 +115,164 @@ Q3 Bénéficiaires → Q4 Virements → Q5 MCP → Q6 Services techniques → Q7
 \end{center}
 {\small Un bénéficiaire peut recevoir zéro à plusieurs virements ; un virement cible un bénéficiaire par \texttt{beneficiaryId}. Cette référence est logique, sans clé étrangère ni association JPA entre bases. Les montants utilisent \texttt{BigDecimal}, en DH.}
 
-{\small\textbf{Règles prévues.} RIB valide ; montant strictement supérieur à 100 DH ; solde simulé suffisant. Statut initial \texttt{PENDING}, puis \texttt{EXECUTED}, \texttt{REJECTED} ou \texttt{CANCELED}, états terminaux proposés. Les transitions seront implémentées et testées en question 4.}
+{\small\textbf{Règles prévues.} RIB valide ; montant strictement supérieur à 100 DH ; solde simulé suffisant. Statut initial \texttt{PENDING}, puis \texttt{EXECUTED}, \texttt{REJECTED} ou \texttt{CANCELED}, états terminaux. Les transitions sont implémentées et testées en question 4.}
 
 {\footnotesize Les flèches entre agrégats et vues représentent les projections d’événements, pas une relation persistante. Événements : \texttt{BeneficiaryCreatedEvent}, \texttt{TransferCreatedEvent}, \texttt{TransferStatusChangedEvent} (abrégé dans le schéma).\\
 Source éditable : \texttt{docs/diagrams/q2-classes.tex}.}
 
+
+\newpage
+\section*{3. Service de gestion des bénéficiaires}
+Spring Boot 3.5.0 · Java 17 · Axon Framework 4.11.2 · Axon Server 2024.2.4 · H2.
+
+\begin{center}
+\includegraphics[width=\linewidth,height=125mm,keepaspectratio]{docs/diagrams/q3-beneficiary-flow.pdf}
+\end{center}
+
+{\small
+\begin{tabularx}{\linewidth}{@{}p{23mm}X@{}}
+\textbf{POST} & \texttt{/api/beneficiaries/commands} : 201, UUID et Location.\\
+\textbf{GET} & \texttt{/api/beneficiaries/queries} : liste ; ajouter \texttt{/\{id\}} pour une lecture ciblée.\\
+\textbf{Erreurs} & 400 pour données ou RIB invalides ; 404 pour UUID absent.\\
+\end{tabularx}}
+
+{\small\textbf{Règles.} Nom et prénom obligatoires, limités à 100 caractères ; type PHYSIQUE ou MORALE. La méthode privée \texttt{validateRib} simule le service externe : exactement 24 chiffres et rejet du RIB nul. Aucune clé bancaire réelle n’est calculée.}
+
+{\small\textbf{Validation.} Compilation et 17 vérifications réussies avec Axon Server et H2 : créations et lectures des deux types, rejets des données invalides, réponses 404/400 et liste inchangée après les rejets. Après redémarrage d’Axon Server, les mêmes données et UUID sont reconstruits dans une nouvelle base H2, sans nouveau POST.}
+
+{\footnotesize Résultats réels : \texttt{docs/verification/q3-http-results.json}. Les scripts de vérification temporaires sont supprimés après exécution.}
+
+{\small\textbf{Exécution.} Ports par défaut : 8081 pour le service, 8124 pour Axon. Les vérifications utilisent le port 18081. Commandes complètes : \texttt{docs/Q3\_UTILISATION.md}.}
+
+{\footnotesize Source éditable : \texttt{docs/diagrams/q3-beneficiary-flow.tex}.\\
+Références : \href{https://docs.axoniq.io/axon-framework-reference/4.11/spring-boot-integration/}{intégration Spring Boot d’Axon} ; \href{https://docs.axoniq.io/axon-server-installation/developer/docker/}{installation Docker d’Axon Server}.}
+
+\newpage
+\section*{Question 3 — Captures}
+\evidence{Q3.1 · Compilation}{q3-build.png}{Afficher le résumé Maven et BUILD SUCCESS. Les vérifications HTTP sont distinctes de la compilation.}
+\evidence{Q3.2 · Création et lecture — capture fournie}{q3-creation-lecture.png}{Le POST 201 avec UUID et le GET 200 sont visibles. La liste affichée est partiellement cadrée.}
+\newpage
+\section*{Question 3 — Captures des rejets et du rejeu}
+\evidence{Q3.3 · Rejets métier — capture fournie}{q3-rejets.png}{Les refus 400 des RIB court et nul sont visibles. Le cas du nom vide reste à illustrer.}
+\evidence{Q3.4 · Rejeu — capture à compléter}{q3-rejeu.png}{La capture fournie montre une liste. Ajouter la nouvelle URL H2 et la comparaison des UUID avant/après pour documenter le rejeu. Guide : docs/GUIDE\_CAPTURES.md.}
+
+\newpage
+\section*{4. Service de gestion des virements}
+Module \texttt{transfer-service} · Axon Server · base H2 indépendante. Date et UUID générés par le serveur ; montant en DH stocké sous forme décimale.
+
+\begin{center}
+\includegraphics[width=\linewidth,height=87mm,keepaspectratio]{docs/diagrams/q4-transfer-states.pdf}
+\end{center}
+
+{\small
+\begin{tabularx}{\linewidth}{@{}p{20mm}X@{}}
+\textbf{POST} & \texttt{/api/transfers/commands} : 201, UUID, PENDING et Location.\\
+\textbf{PATCH} & \texttt{/api/transfers/commands/\{id\}/status} : 204 ; 409 si transition interdite ; 404 si UUID inconnu.\\
+\textbf{GET} & \texttt{/api/transfers/queries} : liste ; ajouter \texttt{/\{id\}} pour une lecture ciblée.\\
+\end{tabularx}}
+
+{\small\textbf{Règles métier.} Montant strictement supérieur à 100 DH et solde simulé de 10 000 DH suffisant. Vérification par la méthode privée \texttt{hasSufficientBalance}. Aucun débit ni réservation de fonds. RIB source de 24 chiffres non tous nuls ; description obligatoire, limitée à 255 caractères. La référence UUID du bénéficiaire est conservée sans contrôle d’existence à distance.}
+
+{\small\textbf{CQRS / Event Sourcing.} La création émet \texttt{TransferCreatedEvent}. Pour la mise à jour, le gestionnaire recharge l’agrégat depuis l’Event Store ; l’agrégat vérifie la transition avant d’émettre \texttt{TransferStatusChangedEvent}. Les gestionnaires de sourcing reconstruisent l’état. Le processeur \texttt{transfers} projette ces deux événements dans H2.}
+
+{\small\textbf{Validation.} Compilation et 51 vérifications réussies : limites 100 / 100.01 / 10000 / 10000.01 DH, types NORMAL et INSTANTANE, champs invalides, 16 transitions possibles, réponses 400/404/409 et rejeu. Après redémarrage Axon et nouvelle H2, les mêmes UUID, dates, montants et états sont retrouvés ; les agrégats rechargés refusent toujours les retours vers PENDING.}
+
+{\footnotesize Résultats : \texttt{docs/verification/q4-http-results.json}.\\
+Exécution sur 18082 : \texttt{docs/Q4\_UTILISATION.md}.\\
+Source éditable : \texttt{docs/diagrams/q4-transfer-states.tex}.}
+
+\newpage
+\section*{Question 4 — Captures de compilation et création}
+\evidence{Q4.1 · Compilation}{q4-build.png}{Afficher le résumé Maven du parent et de transfer-service avec BUILD SUCCESS.}
+\evidence{Q4.2 · Création et lecture}{q4-creation-lecture.png}{Afficher les créations 201 de types NORMAL et INSTANTANE, puis les lectures 200 avec UUID, montant, date et état PENDING.}
+
+\newpage
+\section*{Question 4 — Captures des transitions et du rejeu}
+\evidence{Q4.4 · Transitions}{q4-transitions.png}{Afficher les états EXECUTED, REJECTED et CANCELED, ainsi que des refus 409 de retour ou de répétition. Les 16 combinaisons figurent dans le guide.}
+
+
+\newpage
+\section*{5. Assistant conversationnel connecté par MCP}
+\texttt{chat-bot-service} · Spring AI 1.1.0 · MCP Streamable HTTP · fournisseur compatible OpenAI.
+
+\begin{center}
+\includegraphics[width=\linewidth,height=105mm,keepaspectratio]{docs/diagrams/q5-chatbot-mcp.pdf}
+\end{center}
+
+{\small\textbf{Outils disponibles.} Les services métier exposent chacun \texttt{/mcp} : listes et recherches par UUID des bénéficiaires et virements. Ces quatre outils utilisent uniquement \texttt{QueryGateway}. Aucun outil d’écriture bancaire n’est exposé.}
+
+{\small\textbf{Conversation.} \texttt{POST /api/chat} accepte un message et un UUID de conversation facultatif. La réponse contient cet UUID et le texte de l’assistant. L’historique est conservé en mémoire jusqu’à 20 messages par conversation. \texttt{GET /api/chat/tools} affiche les outils découverts.}
+
+{\small\textbf{Configuration.} Sans profil IA, le diagnostic MCP fonctionne et le dialogue renvoie 503. Avec le profil \texttt{llm}, le modèle est configuré par \texttt{OPENAI\_API\_KEY}, \texttt{OPENAI\_BASE\_URL} et \texttt{OPENAI\_MODEL}, dans le terminal qui lance le chatbot. Aucun secret n’est écrit dans le code.}
+
+{\small\textbf{Vérification réelle.} 27 contrôles réussis : sessions MCP, découverte, lectures, erreurs d’outils, absence d’écriture, messages invalides et contexte. Les services métier et MCP sont réels ; le fournisseur de modèle est simulé localement pour vérifier l’orchestration. Le test de compréhension et de réponse avec votre fournisseur réel reste à effectuer.}
+
+{\footnotesize Résultats : \texttt{docs/verification/q5-results.json}.\\
+Configuration et saisie masquée de la clé : \texttt{docs/Q5\_UTILISATION.md}.\\
+Source éditable : \texttt{docs/diagrams/q5-chatbot-mcp.tex}.\\
+Références : \href{https://docs.spring.io/spring-ai/reference/1.1/api/mcp/mcp-server-boot-starter-docs.html}{serveurs MCP Spring AI} et \href{https://docs.spring.io/spring-ai/reference/1.1/api/mcp/mcp-client-boot-starter-docs.html}{clients MCP Spring AI}.}
+
+\newpage
+\section*{Question 5 — Compilation et découverte MCP}
+\evidence{Q5.1 · Compilation}{q5-build.png}{Afficher les quatre projets Maven : parent, bénéficiaires, virements et chatbot, avec BUILD SUCCESS.}
+\evidence{Q5.2 · Outils MCP}{q5-outils-mcp.png}{Afficher la commande GET /api/chat/tools et les quatre outils de lecture découverts.}
+
+\newpage
+\section*{Question 5 — Fournisseur réel à vérifier}
+\evidence{Q5.3 · Dialogue avec le fournisseur réel}{q5-dialogue-reel.png}{Configurer votre fournisseur, puis montrer les questions, réponses et données métier concordantes. Ne pas présenter les résultats du simulateur comme une réponse IA réelle.}
+
+\newpage
+\section*{6. Services techniques Spring Cloud}
+Spring Cloud 2025.0.0 · Spring Boot 3.5.0 · Eureka · Config natif · Gateway WebFlux.
+
+\begin{center}
+\includegraphics[width=\linewidth,height=100mm,keepaspectratio]{docs/diagrams/q6-infrastructure.pdf}
+\end{center}
+
+{\small\textbf{Configuration.} Config Server lit \texttt{config-repo/} : paramètres communs et quatre fichiers de services. Les clients fonctionnels gardent leurs valeurs locales de secours ; la passerelle nécessite Config au démarrage. Eureka et Config gardent un bootstrap local pour éviter un cycle de dépendances.}
+
+{\small\textbf{Découverte et routage.} Cinq clients s’enregistrent : Config, Gateway, bénéficiaires, virements et chatbot. La passerelle réactive résout les adresses par Eureka.\\
+Routes : \texttt{/api/beneficiaries/**}, \texttt{/api/transfers/**}, \texttt{/api/chat}.\\
+Les chemins sont conservés. Les échanges MCP restent internes et directs.}
+
+{\small\textbf{Validation.} Compilation et 37 contrôles réussis : configuration réellement chargée, cinq services UP, lectures et commandes via Gateway, statuts métier préservés. L’arrêt des virements conduit à 503 sans rendre les bénéficiaires indisponibles ; après réenregistrement, les virements reviennent avec leur état conservé. Le lancement autonome sans Config est également vérifié.}
+
+{\small\textbf{Limites du POC.} Les fichiers centraux sont chargés au démarrage des clients ; une modification nécessite leur redémarrage. Aucun rafraîchissement à chaud n’est revendiqué. Guava est alignée en 33.3.1-jre pour la compatibilité Eureka / gRPC Axon.}
+
+{\footnotesize Résultats : \texttt{docs/verification/q6-results.json}. Tests sur ports et bases isolés, avec une copie temporaire des fichiers Config.\\
+Exécution : \texttt{docs/Q6\_UTILISATION.md}.\\
+Source éditable : \texttt{docs/diagrams/q6-infrastructure.tex}.\\
+Références : \href{https://spring.io/blog/2025/05/29/spring-cloud-2025-0-0-is-abvailable/}{compatibilité Spring Cloud / Boot}, \href{https://docs.spring.io/spring-cloud-gateway/reference/spring-cloud-gateway-server-webflux/starter.html}{Gateway WebFlux}, \href{https://docs.spring.io/spring-cloud-config/reference/server/environment-repository/file-system-backend.html}{Config natif}.}
+
+\newpage
+\section*{Question 6 — Compilation, configuration et registre}
+\evidence{Q6.1 · Compilation}{q6-build.png}{Afficher les six modules en SUCCESS et le résumé BUILD SUCCESS après une reconstruction propre.}
+\evidence{Q6.2 · Configuration centralisée}{q6-config-centralisee.png}{Afficher les sources communes et spécifiques retournées par Config, puis l’indicateur central-native dans /actuator/info de Gateway.}
+\evidence{Q6.3 · Registre Eureka}{q6-eureka.png}{Afficher l’URL du registre et les cinq applications UP : Config, Gateway, bénéficiaires, virements et chatbot.}
+
+\newpage
+\section*{Question 6 — Routage et disponibilité}
+\evidence{Q6.4 · Appels via Gateway}{q6-gateway.png}{Afficher les requêtes sur 8888, les lectures 200 et les outils MCP. Pour une création, montrer également le 201 et son UUID.}
+\evidence{Q6.5 · Arrêt et réenregistrement}{q6-indisponibilite.png}{Après arrêt des virements : route en 503 et bénéficiaires en 200. Après relance et actualisation des caches : virements en 200, données conservées.}
+
+\newpage
+\subsection*{Présentation de l’interface}
+
+La figure~\ref{fig:q7-vue-ensemble.png} présente
+la vue d’ensemble de l’application.
+
+\evidence{7.2}{q7-vue-ensemble.png}
+{Vue d’ensemble de l’application bancaire.}
+
+\evidence{7.3}{q7-beneficiaires.png}
+{Interface de gestion des bénéficiaires.}
+
+\newpage
+\evidence{7.4}{q7-virements.png}
+{Interface de consultation des virements.}
+
+\evidence{7.5}{q7-formulaire-virement.png}
+{Formulaire de création d’un virement.}
 
 \newpage
 \section*{Preuve fournie et captures complémentaires}

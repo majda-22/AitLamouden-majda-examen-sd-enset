@@ -1,0 +1,1280 @@
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.5.0)
+
+2026-12-07T09:47:25.838Z  INFO 45823 --- [beneficiary-service] [           main] m.e.beneficiary.BeneficiaryApplication   : Starting BeneficiaryApplication v1.0.0-SNAPSHOT using Java 17.0.21.1 with PID 45823 (/home/majdaal/Downloads/mock-exam/output/beneficiary-service/target/beneficiary-service-1.0.0-SNAPSHOT.jar started by majdaal in /home/majdaal/Downloads/mock-exam/output)
+2026-12-07T09:47:25.853Z  INFO 45823 --- [beneficiary-service] [           main] m.e.beneficiary.BeneficiaryApplication   : No active profile set, falling back to 1 default profile: "default"
+2026-12-07T09:47:26.312Z  WARN 45823 --- [beneficiary-service] [           main] o.s.c.annotation.AnnotationTypeMapping   : Support for convention-based annotation attribute overrides is deprecated and will be removed in Spring Framework 7.0. Please annotate the following attributes in @org.axonframework.spring.stereotype.Aggregate with appropriate @AliasFor declarations: [type]
+2026-12-07T09:47:26.342Z  WARN 45823 --- [beneficiary-service] [           main] o.s.c.annotation.AnnotationTypeMapping   : Support for convention-based annotation attribute overrides is deprecated and will be removed in Spring Framework 7.0. Please annotate the following attributes in @org.axonframework.eventsourcing.EventSourcingHandler with appropriate @AliasFor declarations: [payloadType]
+2026-12-07T09:47:26.346Z  WARN 45823 --- [beneficiary-service] [           main] o.s.c.annotation.AnnotationTypeMapping   : Support for convention-based annotation attribute overrides is deprecated and will be removed in Spring Framework 7.0. Please annotate the following attributes in @org.axonframework.eventsourcing.EventSourcingHandler with appropriate @AliasFor declarations: [payloadType]
+2026-12-07T09:47:26.376Z  WARN 45823 --- [beneficiary-service] [           main] o.s.c.annotation.AnnotationTypeMapping   : Support for convention-based annotation attribute overrides is deprecated and will be removed in Spring Framework 7.0. Please annotate the following attributes in @org.axonframework.eventhandling.EventHandler with appropriate @AliasFor declarations: [payloadType]
+2026-12-07T09:47:30.045Z  INFO 45823 --- [beneficiary-service] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-07T09:47:30.308Z  INFO 45823 --- [beneficiary-service] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 230 ms. Found 1 JPA repository interface.
+2026-12-07T09:47:33.478Z  INFO 45823 --- [beneficiary-service] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 18081 (http)
+2026-12-07T09:47:33.533Z  INFO 45823 --- [beneficiary-service] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-07T09:47:33.538Z  INFO 45823 --- [beneficiary-service] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.41]
+2026-12-07T09:47:33.615Z  INFO 45823 --- [beneficiary-service] [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-12-07T09:47:33.618Z  INFO 45823 --- [beneficiary-service] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 7618 ms
+2026-12-07T09:47:34.322Z  INFO 45823 --- [beneficiary-service] [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-12-07T09:47:34.627Z  INFO 45823 --- [beneficiary-service] [           main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.6.15.Final
+2026-12-07T09:47:34.766Z  INFO 45823 --- [beneficiary-service] [           main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-12-07T09:47:35.948Z  INFO 45823 --- [beneficiary-service] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-07T09:47:36.059Z  INFO 45823 --- [beneficiary-service] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-07T09:47:37.424Z  INFO 45823 --- [beneficiary-service] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection conn0: url=jdbc:h2:file:/home/majdaal/Downloads/mock-exam/output/.runtime/q3-verification-yoqx_t__/rebuilt-read user=SA
+2026-12-07T09:47:37.430Z  INFO 45823 --- [beneficiary-service] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-07T09:47:37.712Z  INFO 45823 --- [beneficiary-service] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-1)']
+	Database driver: undefined/unknown
+	Database version: 2.3.232
+	Autocommit mode: undefined/unknown
+	Isolation level: undefined/unknown
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-07T09:47:43.293Z  INFO 45823 --- [beneficiary-service] [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-07T09:47:43.432Z  INFO 45823 --- [beneficiary-service] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-07T09:47:46.144Z  INFO 45823 --- [beneficiary-service] [           main] o.a.config.AxonIQConsoleModule           : 
+################################################################################################
+## You have not configured AxonIQ Console. AxonIQ Console provides out-of-the box monitoring  ##
+## and management capabilities for your Axon Application, starting with it is free.           ##
+## Visit https://console.axoniq.io for more information!                                      ##
+## Suppress this message by setting system property disable-axoniq-console-message to true.   ##
+################################################################################################
+
+2026-12-07T09:47:48.040Z  INFO 45823 --- [beneficiary-service] [           main] o.s.b.a.h2.H2ConsoleAutoConfiguration    : H2 console available at '/h2-console'. Database available at 'jdbc:h2:file:/home/majdaal/Downloads/mock-exam/output/.runtime/q3-verification-yoqx_t__/rebuilt-read'
+2026-12-07T09:47:49.826Z  INFO 45823 --- [beneficiary-service] [           main] i.a.a.c.impl.AxonServerManagedChannel    : Requesting connection details from localhost:8124
+**********************************************
+*                                            *
+*  !!! UNABLE TO CONNECT TO AXON SERVER !!!  *
+*                                            *
+* Are you sure it's running?                 *
+* Don't have Axon Server yet?                *
+* Go to:  https://axoniq.io/go-axon          *
+*                                            *
+**********************************************
+
+To suppress this message, you can
+ - explicitly configure an AxonServer location,
+ - start with -Daxon.axonserver.suppressDownloadMessage=true
+2026-12-07T09:47:50.462Z  WARN 45823 --- [beneficiary-service] [           main] i.a.a.c.impl.AxonServerManagedChannel    : Connecting to AxonServer node [localhost:8124] failed.
+
+io.grpc.StatusRuntimeException: UNAVAILABLE: io exception
+	at io.grpc.stub.ClientCalls.toStatusRuntimeException(ClientCalls.java:268) ~[grpc-stub-1.69.0.jar!/:1.69.0]
+	at io.grpc.stub.ClientCalls.getUnchecked(ClientCalls.java:249) ~[grpc-stub-1.69.0.jar!/:1.69.0]
+	at io.grpc.stub.ClientCalls.blockingUnaryCall(ClientCalls.java:167) ~[grpc-stub-1.69.0.jar!/:1.69.0]
+	at io.axoniq.axonserver.grpc.control.PlatformServiceGrpc$PlatformServiceBlockingStub.getPlatformServer(PlatformServiceGrpc.java:251) ~[axonserver-connector-java-2024.2.2.jar!/:2024.2.2]
+	at io.axoniq.axonserver.connector.impl.AxonServerManagedChannel.connectChannel(AxonServerManagedChannel.java:122) ~[axonserver-connector-java-2024.2.2.jar!/:2024.2.2]
+	at io.axoniq.axonserver.connector.impl.AxonServerManagedChannel.createConnection(AxonServerManagedChannel.java:343) ~[axonserver-connector-java-2024.2.2.jar!/:2024.2.2]
+	at io.axoniq.axonserver.connector.impl.AxonServerManagedChannel.ensureConnected(AxonServerManagedChannel.java:308) ~[axonserver-connector-java-2024.2.2.jar!/:2024.2.2]
+	at io.axoniq.axonserver.connector.impl.AxonServerManagedChannel.getState(AxonServerManagedChannel.java:235) ~[axonserver-connector-java-2024.2.2.jar!/:2024.2.2]
+	at io.axoniq.axonserver.connector.impl.ContextConnection.ensureConnected(ContextConnection.java:237) ~[axonserver-connector-java-2024.2.2.jar!/:2024.2.2]
+	at io.axoniq.axonserver.connector.impl.ContextConnection.connect(ContextConnection.java:165) ~[axonserver-connector-java-2024.2.2.jar!/:2024.2.2]
+	at io.axoniq.axonserver.connector.AxonServerConnectionFactory.connect(AxonServerConnectionFactory.java:166) ~[axonserver-connector-java-2024.2.2.jar!/:2024.2.2]
+	at org.axonframework.axonserver.connector.AxonServerConnectionManager.createConnection(AxonServerConnectionManager.java:137) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at java.base/java.util.concurrent.ConcurrentHashMap.computeIfAbsent(ConcurrentHashMap.java:1708) ~[na:na]
+	at org.axonframework.axonserver.connector.AxonServerConnectionManager.getConnection(AxonServerConnectionManager.java:133) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.command.AxonServerCommandBus.subscribe(AxonServerCommandBus.java:215) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.modelling.command.AggregateAnnotationCommandHandler.lambda$null$1(AggregateAnnotationCommandHandler.java:152) ~[axon-modelling-4.11.2.jar!/:4.11.2]
+	at java.base/java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:197) ~[na:na]
+	at java.base/java.util.HashMap$KeySpliterator.forEachRemaining(HashMap.java:1707) ~[na:na]
+	at java.base/java.util.stream.AbstractPipeline.copyInto(AbstractPipeline.java:509) ~[na:na]
+	at java.base/java.util.stream.AbstractPipeline.wrapAndCopyInto(AbstractPipeline.java:499) ~[na:na]
+	at java.base/java.util.stream.ForEachOps$ForEachOp.evaluateSequential(ForEachOps.java:150) ~[na:na]
+	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.evaluateSequential(ForEachOps.java:173) ~[na:na]
+	at java.base/java.util.stream.AbstractPipeline.evaluate(AbstractPipeline.java:234) ~[na:na]
+	at java.base/java.util.stream.ReferencePipeline.forEach(ReferencePipeline.java:596) ~[na:na]
+	at java.base/java.util.stream.ReferencePipeline$7$1.accept(ReferencePipeline.java:276) ~[na:na]
+	at java.base/java.util.HashMap$EntrySpliterator.forEachRemaining(HashMap.java:1850) ~[na:na]
+	at java.base/java.util.stream.AbstractPipeline.copyInto(AbstractPipeline.java:509) ~[na:na]
+	at java.base/java.util.stream.AbstractPipeline.wrapAndCopyInto(AbstractPipeline.java:499) ~[na:na]
+	at java.base/java.util.stream.ReduceOps$ReduceOp.evaluateSequential(ReduceOps.java:921) ~[na:na]
+	at java.base/java.util.stream.AbstractPipeline.evaluate(AbstractPipeline.java:234) ~[na:na]
+	at java.base/java.util.stream.ReferencePipeline.collect(ReferencePipeline.java:682) ~[na:na]
+	at org.axonframework.modelling.command.AggregateAnnotationCommandHandler.subscribe(AggregateAnnotationCommandHandler.java:155) ~[axon-modelling-4.11.2.jar!/:4.11.2]
+	at org.axonframework.config.AggregateConfigurer.lambda$initialize$34(AggregateConfigurer.java:458) ~[axon-configuration-4.11.2.jar!/:4.11.2]
+	at org.axonframework.config.LifecycleOperations.lambda$onStart$0(LifecycleOperations.java:62) ~[axon-configuration-4.11.2.jar!/:4.11.2]
+	at java.base/java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:197) ~[na:na]
+	at java.base/java.util.Spliterators$ArraySpliterator.forEachRemaining(Spliterators.java:992) ~[na:na]
+	at java.base/java.util.stream.AbstractPipeline.copyInto(AbstractPipeline.java:509) ~[na:na]
+	at java.base/java.util.stream.AbstractPipeline.wrapAndCopyInto(AbstractPipeline.java:499) ~[na:na]
+	at java.base/java.util.stream.ReduceOps$ReduceOp.evaluateSequential(ReduceOps.java:921) ~[na:na]
+	at java.base/java.util.stream.AbstractPipeline.evaluate(AbstractPipeline.java:234) ~[na:na]
+	at java.base/java.util.stream.ReferencePipeline.reduce(ReferencePipeline.java:662) ~[na:na]
+	at org.axonframework.config.DefaultConfigurer.invokeLifecycleHandlers(DefaultConfigurer.java:1065) ~[axon-configuration-4.11.2.jar!/:4.11.2]
+	at org.axonframework.config.DefaultConfigurer.invokeStartHandlers(DefaultConfigurer.java:1011) ~[axon-configuration-4.11.2.jar!/:4.11.2]
+	at org.axonframework.config.DefaultConfigurer$ConfigurationImpl.start(DefaultConfigurer.java:1161) ~[axon-configuration-4.11.2.jar!/:4.11.2]
+	at org.axonframework.spring.config.SpringAxonConfiguration.start(SpringAxonConfiguration.java:89) ~[axon-spring-4.11.2.jar!/:4.11.2]
+	at org.springframework.context.support.DefaultLifecycleProcessor.doStart(DefaultLifecycleProcessor.java:405) ~[spring-context-6.2.7.jar!/:6.2.7]
+	at org.springframework.context.support.DefaultLifecycleProcessor.doStart(DefaultLifecycleProcessor.java:394) ~[spring-context-6.2.7.jar!/:6.2.7]
+	at org.springframework.context.support.DefaultLifecycleProcessor$LifecycleGroup.start(DefaultLifecycleProcessor.java:586) ~[spring-context-6.2.7.jar!/:6.2.7]
+	at java.base/java.lang.Iterable.forEach(Iterable.java:75) ~[na:na]
+	at org.springframework.context.support.DefaultLifecycleProcessor.startBeans(DefaultLifecycleProcessor.java:364) ~[spring-context-6.2.7.jar!/:6.2.7]
+	at org.springframework.context.support.DefaultLifecycleProcessor.onRefresh(DefaultLifecycleProcessor.java:310) ~[spring-context-6.2.7.jar!/:6.2.7]
+	at org.springframework.context.support.AbstractApplicationContext.finishRefresh(AbstractApplicationContext.java:1006) ~[spring-context-6.2.7.jar!/:6.2.7]
+	at org.springframework.context.support.AbstractApplicationContext.refresh(AbstractApplicationContext.java:630) ~[spring-context-6.2.7.jar!/:6.2.7]
+	at org.springframework.boot.web.servlet.context.ServletWebServerApplicationContext.refresh(ServletWebServerApplicationContext.java:146) ~[spring-boot-3.5.0.jar!/:3.5.0]
+	at org.springframework.boot.SpringApplication.refresh(SpringApplication.java:753) ~[spring-boot-3.5.0.jar!/:3.5.0]
+	at org.springframework.boot.SpringApplication.refreshContext(SpringApplication.java:439) ~[spring-boot-3.5.0.jar!/:3.5.0]
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:318) ~[spring-boot-3.5.0.jar!/:3.5.0]
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1362) ~[spring-boot-3.5.0.jar!/:3.5.0]
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1351) ~[spring-boot-3.5.0.jar!/:3.5.0]
+	at ma.enset.beneficiary.BeneficiaryApplication.main(BeneficiaryApplication.java:9) ~[!/:1.0.0-SNAPSHOT]
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method) ~[na:na]
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77) ~[na:na]
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43) ~[na:na]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569) ~[na:na]
+	at org.springframework.boot.loader.launch.Launcher.launch(Launcher.java:102) ~[beneficiary-service-1.0.0-SNAPSHOT.jar:1.0.0-SNAPSHOT]
+	at org.springframework.boot.loader.launch.Launcher.launch(Launcher.java:64) ~[beneficiary-service-1.0.0-SNAPSHOT.jar:1.0.0-SNAPSHOT]
+	at org.springframework.boot.loader.launch.JarLauncher.main(JarLauncher.java:40) ~[beneficiary-service-1.0.0-SNAPSHOT.jar:1.0.0-SNAPSHOT]
+Caused by: io.grpc.netty.shaded.io.netty.channel.AbstractChannel$AnnotatedConnectException: finishConnect(..) failed: Connection refused: localhost/[0:0:0:0:0:0:0:1]:8124
+Caused by: java.net.ConnectException: finishConnect(..) failed: Connection refused
+	at io.grpc.netty.shaded.io.netty.channel.unix.Errors.newConnectException0(Errors.java:166) ~[grpc-netty-shaded-1.69.0.jar!/:1.69.0]
+	at io.grpc.netty.shaded.io.netty.channel.unix.Errors.handleConnectErrno(Errors.java:131) ~[grpc-netty-shaded-1.69.0.jar!/:1.69.0]
+	at io.grpc.netty.shaded.io.netty.channel.unix.Socket.finishConnect(Socket.java:359) ~[grpc-netty-shaded-1.69.0.jar!/:1.69.0]
+	at io.grpc.netty.shaded.io.netty.channel.epoll.AbstractEpollChannel$AbstractEpollUnsafe.doFinishConnect(AbstractEpollChannel.java:715) ~[grpc-netty-shaded-1.69.0.jar!/:1.69.0]
+	at io.grpc.netty.shaded.io.netty.channel.epoll.AbstractEpollChannel$AbstractEpollUnsafe.finishConnect(AbstractEpollChannel.java:692) ~[grpc-netty-shaded-1.69.0.jar!/:1.69.0]
+	at io.grpc.netty.shaded.io.netty.channel.epoll.AbstractEpollChannel$AbstractEpollUnsafe.epollOutReady(AbstractEpollChannel.java:567) ~[grpc-netty-shaded-1.69.0.jar!/:1.69.0]
+	at io.grpc.netty.shaded.io.netty.channel.epoll.EpollEventLoop.processReady(EpollEventLoop.java:491) ~[grpc-netty-shaded-1.69.0.jar!/:1.69.0]
+	at io.grpc.netty.shaded.io.netty.channel.epoll.EpollEventLoop.run(EpollEventLoop.java:399) ~[grpc-netty-shaded-1.69.0.jar!/:1.69.0]
+	at io.grpc.netty.shaded.io.netty.util.concurrent.SingleThreadEventExecutor$4.run(SingleThreadEventExecutor.java:994) ~[grpc-netty-shaded-1.69.0.jar!/:1.69.0]
+	at io.grpc.netty.shaded.io.netty.util.internal.ThreadExecutorMap$2.run(ThreadExecutorMap.java:74) ~[grpc-netty-shaded-1.69.0.jar!/:1.69.0]
+	at io.grpc.netty.shaded.io.netty.util.concurrent.FastThreadLocalRunnable.run(FastThreadLocalRunnable.java:30) ~[grpc-netty-shaded-1.69.0.jar!/:1.69.0]
+	at java.base/java.lang.Thread.run(Thread.java:840) ~[na:na]
+
+2026-12-07T09:47:50.476Z  INFO 45823 --- [beneficiary-service] [           main] i.a.a.c.impl.AxonServerManagedChannel    : Failed to get connection to AxonServer. Scheduling a reconnect in 2000ms
+2026-12-07T09:47:50.562Z  INFO 45823 --- [beneficiary-service] [           main] i.a.a.c.command.impl.CommandChannelImpl  : CommandChannel for context 'default' connected, 0 command handlers registered
+2026-12-07T09:47:50.571Z  INFO 45823 --- [beneficiary-service] [           main] i.a.a.c.command.impl.CommandChannelImpl  : Registered handler for command 'ma.enset.beneficiary.common.CreateBeneficiaryCommand' in context 'default'
+2026-12-07T09:47:50.689Z  INFO 45823 --- [beneficiary-service] [           main] i.a.a.c.query.impl.QueryChannelImpl      : Error on QueryChannel for context default
+
+io.grpc.StatusRuntimeException: UNAVAILABLE
+	at io.grpc.Status.asRuntimeException(Status.java:532) ~[grpc-api-1.69.0.jar!/:1.69.0]
+	at io.grpc.stub.ClientCalls$StreamObserverToCallListenerAdapter.onClose(ClientCalls.java:481) ~[grpc-stub-1.69.0.jar!/:1.69.0]
+	at io.axoniq.axonserver.connector.impl.AxonServerManagedChannel$FailingCall.start(AxonServerManagedChannel.java:421) ~[axonserver-connector-java-2024.2.2.jar!/:2024.2.2]
+	at io.grpc.stub.ClientCalls.startCall(ClientCalls.java:335) ~[grpc-stub-1.69.0.jar!/:1.69.0]
+	at io.grpc.stub.ClientCalls.asyncStreamingRequestCall(ClientCalls.java:326) ~[grpc-stub-1.69.0.jar!/:1.69.0]
+	at io.grpc.stub.ClientCalls.asyncBidiStreamingCall(ClientCalls.java:123) ~[grpc-stub-1.69.0.jar!/:1.69.0]
+	at io.axoniq.axonserver.grpc.query.QueryServiceGrpc$QueryServiceStub.openStream(QueryServiceGrpc.java:236) ~[axonserver-connector-java-2024.2.2.jar!/:2024.2.2]
+	at io.axoniq.axonserver.connector.query.impl.QueryChannelImpl.doConnectQueryStream(QueryChannelImpl.java:247) ~[axonserver-connector-java-2024.2.2.jar!/:2024.2.2]
+	at io.axoniq.axonserver.connector.query.impl.QueryChannelImpl.registerQueryHandler(QueryChannelImpl.java:306) ~[axonserver-connector-java-2024.2.2.jar!/:2024.2.2]
+	at org.axonframework.axonserver.connector.query.AxonServerQueryBus.subscribe(AxonServerQueryBus.java:266) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.queryhandling.annotation.AnnotationQueryHandlerAdapter.lambda$subscribe$1(AnnotationQueryHandlerAdapter.java:96) ~[axon-messaging-4.11.2.jar!/:4.11.2]
+	at java.base/java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:197) ~[na:na]
+	at java.base/java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:197) ~[na:na]
+	at java.base/java.util.stream.ReferencePipeline$2$1.accept(ReferencePipeline.java:179) ~[na:na]
+	at java.base/java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:197) ~[na:na]
+	at java.base/java.util.TreeMap$KeySpliterator.forEachRemaining(TreeMap.java:3064) ~[na:na]
+	at java.base/java.util.stream.AbstractPipeline.copyInto(AbstractPipeline.java:509) ~[na:na]
+	at java.base/java.util.stream.AbstractPipeline.wrapAndCopyInto(AbstractPipeline.java:499) ~[na:na]
+	at java.base/java.util.stream.ReduceOps$ReduceOp.evaluateSequential(ReduceOps.java:921) ~[na:na]
+	at java.base/java.util.stream.AbstractPipeline.evaluate(AbstractPipeline.java:234) ~[na:na]
+	at java.base/java.util.stream.ReferencePipeline.collect(ReferencePipeline.java:682) ~[na:na]
+	at org.axonframework.queryhandling.annotation.AnnotationQueryHandlerAdapter.subscribe(AnnotationQueryHandlerAdapter.java:101) ~[axon-messaging-4.11.2.jar!/:4.11.2]
+	at org.axonframework.config.DefaultConfigurer.lambda$null$46(DefaultConfigurer.java:875) ~[axon-configuration-4.11.2.jar!/:4.11.2]
+	at org.axonframework.config.MessageHandlerRegistrar.start(MessageHandlerRegistrar.java:90) ~[axon-configuration-4.11.2.jar!/:4.11.2]
+	at org.axonframework.lifecycle.Lifecycle$LifecycleRegistry.lambda$onStart$0(Lifecycle.java:68) ~[axon-messaging-4.11.2.jar!/:4.11.2]
+	at java.base/java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:197) ~[na:na]
+	at java.base/java.util.Spliterators$ArraySpliterator.forEachRemaining(Spliterators.java:992) ~[na:na]
+	at java.base/java.util.stream.AbstractPipeline.copyInto(AbstractPipeline.java:509) ~[na:na]
+	at java.base/java.util.stream.AbstractPipeline.wrapAndCopyInto(AbstractPipeline.java:499) ~[na:na]
+	at java.base/java.util.stream.ReduceOps$ReduceOp.evaluateSequential(ReduceOps.java:921) ~[na:na]
+	at java.base/java.util.stream.AbstractPipeline.evaluate(AbstractPipeline.java:234) ~[na:na]
+	at java.base/java.util.stream.ReferencePipeline.reduce(ReferencePipeline.java:662) ~[na:na]
+	at org.axonframework.config.DefaultConfigurer.invokeLifecycleHandlers(DefaultConfigurer.java:1065) ~[axon-configuration-4.11.2.jar!/:4.11.2]
+	at org.axonframework.config.DefaultConfigurer.invokeStartHandlers(DefaultConfigurer.java:1011) ~[axon-configuration-4.11.2.jar!/:4.11.2]
+	at org.axonframework.config.DefaultConfigurer$ConfigurationImpl.start(DefaultConfigurer.java:1161) ~[axon-configuration-4.11.2.jar!/:4.11.2]
+	at org.axonframework.spring.config.SpringAxonConfiguration.start(SpringAxonConfiguration.java:89) ~[axon-spring-4.11.2.jar!/:4.11.2]
+	at org.springframework.context.support.DefaultLifecycleProcessor.doStart(DefaultLifecycleProcessor.java:405) ~[spring-context-6.2.7.jar!/:6.2.7]
+	at org.springframework.context.support.DefaultLifecycleProcessor.doStart(DefaultLifecycleProcessor.java:394) ~[spring-context-6.2.7.jar!/:6.2.7]
+	at org.springframework.context.support.DefaultLifecycleProcessor$LifecycleGroup.start(DefaultLifecycleProcessor.java:586) ~[spring-context-6.2.7.jar!/:6.2.7]
+	at java.base/java.lang.Iterable.forEach(Iterable.java:75) ~[na:na]
+	at org.springframework.context.support.DefaultLifecycleProcessor.startBeans(DefaultLifecycleProcessor.java:364) ~[spring-context-6.2.7.jar!/:6.2.7]
+	at org.springframework.context.support.DefaultLifecycleProcessor.onRefresh(DefaultLifecycleProcessor.java:310) ~[spring-context-6.2.7.jar!/:6.2.7]
+	at org.springframework.context.support.AbstractApplicationContext.finishRefresh(AbstractApplicationContext.java:1006) ~[spring-context-6.2.7.jar!/:6.2.7]
+	at org.springframework.context.support.AbstractApplicationContext.refresh(AbstractApplicationContext.java:630) ~[spring-context-6.2.7.jar!/:6.2.7]
+	at org.springframework.boot.web.servlet.context.ServletWebServerApplicationContext.refresh(ServletWebServerApplicationContext.java:146) ~[spring-boot-3.5.0.jar!/:3.5.0]
+	at org.springframework.boot.SpringApplication.refresh(SpringApplication.java:753) ~[spring-boot-3.5.0.jar!/:3.5.0]
+	at org.springframework.boot.SpringApplication.refreshContext(SpringApplication.java:439) ~[spring-boot-3.5.0.jar!/:3.5.0]
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:318) ~[spring-boot-3.5.0.jar!/:3.5.0]
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1362) ~[spring-boot-3.5.0.jar!/:3.5.0]
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1351) ~[spring-boot-3.5.0.jar!/:3.5.0]
+	at ma.enset.beneficiary.BeneficiaryApplication.main(BeneficiaryApplication.java:9) ~[!/:1.0.0-SNAPSHOT]
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method) ~[na:na]
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77) ~[na:na]
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43) ~[na:na]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569) ~[na:na]
+	at org.springframework.boot.loader.launch.Launcher.launch(Launcher.java:102) ~[beneficiary-service-1.0.0-SNAPSHOT.jar:1.0.0-SNAPSHOT]
+	at org.springframework.boot.loader.launch.Launcher.launch(Launcher.java:64) ~[beneficiary-service-1.0.0-SNAPSHOT.jar:1.0.0-SNAPSHOT]
+	at org.springframework.boot.loader.launch.JarLauncher.main(JarLauncher.java:40) ~[beneficiary-service-1.0.0-SNAPSHOT.jar:1.0.0-SNAPSHOT]
+
+2026-12-07T09:47:50.693Z  INFO 45823 --- [beneficiary-service] [           main] i.a.a.c.query.impl.QueryChannelImpl      : QueryChannel for context 'default' connected, 0 registrations resubscribed
+2026-12-07T09:47:50.712Z  INFO 45823 --- [beneficiary-service] [           main] i.a.a.c.query.impl.QueryChannelImpl      : Registered handler for query 'ma.enset.beneficiary.query.BeneficiaryQueries$ById : ma.enset.beneficiary.query.Beneficiary' in context 'default'
+2026-12-07T09:47:50.721Z  INFO 45823 --- [beneficiary-service] [           main] i.a.a.c.query.impl.QueryChannelImpl      : Registered handler for query 'ma.enset.beneficiary.query.BeneficiaryQueries$All : ma.enset.beneficiary.query.BeneficiaryQueries$AllResult' in context 'default'
+2026-12-07T09:47:50.876Z  INFO 45823 --- [beneficiary-service] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 18081 (http) with context path '/'
+2026-12-07T09:47:50.938Z  INFO 45823 --- [beneficiary-service] [           main] m.e.beneficiary.BeneficiaryApplication   : Started BeneficiaryApplication in 27.129 seconds (process running for 28.74)
+2026-12-07T09:47:51.603Z  INFO 45823 --- [beneficiary-service] [io-18081-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-07T09:47:51.608Z  INFO 45823 --- [beneficiary-service] [io-18081-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-12-07T09:47:51.615Z  INFO 45823 --- [beneficiary-service] [io-18081-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 6 ms
+2026-12-07T09:47:52.402Z  INFO 45823 --- [beneficiary-service] [io-18081-exec-1] i.a.a.c.impl.AxonServerManagedChannel    : Requesting connection details from localhost:8124
+**********************************************
+*                                            *
+*  !!! UNABLE TO CONNECT TO AXON SERVER !!!  *
+*                                            *
+* Are you sure it's running?                 *
+* Don't have Axon Server yet?                *
+* Go to:  https://axoniq.io/go-axon          *
+*                                            *
+**********************************************
+
+To suppress this message, you can
+ - explicitly configure an AxonServer location,
+ - start with -Daxon.axonserver.suppressDownloadMessage=true
+2026-12-07T09:47:52.463Z  WARN 45823 --- [beneficiary-service] [io-18081-exec-1] i.a.a.c.impl.AxonServerManagedChannel    : Connecting to AxonServer node [localhost:8124] failed: UNAVAILABLE: io exception
+2026-12-07T09:47:52.463Z  INFO 45823 --- [beneficiary-service] [io-18081-exec-1] i.a.a.c.impl.AxonServerManagedChannel    : Failed to get connection to AxonServer. Scheduling a reconnect in 2000ms
+2026-12-07T09:47:52.602Z ERROR 45823 --- [beneficiary-service] [io-18081-exec-1] o.a.c.c.C.[.[.[/].[dispatcherServlet]    : Servlet.service() for servlet [dispatcherServlet] in context with path [] threw exception [Request processing failed: java.util.concurrent.CompletionException: org.axonframework.axonserver.connector.query.AxonServerQueryDispatchException: UNAVAILABLE] with root cause
+
+org.axonframework.axonserver.connector.query.AxonServerQueryDispatchException: UNAVAILABLE
+	at org.axonframework.axonserver.connector.ErrorCode.lambda$static$17(ErrorCode.java:123) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.ErrorCode.convert(ErrorCode.java:201) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.ErrorCode.convert(ErrorCode.java:232) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.ErrorCode.convert(ErrorCode.java:221) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at java.base/java.util.Optional.map(Optional.java:260) ~[na:na]
+	at org.axonframework.axonserver.connector.query.AxonServerQueryBus$ResponseProcessingTask.run(AxonServerQueryBus.java:1030) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.PriorityRunnable.run(PriorityRunnable.java:58) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136) ~[na:na]
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635) ~[na:na]
+	at java.base/java.lang.Thread.run(Thread.java:840) ~[na:na]
+
+2026-12-07T09:47:52.909Z  WARN 45823 --- [beneficiary-service] [eneficiaries]-0] o.a.e.TrackingEventProcessor             : Fetch Segments for Processor 'beneficiaries' failed: io.grpc.StatusRuntimeException: UNAVAILABLE. Preparing for retry in 1s
+
+org.axonframework.eventsourcing.eventstore.EventStoreException: io.grpc.StatusRuntimeException: UNAVAILABLE
+	at org.axonframework.axonserver.connector.event.axon.AxonServerEventStore$AxonIQEventStorageEngine.createHeadToken(AxonServerEventStore.java:637) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.eventsourcing.eventstore.AbstractEventStore.createHeadToken(AbstractEventStore.java:176) ~[axon-eventsourcing-4.11.2.jar!/:4.11.2]
+	at org.axonframework.eventhandling.TrackingEventProcessorConfiguration.lambda$new$1(TrackingEventProcessorConfiguration.java:88) ~[axon-messaging-4.11.2.jar!/:4.11.2]
+	at org.axonframework.eventhandling.TrackingEventProcessor$WorkerLauncher.lambda$run$1(TrackingEventProcessor.java:1277) ~[axon-messaging-4.11.2.jar!/:4.11.2]
+	at org.axonframework.common.transaction.TransactionManager.executeInTransaction(TransactionManager.java:47) ~[axon-messaging-4.11.2.jar!/:4.11.2]
+	at org.axonframework.eventhandling.TrackingEventProcessor$WorkerLauncher.run(TrackingEventProcessor.java:1275) ~[axon-messaging-4.11.2.jar!/:4.11.2]
+	at java.base/java.lang.Thread.run(Thread.java:840) ~[na:na]
+Caused by: java.util.concurrent.ExecutionException: io.grpc.StatusRuntimeException: UNAVAILABLE
+	at java.base/java.util.concurrent.CompletableFuture.reportGet(CompletableFuture.java:396) ~[na:na]
+	at java.base/java.util.concurrent.CompletableFuture.get(CompletableFuture.java:2096) ~[na:na]
+	at org.axonframework.axonserver.connector.event.axon.AxonServerEventStore$AxonIQEventStorageEngine.createHeadToken(AxonServerEventStore.java:631) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	... 6 common frames omitted
+Caused by: io.grpc.StatusRuntimeException: UNAVAILABLE
+	at io.grpc.Status.asRuntimeException(Status.java:532) ~[grpc-api-1.69.0.jar!/:1.69.0]
+	at io.grpc.stub.ClientCalls$StreamObserverToCallListenerAdapter.onClose(ClientCalls.java:481) ~[grpc-stub-1.69.0.jar!/:1.69.0]
+	at io.axoniq.axonserver.connector.impl.AxonServerManagedChannel$FailingCall.start(AxonServerManagedChannel.java:421) ~[axonserver-connector-java-2024.2.2.jar!/:2024.2.2]
+	at io.grpc.stub.ClientCalls.startCall(ClientCalls.java:335) ~[grpc-stub-1.69.0.jar!/:1.69.0]
+	at io.grpc.stub.ClientCalls.asyncUnaryRequestCall(ClientCalls.java:311) ~[grpc-stub-1.69.0.jar!/:1.69.0]
+	at io.grpc.stub.ClientCalls.asyncUnaryRequestCall(ClientCalls.java:299) ~[grpc-stub-1.69.0.jar!/:1.69.0]
+	at io.grpc.stub.ClientCalls.asyncUnaryCall(ClientCalls.java:77) ~[grpc-stub-1.69.0.jar!/:1.69.0]
+	at io.axoniq.axonserver.grpc.event.EventStoreGrpc$EventStoreStub.getLastToken(EventStoreGrpc.java:617) ~[axonserver-connector-java-2024.2.2.jar!/:2024.2.2]
+	at io.axoniq.axonserver.connector.event.impl.EventChannelImpl.getLastToken(EventChannelImpl.java:449) ~[axonserver-connector-java-2024.2.2.jar!/:2024.2.2]
+	at org.axonframework.axonserver.connector.event.axon.AxonServerEventStore$AxonIQEventStorageEngine.createHeadToken(AxonServerEventStore.java:630) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	... 6 common frames omitted
+
+2026-12-07T09:47:53.322Z ERROR 45823 --- [beneficiary-service] [io-18081-exec-3] o.a.c.c.C.[.[.[/].[dispatcherServlet]    : Servlet.service() for servlet [dispatcherServlet] in context with path [] threw exception [Request processing failed: java.util.concurrent.CompletionException: org.axonframework.axonserver.connector.query.AxonServerQueryDispatchException: UNAVAILABLE] with root cause
+
+org.axonframework.axonserver.connector.query.AxonServerQueryDispatchException: UNAVAILABLE
+	at org.axonframework.axonserver.connector.ErrorCode.lambda$static$17(ErrorCode.java:123) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.ErrorCode.convert(ErrorCode.java:201) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.ErrorCode.convert(ErrorCode.java:232) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.ErrorCode.convert(ErrorCode.java:221) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at java.base/java.util.Optional.map(Optional.java:260) ~[na:na]
+	at org.axonframework.axonserver.connector.query.AxonServerQueryBus$ResponseProcessingTask.run(AxonServerQueryBus.java:1030) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.PriorityRunnable.run(PriorityRunnable.java:58) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136) ~[na:na]
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635) ~[na:na]
+	at java.base/java.lang.Thread.run(Thread.java:840) ~[na:na]
+
+2026-12-07T09:47:53.838Z ERROR 45823 --- [beneficiary-service] [io-18081-exec-2] o.a.c.c.C.[.[.[/].[dispatcherServlet]    : Servlet.service() for servlet [dispatcherServlet] in context with path [] threw exception [Request processing failed: java.util.concurrent.CompletionException: org.axonframework.axonserver.connector.query.AxonServerQueryDispatchException: UNAVAILABLE] with root cause
+
+org.axonframework.axonserver.connector.query.AxonServerQueryDispatchException: UNAVAILABLE
+	at org.axonframework.axonserver.connector.ErrorCode.lambda$static$17(ErrorCode.java:123) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.ErrorCode.convert(ErrorCode.java:201) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.ErrorCode.convert(ErrorCode.java:232) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.ErrorCode.convert(ErrorCode.java:221) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at java.base/java.util.Optional.map(Optional.java:260) ~[na:na]
+	at org.axonframework.axonserver.connector.query.AxonServerQueryBus$ResponseProcessingTask.run(AxonServerQueryBus.java:1030) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.PriorityRunnable.run(PriorityRunnable.java:58) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136) ~[na:na]
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635) ~[na:na]
+	at java.base/java.lang.Thread.run(Thread.java:840) ~[na:na]
+
+2026-12-07T09:47:53.915Z  INFO 45823 --- [beneficiary-service] [eneficiaries]-0] o.a.e.TrackingEventProcessor             : Fetching Segments for Processor 'beneficiaries' still failing: io.grpc.StatusRuntimeException: UNAVAILABLE. Preparing for retry in 2s
+2026-12-07T09:47:54.357Z ERROR 45823 --- [beneficiary-service] [io-18081-exec-4] o.a.c.c.C.[.[.[/].[dispatcherServlet]    : Servlet.service() for servlet [dispatcherServlet] in context with path [] threw exception [Request processing failed: java.util.concurrent.CompletionException: org.axonframework.axonserver.connector.query.AxonServerQueryDispatchException: UNAVAILABLE] with root cause
+
+org.axonframework.axonserver.connector.query.AxonServerQueryDispatchException: UNAVAILABLE
+	at org.axonframework.axonserver.connector.ErrorCode.lambda$static$17(ErrorCode.java:123) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.ErrorCode.convert(ErrorCode.java:201) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.ErrorCode.convert(ErrorCode.java:232) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.ErrorCode.convert(ErrorCode.java:221) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at java.base/java.util.Optional.map(Optional.java:260) ~[na:na]
+	at org.axonframework.axonserver.connector.query.AxonServerQueryBus$ResponseProcessingTask.run(AxonServerQueryBus.java:1030) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.PriorityRunnable.run(PriorityRunnable.java:58) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136) ~[na:na]
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635) ~[na:na]
+	at java.base/java.lang.Thread.run(Thread.java:840) ~[na:na]
+
+2026-12-07T09:47:54.395Z  INFO 45823 --- [beneficiary-service] [5823@majda-hp-0] i.a.a.c.impl.AxonServerManagedChannel    : Requesting connection details from localhost:8124
+**********************************************
+*                                            *
+*  !!! UNABLE TO CONNECT TO AXON SERVER !!!  *
+*                                            *
+* Are you sure it's running?                 *
+* Don't have Axon Server yet?                *
+* Go to:  https://axoniq.io/go-axon          *
+*                                            *
+**********************************************
+
+To suppress this message, you can
+ - explicitly configure an AxonServer location,
+ - start with -Daxon.axonserver.suppressDownloadMessage=true
+2026-12-07T09:47:54.425Z  WARN 45823 --- [beneficiary-service] [5823@majda-hp-0] i.a.a.c.impl.AxonServerManagedChannel    : Connecting to AxonServer node [localhost:8124] failed: UNAVAILABLE: io exception
+2026-12-07T09:47:54.426Z  INFO 45823 --- [beneficiary-service] [5823@majda-hp-0] i.a.a.c.impl.AxonServerManagedChannel    : Failed to get connection to AxonServer. Scheduling a reconnect in 2000ms
+2026-12-07T09:47:54.873Z ERROR 45823 --- [beneficiary-service] [io-18081-exec-5] o.a.c.c.C.[.[.[/].[dispatcherServlet]    : Servlet.service() for servlet [dispatcherServlet] in context with path [] threw exception [Request processing failed: java.util.concurrent.CompletionException: org.axonframework.axonserver.connector.query.AxonServerQueryDispatchException: UNAVAILABLE] with root cause
+
+org.axonframework.axonserver.connector.query.AxonServerQueryDispatchException: UNAVAILABLE
+	at org.axonframework.axonserver.connector.ErrorCode.lambda$static$17(ErrorCode.java:123) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.ErrorCode.convert(ErrorCode.java:201) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.ErrorCode.convert(ErrorCode.java:232) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.ErrorCode.convert(ErrorCode.java:221) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at java.base/java.util.Optional.map(Optional.java:260) ~[na:na]
+	at org.axonframework.axonserver.connector.query.AxonServerQueryBus$ResponseProcessingTask.run(AxonServerQueryBus.java:1030) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.PriorityRunnable.run(PriorityRunnable.java:58) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136) ~[na:na]
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635) ~[na:na]
+	at java.base/java.lang.Thread.run(Thread.java:840) ~[na:na]
+
+2026-12-07T09:47:55.382Z ERROR 45823 --- [beneficiary-service] [io-18081-exec-6] o.a.c.c.C.[.[.[/].[dispatcherServlet]    : Servlet.service() for servlet [dispatcherServlet] in context with path [] threw exception [Request processing failed: java.util.concurrent.CompletionException: org.axonframework.axonserver.connector.query.AxonServerQueryDispatchException: UNAVAILABLE] with root cause
+
+org.axonframework.axonserver.connector.query.AxonServerQueryDispatchException: UNAVAILABLE
+	at org.axonframework.axonserver.connector.ErrorCode.lambda$static$17(ErrorCode.java:123) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.ErrorCode.convert(ErrorCode.java:201) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.ErrorCode.convert(ErrorCode.java:232) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.ErrorCode.convert(ErrorCode.java:221) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at java.base/java.util.Optional.map(Optional.java:260) ~[na:na]
+	at org.axonframework.axonserver.connector.query.AxonServerQueryBus$ResponseProcessingTask.run(AxonServerQueryBus.java:1030) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.PriorityRunnable.run(PriorityRunnable.java:58) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136) ~[na:na]
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635) ~[na:na]
+	at java.base/java.lang.Thread.run(Thread.java:840) ~[na:na]
+
+2026-12-07T09:47:55.895Z ERROR 45823 --- [beneficiary-service] [io-18081-exec-7] o.a.c.c.C.[.[.[/].[dispatcherServlet]    : Servlet.service() for servlet [dispatcherServlet] in context with path [] threw exception [Request processing failed: java.util.concurrent.CompletionException: org.axonframework.axonserver.connector.query.AxonServerQueryDispatchException: UNAVAILABLE] with root cause
+
+org.axonframework.axonserver.connector.query.AxonServerQueryDispatchException: UNAVAILABLE
+	at org.axonframework.axonserver.connector.ErrorCode.lambda$static$17(ErrorCode.java:123) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.ErrorCode.convert(ErrorCode.java:201) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.ErrorCode.convert(ErrorCode.java:232) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.ErrorCode.convert(ErrorCode.java:221) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at java.base/java.util.Optional.map(Optional.java:260) ~[na:na]
+	at org.axonframework.axonserver.connector.query.AxonServerQueryBus$ResponseProcessingTask.run(AxonServerQueryBus.java:1030) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.PriorityRunnable.run(PriorityRunnable.java:58) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136) ~[na:na]
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635) ~[na:na]
+	at java.base/java.lang.Thread.run(Thread.java:840) ~[na:na]
+
+2026-12-07T09:47:55.919Z  INFO 45823 --- [beneficiary-service] [eneficiaries]-0] o.a.e.TrackingEventProcessor             : Fetching Segments for Processor 'beneficiaries' still failing: io.grpc.StatusRuntimeException: UNAVAILABLE. Preparing for retry in 4s
+2026-12-07T09:47:56.408Z  INFO 45823 --- [beneficiary-service] [io-18081-exec-8] i.a.a.c.impl.AxonServerManagedChannel    : Requesting connection details from localhost:8124
+**********************************************
+*                                            *
+*  !!! UNABLE TO CONNECT TO AXON SERVER !!!  *
+*                                            *
+* Are you sure it's running?                 *
+* Don't have Axon Server yet?                *
+* Go to:  https://axoniq.io/go-axon          *
+*                                            *
+**********************************************
+
+To suppress this message, you can
+ - explicitly configure an AxonServer location,
+ - start with -Daxon.axonserver.suppressDownloadMessage=true
+2026-12-07T09:47:56.420Z  WARN 45823 --- [beneficiary-service] [io-18081-exec-8] i.a.a.c.impl.AxonServerManagedChannel    : Connecting to AxonServer node [localhost:8124] failed: UNAVAILABLE: io exception
+2026-12-07T09:47:56.421Z  INFO 45823 --- [beneficiary-service] [io-18081-exec-8] i.a.a.c.impl.AxonServerManagedChannel    : Failed to get connection to AxonServer. Scheduling a reconnect in 2000ms
+2026-12-07T09:47:56.422Z ERROR 45823 --- [beneficiary-service] [io-18081-exec-8] o.a.c.c.C.[.[.[/].[dispatcherServlet]    : Servlet.service() for servlet [dispatcherServlet] in context with path [] threw exception [Request processing failed: java.util.concurrent.CompletionException: org.axonframework.axonserver.connector.query.AxonServerQueryDispatchException: UNAVAILABLE] with root cause
+
+org.axonframework.axonserver.connector.query.AxonServerQueryDispatchException: UNAVAILABLE
+	at org.axonframework.axonserver.connector.ErrorCode.lambda$static$17(ErrorCode.java:123) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.ErrorCode.convert(ErrorCode.java:201) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.ErrorCode.convert(ErrorCode.java:232) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.ErrorCode.convert(ErrorCode.java:221) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at java.base/java.util.Optional.map(Optional.java:260) ~[na:na]
+	at org.axonframework.axonserver.connector.query.AxonServerQueryBus$ResponseProcessingTask.run(AxonServerQueryBus.java:1030) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.PriorityRunnable.run(PriorityRunnable.java:58) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136) ~[na:na]
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635) ~[na:na]
+	at java.base/java.lang.Thread.run(Thread.java:840) ~[na:na]
+
+2026-12-07T09:47:56.931Z ERROR 45823 --- [beneficiary-service] [io-18081-exec-9] o.a.c.c.C.[.[.[/].[dispatcherServlet]    : Servlet.service() for servlet [dispatcherServlet] in context with path [] threw exception [Request processing failed: java.util.concurrent.CompletionException: org.axonframework.axonserver.connector.query.AxonServerQueryDispatchException: UNAVAILABLE] with root cause
+
+org.axonframework.axonserver.connector.query.AxonServerQueryDispatchException: UNAVAILABLE
+	at org.axonframework.axonserver.connector.ErrorCode.lambda$static$17(ErrorCode.java:123) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.ErrorCode.convert(ErrorCode.java:201) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.ErrorCode.convert(ErrorCode.java:232) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.ErrorCode.convert(ErrorCode.java:221) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at java.base/java.util.Optional.map(Optional.java:260) ~[na:na]
+	at org.axonframework.axonserver.connector.query.AxonServerQueryBus$ResponseProcessingTask.run(AxonServerQueryBus.java:1030) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.PriorityRunnable.run(PriorityRunnable.java:58) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136) ~[na:na]
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635) ~[na:na]
+	at java.base/java.lang.Thread.run(Thread.java:840) ~[na:na]
+
+2026-12-07T09:47:57.444Z ERROR 45823 --- [beneficiary-service] [o-18081-exec-10] o.a.c.c.C.[.[.[/].[dispatcherServlet]    : Servlet.service() for servlet [dispatcherServlet] in context with path [] threw exception [Request processing failed: java.util.concurrent.CompletionException: org.axonframework.axonserver.connector.query.AxonServerQueryDispatchException: UNAVAILABLE] with root cause
+
+org.axonframework.axonserver.connector.query.AxonServerQueryDispatchException: UNAVAILABLE
+	at org.axonframework.axonserver.connector.ErrorCode.lambda$static$17(ErrorCode.java:123) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.ErrorCode.convert(ErrorCode.java:201) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.ErrorCode.convert(ErrorCode.java:232) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.ErrorCode.convert(ErrorCode.java:221) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at java.base/java.util.Optional.map(Optional.java:260) ~[na:na]
+	at org.axonframework.axonserver.connector.query.AxonServerQueryBus$ResponseProcessingTask.run(AxonServerQueryBus.java:1030) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.PriorityRunnable.run(PriorityRunnable.java:58) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136) ~[na:na]
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635) ~[na:na]
+	at java.base/java.lang.Thread.run(Thread.java:840) ~[na:na]
+
+2026-12-07T09:47:57.959Z ERROR 45823 --- [beneficiary-service] [io-18081-exec-1] o.a.c.c.C.[.[.[/].[dispatcherServlet]    : Servlet.service() for servlet [dispatcherServlet] in context with path [] threw exception [Request processing failed: java.util.concurrent.CompletionException: org.axonframework.axonserver.connector.query.AxonServerQueryDispatchException: UNAVAILABLE] with root cause
+
+org.axonframework.axonserver.connector.query.AxonServerQueryDispatchException: UNAVAILABLE
+	at org.axonframework.axonserver.connector.ErrorCode.lambda$static$17(ErrorCode.java:123) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.ErrorCode.convert(ErrorCode.java:201) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.ErrorCode.convert(ErrorCode.java:232) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.ErrorCode.convert(ErrorCode.java:221) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at java.base/java.util.Optional.map(Optional.java:260) ~[na:na]
+	at org.axonframework.axonserver.connector.query.AxonServerQueryBus$ResponseProcessingTask.run(AxonServerQueryBus.java:1030) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.PriorityRunnable.run(PriorityRunnable.java:58) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136) ~[na:na]
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635) ~[na:na]
+	at java.base/java.lang.Thread.run(Thread.java:840) ~[na:na]
+
+2026-12-07T09:47:58.411Z  INFO 45823 --- [beneficiary-service] [5823@majda-hp-1] i.a.a.c.impl.AxonServerManagedChannel    : Requesting connection details from localhost:8124
+**********************************************
+*                                            *
+*  !!! UNABLE TO CONNECT TO AXON SERVER !!!  *
+*                                            *
+* Are you sure it's running?                 *
+* Don't have Axon Server yet?                *
+* Go to:  https://axoniq.io/go-axon          *
+*                                            *
+**********************************************
+
+To suppress this message, you can
+ - explicitly configure an AxonServer location,
+ - start with -Daxon.axonserver.suppressDownloadMessage=true
+2026-12-07T09:47:58.433Z  WARN 45823 --- [beneficiary-service] [5823@majda-hp-1] i.a.a.c.impl.AxonServerManagedChannel    : Connecting to AxonServer node [localhost:8124] failed: UNAVAILABLE: io exception
+2026-12-07T09:47:58.435Z  INFO 45823 --- [beneficiary-service] [5823@majda-hp-1] i.a.a.c.impl.AxonServerManagedChannel    : Failed to get connection to AxonServer. Scheduling a reconnect in 2000ms
+2026-12-07T09:47:58.478Z ERROR 45823 --- [beneficiary-service] [io-18081-exec-3] o.a.c.c.C.[.[.[/].[dispatcherServlet]    : Servlet.service() for servlet [dispatcherServlet] in context with path [] threw exception [Request processing failed: java.util.concurrent.CompletionException: org.axonframework.axonserver.connector.query.AxonServerQueryDispatchException: UNAVAILABLE] with root cause
+
+org.axonframework.axonserver.connector.query.AxonServerQueryDispatchException: UNAVAILABLE
+	at org.axonframework.axonserver.connector.ErrorCode.lambda$static$17(ErrorCode.java:123) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.ErrorCode.convert(ErrorCode.java:201) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.ErrorCode.convert(ErrorCode.java:232) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.ErrorCode.convert(ErrorCode.java:221) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at java.base/java.util.Optional.map(Optional.java:260) ~[na:na]
+	at org.axonframework.axonserver.connector.query.AxonServerQueryBus$ResponseProcessingTask.run(AxonServerQueryBus.java:1030) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.PriorityRunnable.run(PriorityRunnable.java:58) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136) ~[na:na]
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635) ~[na:na]
+	at java.base/java.lang.Thread.run(Thread.java:840) ~[na:na]
+
+2026-12-07T09:47:58.989Z ERROR 45823 --- [beneficiary-service] [io-18081-exec-2] o.a.c.c.C.[.[.[/].[dispatcherServlet]    : Servlet.service() for servlet [dispatcherServlet] in context with path [] threw exception [Request processing failed: java.util.concurrent.CompletionException: org.axonframework.axonserver.connector.query.AxonServerQueryDispatchException: UNAVAILABLE] with root cause
+
+org.axonframework.axonserver.connector.query.AxonServerQueryDispatchException: UNAVAILABLE
+	at org.axonframework.axonserver.connector.ErrorCode.lambda$static$17(ErrorCode.java:123) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.ErrorCode.convert(ErrorCode.java:201) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.ErrorCode.convert(ErrorCode.java:232) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.ErrorCode.convert(ErrorCode.java:221) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at java.base/java.util.Optional.map(Optional.java:260) ~[na:na]
+	at org.axonframework.axonserver.connector.query.AxonServerQueryBus$ResponseProcessingTask.run(AxonServerQueryBus.java:1030) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.PriorityRunnable.run(PriorityRunnable.java:58) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136) ~[na:na]
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635) ~[na:na]
+	at java.base/java.lang.Thread.run(Thread.java:840) ~[na:na]
+
+2026-12-07T09:47:59.502Z ERROR 45823 --- [beneficiary-service] [io-18081-exec-4] o.a.c.c.C.[.[.[/].[dispatcherServlet]    : Servlet.service() for servlet [dispatcherServlet] in context with path [] threw exception [Request processing failed: java.util.concurrent.CompletionException: org.axonframework.axonserver.connector.query.AxonServerQueryDispatchException: UNAVAILABLE] with root cause
+
+org.axonframework.axonserver.connector.query.AxonServerQueryDispatchException: UNAVAILABLE
+	at org.axonframework.axonserver.connector.ErrorCode.lambda$static$17(ErrorCode.java:123) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.ErrorCode.convert(ErrorCode.java:201) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.ErrorCode.convert(ErrorCode.java:232) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.ErrorCode.convert(ErrorCode.java:221) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at java.base/java.util.Optional.map(Optional.java:260) ~[na:na]
+	at org.axonframework.axonserver.connector.query.AxonServerQueryBus$ResponseProcessingTask.run(AxonServerQueryBus.java:1030) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.PriorityRunnable.run(PriorityRunnable.java:58) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136) ~[na:na]
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635) ~[na:na]
+	at java.base/java.lang.Thread.run(Thread.java:840) ~[na:na]
+
+2026-12-07T09:47:59.923Z  INFO 45823 --- [beneficiary-service] [eneficiaries]-0] o.a.e.TrackingEventProcessor             : Fetching Segments for Processor 'beneficiaries' still failing: io.grpc.StatusRuntimeException: UNAVAILABLE. Preparing for retry in 8s
+2026-12-07T09:48:00.017Z ERROR 45823 --- [beneficiary-service] [io-18081-exec-5] o.a.c.c.C.[.[.[/].[dispatcherServlet]    : Servlet.service() for servlet [dispatcherServlet] in context with path [] threw exception [Request processing failed: java.util.concurrent.CompletionException: org.axonframework.axonserver.connector.query.AxonServerQueryDispatchException: UNAVAILABLE] with root cause
+
+org.axonframework.axonserver.connector.query.AxonServerQueryDispatchException: UNAVAILABLE
+	at org.axonframework.axonserver.connector.ErrorCode.lambda$static$17(ErrorCode.java:123) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.ErrorCode.convert(ErrorCode.java:201) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.ErrorCode.convert(ErrorCode.java:232) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.ErrorCode.convert(ErrorCode.java:221) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at java.base/java.util.Optional.map(Optional.java:260) ~[na:na]
+	at org.axonframework.axonserver.connector.query.AxonServerQueryBus$ResponseProcessingTask.run(AxonServerQueryBus.java:1030) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.PriorityRunnable.run(PriorityRunnable.java:58) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136) ~[na:na]
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635) ~[na:na]
+	at java.base/java.lang.Thread.run(Thread.java:840) ~[na:na]
+
+2026-12-07T09:48:00.438Z  INFO 45823 --- [beneficiary-service] [5823@majda-hp-1] i.a.a.c.impl.AxonServerManagedChannel    : Requesting connection details from localhost:8124
+**********************************************
+*                                            *
+*  !!! UNABLE TO CONNECT TO AXON SERVER !!!  *
+*                                            *
+* Are you sure it's running?                 *
+* Don't have Axon Server yet?                *
+* Go to:  https://axoniq.io/go-axon          *
+*                                            *
+**********************************************
+
+To suppress this message, you can
+ - explicitly configure an AxonServer location,
+ - start with -Daxon.axonserver.suppressDownloadMessage=true
+2026-12-07T09:48:00.448Z  WARN 45823 --- [beneficiary-service] [5823@majda-hp-1] i.a.a.c.impl.AxonServerManagedChannel    : Connecting to AxonServer node [localhost:8124] failed: UNAVAILABLE: io exception
+2026-12-07T09:48:00.449Z  INFO 45823 --- [beneficiary-service] [5823@majda-hp-1] i.a.a.c.impl.AxonServerManagedChannel    : Failed to get connection to AxonServer. Scheduling a reconnect in 2000ms
+2026-12-07T09:48:00.531Z ERROR 45823 --- [beneficiary-service] [io-18081-exec-6] o.a.c.c.C.[.[.[/].[dispatcherServlet]    : Servlet.service() for servlet [dispatcherServlet] in context with path [] threw exception [Request processing failed: java.util.concurrent.CompletionException: org.axonframework.axonserver.connector.query.AxonServerQueryDispatchException: UNAVAILABLE] with root cause
+
+org.axonframework.axonserver.connector.query.AxonServerQueryDispatchException: UNAVAILABLE
+	at org.axonframework.axonserver.connector.ErrorCode.lambda$static$17(ErrorCode.java:123) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.ErrorCode.convert(ErrorCode.java:201) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.ErrorCode.convert(ErrorCode.java:232) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.ErrorCode.convert(ErrorCode.java:221) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at java.base/java.util.Optional.map(Optional.java:260) ~[na:na]
+	at org.axonframework.axonserver.connector.query.AxonServerQueryBus$ResponseProcessingTask.run(AxonServerQueryBus.java:1030) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.PriorityRunnable.run(PriorityRunnable.java:58) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136) ~[na:na]
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635) ~[na:na]
+	at java.base/java.lang.Thread.run(Thread.java:840) ~[na:na]
+
+2026-12-07T09:48:01.044Z ERROR 45823 --- [beneficiary-service] [io-18081-exec-7] o.a.c.c.C.[.[.[/].[dispatcherServlet]    : Servlet.service() for servlet [dispatcherServlet] in context with path [] threw exception [Request processing failed: java.util.concurrent.CompletionException: org.axonframework.axonserver.connector.query.AxonServerQueryDispatchException: UNAVAILABLE] with root cause
+
+org.axonframework.axonserver.connector.query.AxonServerQueryDispatchException: UNAVAILABLE
+	at org.axonframework.axonserver.connector.ErrorCode.lambda$static$17(ErrorCode.java:123) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.ErrorCode.convert(ErrorCode.java:201) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.ErrorCode.convert(ErrorCode.java:232) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.ErrorCode.convert(ErrorCode.java:221) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at java.base/java.util.Optional.map(Optional.java:260) ~[na:na]
+	at org.axonframework.axonserver.connector.query.AxonServerQueryBus$ResponseProcessingTask.run(AxonServerQueryBus.java:1030) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.PriorityRunnable.run(PriorityRunnable.java:58) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136) ~[na:na]
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635) ~[na:na]
+	at java.base/java.lang.Thread.run(Thread.java:840) ~[na:na]
+
+2026-12-07T09:48:01.556Z ERROR 45823 --- [beneficiary-service] [io-18081-exec-8] o.a.c.c.C.[.[.[/].[dispatcherServlet]    : Servlet.service() for servlet [dispatcherServlet] in context with path [] threw exception [Request processing failed: java.util.concurrent.CompletionException: org.axonframework.axonserver.connector.query.AxonServerQueryDispatchException: UNAVAILABLE] with root cause
+
+org.axonframework.axonserver.connector.query.AxonServerQueryDispatchException: UNAVAILABLE
+	at org.axonframework.axonserver.connector.ErrorCode.lambda$static$17(ErrorCode.java:123) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.ErrorCode.convert(ErrorCode.java:201) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.ErrorCode.convert(ErrorCode.java:232) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.ErrorCode.convert(ErrorCode.java:221) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at java.base/java.util.Optional.map(Optional.java:260) ~[na:na]
+	at org.axonframework.axonserver.connector.query.AxonServerQueryBus$ResponseProcessingTask.run(AxonServerQueryBus.java:1030) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.PriorityRunnable.run(PriorityRunnable.java:58) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136) ~[na:na]
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635) ~[na:na]
+	at java.base/java.lang.Thread.run(Thread.java:840) ~[na:na]
+
+2026-12-07T09:48:02.070Z ERROR 45823 --- [beneficiary-service] [io-18081-exec-9] o.a.c.c.C.[.[.[/].[dispatcherServlet]    : Servlet.service() for servlet [dispatcherServlet] in context with path [] threw exception [Request processing failed: java.util.concurrent.CompletionException: org.axonframework.axonserver.connector.query.AxonServerQueryDispatchException: UNAVAILABLE] with root cause
+
+org.axonframework.axonserver.connector.query.AxonServerQueryDispatchException: UNAVAILABLE
+	at org.axonframework.axonserver.connector.ErrorCode.lambda$static$17(ErrorCode.java:123) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.ErrorCode.convert(ErrorCode.java:201) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.ErrorCode.convert(ErrorCode.java:232) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.ErrorCode.convert(ErrorCode.java:221) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at java.base/java.util.Optional.map(Optional.java:260) ~[na:na]
+	at org.axonframework.axonserver.connector.query.AxonServerQueryBus$ResponseProcessingTask.run(AxonServerQueryBus.java:1030) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.PriorityRunnable.run(PriorityRunnable.java:58) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136) ~[na:na]
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635) ~[na:na]
+	at java.base/java.lang.Thread.run(Thread.java:840) ~[na:na]
+
+2026-12-07T09:48:02.453Z  INFO 45823 --- [beneficiary-service] [5823@majda-hp-1] i.a.a.c.impl.AxonServerManagedChannel    : Requesting connection details from localhost:8124
+**********************************************
+*                                            *
+*  !!! UNABLE TO CONNECT TO AXON SERVER !!!  *
+*                                            *
+* Are you sure it's running?                 *
+* Don't have Axon Server yet?                *
+* Go to:  https://axoniq.io/go-axon          *
+*                                            *
+**********************************************
+
+To suppress this message, you can
+ - explicitly configure an AxonServer location,
+ - start with -Daxon.axonserver.suppressDownloadMessage=true
+2026-12-07T09:48:02.468Z  WARN 45823 --- [beneficiary-service] [5823@majda-hp-1] i.a.a.c.impl.AxonServerManagedChannel    : Connecting to AxonServer node [localhost:8124] failed: UNAVAILABLE: io exception
+2026-12-07T09:48:02.468Z  INFO 45823 --- [beneficiary-service] [5823@majda-hp-1] i.a.a.c.impl.AxonServerManagedChannel    : Failed to get connection to AxonServer. Scheduling a reconnect in 2000ms
+2026-12-07T09:48:02.580Z ERROR 45823 --- [beneficiary-service] [o-18081-exec-10] o.a.c.c.C.[.[.[/].[dispatcherServlet]    : Servlet.service() for servlet [dispatcherServlet] in context with path [] threw exception [Request processing failed: java.util.concurrent.CompletionException: org.axonframework.axonserver.connector.query.AxonServerQueryDispatchException: UNAVAILABLE] with root cause
+
+org.axonframework.axonserver.connector.query.AxonServerQueryDispatchException: UNAVAILABLE
+	at org.axonframework.axonserver.connector.ErrorCode.lambda$static$17(ErrorCode.java:123) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.ErrorCode.convert(ErrorCode.java:201) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.ErrorCode.convert(ErrorCode.java:232) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.ErrorCode.convert(ErrorCode.java:221) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at java.base/java.util.Optional.map(Optional.java:260) ~[na:na]
+	at org.axonframework.axonserver.connector.query.AxonServerQueryBus$ResponseProcessingTask.run(AxonServerQueryBus.java:1030) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.PriorityRunnable.run(PriorityRunnable.java:58) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136) ~[na:na]
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635) ~[na:na]
+	at java.base/java.lang.Thread.run(Thread.java:840) ~[na:na]
+
+2026-12-07T09:48:03.095Z ERROR 45823 --- [beneficiary-service] [io-18081-exec-1] o.a.c.c.C.[.[.[/].[dispatcherServlet]    : Servlet.service() for servlet [dispatcherServlet] in context with path [] threw exception [Request processing failed: java.util.concurrent.CompletionException: org.axonframework.axonserver.connector.query.AxonServerQueryDispatchException: UNAVAILABLE] with root cause
+
+org.axonframework.axonserver.connector.query.AxonServerQueryDispatchException: UNAVAILABLE
+	at org.axonframework.axonserver.connector.ErrorCode.lambda$static$17(ErrorCode.java:123) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.ErrorCode.convert(ErrorCode.java:201) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.ErrorCode.convert(ErrorCode.java:232) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.ErrorCode.convert(ErrorCode.java:221) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at java.base/java.util.Optional.map(Optional.java:260) ~[na:na]
+	at org.axonframework.axonserver.connector.query.AxonServerQueryBus$ResponseProcessingTask.run(AxonServerQueryBus.java:1030) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.PriorityRunnable.run(PriorityRunnable.java:58) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136) ~[na:na]
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635) ~[na:na]
+	at java.base/java.lang.Thread.run(Thread.java:840) ~[na:na]
+
+2026-12-07T09:48:03.607Z ERROR 45823 --- [beneficiary-service] [io-18081-exec-3] o.a.c.c.C.[.[.[/].[dispatcherServlet]    : Servlet.service() for servlet [dispatcherServlet] in context with path [] threw exception [Request processing failed: java.util.concurrent.CompletionException: org.axonframework.axonserver.connector.query.AxonServerQueryDispatchException: UNAVAILABLE] with root cause
+
+org.axonframework.axonserver.connector.query.AxonServerQueryDispatchException: UNAVAILABLE
+	at org.axonframework.axonserver.connector.ErrorCode.lambda$static$17(ErrorCode.java:123) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.ErrorCode.convert(ErrorCode.java:201) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.ErrorCode.convert(ErrorCode.java:232) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.ErrorCode.convert(ErrorCode.java:221) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at java.base/java.util.Optional.map(Optional.java:260) ~[na:na]
+	at org.axonframework.axonserver.connector.query.AxonServerQueryBus$ResponseProcessingTask.run(AxonServerQueryBus.java:1030) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.PriorityRunnable.run(PriorityRunnable.java:58) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136) ~[na:na]
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635) ~[na:na]
+	at java.base/java.lang.Thread.run(Thread.java:840) ~[na:na]
+
+2026-12-07T09:48:04.116Z ERROR 45823 --- [beneficiary-service] [io-18081-exec-2] o.a.c.c.C.[.[.[/].[dispatcherServlet]    : Servlet.service() for servlet [dispatcherServlet] in context with path [] threw exception [Request processing failed: java.util.concurrent.CompletionException: org.axonframework.axonserver.connector.query.AxonServerQueryDispatchException: UNAVAILABLE] with root cause
+
+org.axonframework.axonserver.connector.query.AxonServerQueryDispatchException: UNAVAILABLE
+	at org.axonframework.axonserver.connector.ErrorCode.lambda$static$17(ErrorCode.java:123) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.ErrorCode.convert(ErrorCode.java:201) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.ErrorCode.convert(ErrorCode.java:232) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.ErrorCode.convert(ErrorCode.java:221) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at java.base/java.util.Optional.map(Optional.java:260) ~[na:na]
+	at org.axonframework.axonserver.connector.query.AxonServerQueryBus$ResponseProcessingTask.run(AxonServerQueryBus.java:1030) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.PriorityRunnable.run(PriorityRunnable.java:58) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136) ~[na:na]
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635) ~[na:na]
+	at java.base/java.lang.Thread.run(Thread.java:840) ~[na:na]
+
+2026-12-07T09:48:04.476Z  INFO 45823 --- [beneficiary-service] [5823@majda-hp-0] i.a.a.c.impl.AxonServerManagedChannel    : Requesting connection details from localhost:8124
+**********************************************
+*                                            *
+*  !!! UNABLE TO CONNECT TO AXON SERVER !!!  *
+*                                            *
+* Are you sure it's running?                 *
+* Don't have Axon Server yet?                *
+* Go to:  https://axoniq.io/go-axon          *
+*                                            *
+**********************************************
+
+To suppress this message, you can
+ - explicitly configure an AxonServer location,
+ - start with -Daxon.axonserver.suppressDownloadMessage=true
+2026-12-07T09:48:04.504Z  WARN 45823 --- [beneficiary-service] [5823@majda-hp-0] i.a.a.c.impl.AxonServerManagedChannel    : Connecting to AxonServer node [localhost:8124] failed: UNAVAILABLE: io exception
+2026-12-07T09:48:04.504Z  INFO 45823 --- [beneficiary-service] [5823@majda-hp-0] i.a.a.c.impl.AxonServerManagedChannel    : Failed to get connection to AxonServer. Scheduling a reconnect in 2000ms
+2026-12-07T09:48:04.633Z ERROR 45823 --- [beneficiary-service] [io-18081-exec-4] o.a.c.c.C.[.[.[/].[dispatcherServlet]    : Servlet.service() for servlet [dispatcherServlet] in context with path [] threw exception [Request processing failed: java.util.concurrent.CompletionException: org.axonframework.axonserver.connector.query.AxonServerQueryDispatchException: UNAVAILABLE] with root cause
+
+org.axonframework.axonserver.connector.query.AxonServerQueryDispatchException: UNAVAILABLE
+	at org.axonframework.axonserver.connector.ErrorCode.lambda$static$17(ErrorCode.java:123) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.ErrorCode.convert(ErrorCode.java:201) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.ErrorCode.convert(ErrorCode.java:232) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.ErrorCode.convert(ErrorCode.java:221) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at java.base/java.util.Optional.map(Optional.java:260) ~[na:na]
+	at org.axonframework.axonserver.connector.query.AxonServerQueryBus$ResponseProcessingTask.run(AxonServerQueryBus.java:1030) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.PriorityRunnable.run(PriorityRunnable.java:58) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136) ~[na:na]
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635) ~[na:na]
+	at java.base/java.lang.Thread.run(Thread.java:840) ~[na:na]
+
+2026-12-07T09:48:05.147Z ERROR 45823 --- [beneficiary-service] [io-18081-exec-5] o.a.c.c.C.[.[.[/].[dispatcherServlet]    : Servlet.service() for servlet [dispatcherServlet] in context with path [] threw exception [Request processing failed: java.util.concurrent.CompletionException: org.axonframework.axonserver.connector.query.AxonServerQueryDispatchException: UNAVAILABLE] with root cause
+
+org.axonframework.axonserver.connector.query.AxonServerQueryDispatchException: UNAVAILABLE
+	at org.axonframework.axonserver.connector.ErrorCode.lambda$static$17(ErrorCode.java:123) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.ErrorCode.convert(ErrorCode.java:201) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.ErrorCode.convert(ErrorCode.java:232) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.ErrorCode.convert(ErrorCode.java:221) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at java.base/java.util.Optional.map(Optional.java:260) ~[na:na]
+	at org.axonframework.axonserver.connector.query.AxonServerQueryBus$ResponseProcessingTask.run(AxonServerQueryBus.java:1030) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.PriorityRunnable.run(PriorityRunnable.java:58) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136) ~[na:na]
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635) ~[na:na]
+	at java.base/java.lang.Thread.run(Thread.java:840) ~[na:na]
+
+2026-12-07T09:48:05.676Z ERROR 45823 --- [beneficiary-service] [io-18081-exec-6] o.a.c.c.C.[.[.[/].[dispatcherServlet]    : Servlet.service() for servlet [dispatcherServlet] in context with path [] threw exception [Request processing failed: java.util.concurrent.CompletionException: org.axonframework.axonserver.connector.query.AxonServerQueryDispatchException: UNAVAILABLE] with root cause
+
+org.axonframework.axonserver.connector.query.AxonServerQueryDispatchException: UNAVAILABLE
+	at org.axonframework.axonserver.connector.ErrorCode.lambda$static$17(ErrorCode.java:123) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.ErrorCode.convert(ErrorCode.java:201) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.ErrorCode.convert(ErrorCode.java:232) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.ErrorCode.convert(ErrorCode.java:221) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at java.base/java.util.Optional.map(Optional.java:260) ~[na:na]
+	at org.axonframework.axonserver.connector.query.AxonServerQueryBus$ResponseProcessingTask.run(AxonServerQueryBus.java:1030) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.PriorityRunnable.run(PriorityRunnable.java:58) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136) ~[na:na]
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635) ~[na:na]
+	at java.base/java.lang.Thread.run(Thread.java:840) ~[na:na]
+
+2026-12-07T09:48:06.221Z ERROR 45823 --- [beneficiary-service] [io-18081-exec-7] o.a.c.c.C.[.[.[/].[dispatcherServlet]    : Servlet.service() for servlet [dispatcherServlet] in context with path [] threw exception [Request processing failed: java.util.concurrent.CompletionException: org.axonframework.axonserver.connector.query.AxonServerQueryDispatchException: UNAVAILABLE] with root cause
+
+org.axonframework.axonserver.connector.query.AxonServerQueryDispatchException: UNAVAILABLE
+	at org.axonframework.axonserver.connector.ErrorCode.lambda$static$17(ErrorCode.java:123) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.ErrorCode.convert(ErrorCode.java:201) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.ErrorCode.convert(ErrorCode.java:232) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.ErrorCode.convert(ErrorCode.java:221) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at java.base/java.util.Optional.map(Optional.java:260) ~[na:na]
+	at org.axonframework.axonserver.connector.query.AxonServerQueryBus$ResponseProcessingTask.run(AxonServerQueryBus.java:1030) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.PriorityRunnable.run(PriorityRunnable.java:58) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136) ~[na:na]
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635) ~[na:na]
+	at java.base/java.lang.Thread.run(Thread.java:840) ~[na:na]
+
+2026-12-07T09:48:06.506Z  INFO 45823 --- [beneficiary-service] [5823@majda-hp-1] i.a.a.c.impl.AxonServerManagedChannel    : Requesting connection details from localhost:8124
+**********************************************
+*                                            *
+*  !!! UNABLE TO CONNECT TO AXON SERVER !!!  *
+*                                            *
+* Are you sure it's running?                 *
+* Don't have Axon Server yet?                *
+* Go to:  https://axoniq.io/go-axon          *
+*                                            *
+**********************************************
+
+To suppress this message, you can
+ - explicitly configure an AxonServer location,
+ - start with -Daxon.axonserver.suppressDownloadMessage=true
+2026-12-07T09:48:06.518Z  WARN 45823 --- [beneficiary-service] [5823@majda-hp-1] i.a.a.c.impl.AxonServerManagedChannel    : Connecting to AxonServer node [localhost:8124] failed: UNAVAILABLE: io exception
+2026-12-07T09:48:06.519Z  INFO 45823 --- [beneficiary-service] [5823@majda-hp-1] i.a.a.c.impl.AxonServerManagedChannel    : Failed to get connection to AxonServer. Scheduling a reconnect in 2000ms
+2026-12-07T09:48:06.737Z ERROR 45823 --- [beneficiary-service] [io-18081-exec-8] o.a.c.c.C.[.[.[/].[dispatcherServlet]    : Servlet.service() for servlet [dispatcherServlet] in context with path [] threw exception [Request processing failed: java.util.concurrent.CompletionException: org.axonframework.axonserver.connector.query.AxonServerQueryDispatchException: UNAVAILABLE] with root cause
+
+org.axonframework.axonserver.connector.query.AxonServerQueryDispatchException: UNAVAILABLE
+	at org.axonframework.axonserver.connector.ErrorCode.lambda$static$17(ErrorCode.java:123) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.ErrorCode.convert(ErrorCode.java:201) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.ErrorCode.convert(ErrorCode.java:232) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.ErrorCode.convert(ErrorCode.java:221) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at java.base/java.util.Optional.map(Optional.java:260) ~[na:na]
+	at org.axonframework.axonserver.connector.query.AxonServerQueryBus$ResponseProcessingTask.run(AxonServerQueryBus.java:1030) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.PriorityRunnable.run(PriorityRunnable.java:58) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136) ~[na:na]
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635) ~[na:na]
+	at java.base/java.lang.Thread.run(Thread.java:840) ~[na:na]
+
+2026-12-07T09:48:07.251Z ERROR 45823 --- [beneficiary-service] [io-18081-exec-9] o.a.c.c.C.[.[.[/].[dispatcherServlet]    : Servlet.service() for servlet [dispatcherServlet] in context with path [] threw exception [Request processing failed: java.util.concurrent.CompletionException: org.axonframework.axonserver.connector.query.AxonServerQueryDispatchException: UNAVAILABLE] with root cause
+
+org.axonframework.axonserver.connector.query.AxonServerQueryDispatchException: UNAVAILABLE
+	at org.axonframework.axonserver.connector.ErrorCode.lambda$static$17(ErrorCode.java:123) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.ErrorCode.convert(ErrorCode.java:201) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.ErrorCode.convert(ErrorCode.java:232) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.ErrorCode.convert(ErrorCode.java:221) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at java.base/java.util.Optional.map(Optional.java:260) ~[na:na]
+	at org.axonframework.axonserver.connector.query.AxonServerQueryBus$ResponseProcessingTask.run(AxonServerQueryBus.java:1030) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.PriorityRunnable.run(PriorityRunnable.java:58) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136) ~[na:na]
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635) ~[na:na]
+	at java.base/java.lang.Thread.run(Thread.java:840) ~[na:na]
+
+2026-12-07T09:48:07.768Z ERROR 45823 --- [beneficiary-service] [o-18081-exec-10] o.a.c.c.C.[.[.[/].[dispatcherServlet]    : Servlet.service() for servlet [dispatcherServlet] in context with path [] threw exception [Request processing failed: java.util.concurrent.CompletionException: org.axonframework.axonserver.connector.query.AxonServerQueryDispatchException: UNAVAILABLE] with root cause
+
+org.axonframework.axonserver.connector.query.AxonServerQueryDispatchException: UNAVAILABLE
+	at org.axonframework.axonserver.connector.ErrorCode.lambda$static$17(ErrorCode.java:123) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.ErrorCode.convert(ErrorCode.java:201) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.ErrorCode.convert(ErrorCode.java:232) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.ErrorCode.convert(ErrorCode.java:221) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at java.base/java.util.Optional.map(Optional.java:260) ~[na:na]
+	at org.axonframework.axonserver.connector.query.AxonServerQueryBus$ResponseProcessingTask.run(AxonServerQueryBus.java:1030) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.PriorityRunnable.run(PriorityRunnable.java:58) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136) ~[na:na]
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635) ~[na:na]
+	at java.base/java.lang.Thread.run(Thread.java:840) ~[na:na]
+
+2026-12-07T09:48:07.930Z  INFO 45823 --- [beneficiary-service] [eneficiaries]-0] o.a.e.TrackingEventProcessor             : Fetching Segments for Processor 'beneficiaries' still failing: io.grpc.StatusRuntimeException: UNAVAILABLE. Preparing for retry in 16s
+2026-12-07T09:48:08.278Z ERROR 45823 --- [beneficiary-service] [io-18081-exec-1] o.a.c.c.C.[.[.[/].[dispatcherServlet]    : Servlet.service() for servlet [dispatcherServlet] in context with path [] threw exception [Request processing failed: java.util.concurrent.CompletionException: org.axonframework.axonserver.connector.query.AxonServerQueryDispatchException: UNAVAILABLE] with root cause
+
+org.axonframework.axonserver.connector.query.AxonServerQueryDispatchException: UNAVAILABLE
+	at org.axonframework.axonserver.connector.ErrorCode.lambda$static$17(ErrorCode.java:123) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.ErrorCode.convert(ErrorCode.java:201) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.ErrorCode.convert(ErrorCode.java:232) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.ErrorCode.convert(ErrorCode.java:221) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at java.base/java.util.Optional.map(Optional.java:260) ~[na:na]
+	at org.axonframework.axonserver.connector.query.AxonServerQueryBus$ResponseProcessingTask.run(AxonServerQueryBus.java:1030) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.PriorityRunnable.run(PriorityRunnable.java:58) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136) ~[na:na]
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635) ~[na:na]
+	at java.base/java.lang.Thread.run(Thread.java:840) ~[na:na]
+
+2026-12-07T09:48:08.522Z  INFO 45823 --- [beneficiary-service] [5823@majda-hp-1] i.a.a.c.impl.AxonServerManagedChannel    : Requesting connection details from localhost:8124
+**********************************************
+*                                            *
+*  !!! UNABLE TO CONNECT TO AXON SERVER !!!  *
+*                                            *
+* Are you sure it's running?                 *
+* Don't have Axon Server yet?                *
+* Go to:  https://axoniq.io/go-axon          *
+*                                            *
+**********************************************
+
+To suppress this message, you can
+ - explicitly configure an AxonServer location,
+ - start with -Daxon.axonserver.suppressDownloadMessage=true
+2026-12-07T09:48:08.533Z  WARN 45823 --- [beneficiary-service] [5823@majda-hp-1] i.a.a.c.impl.AxonServerManagedChannel    : Connecting to AxonServer node [localhost:8124] failed: UNAVAILABLE: io exception
+2026-12-07T09:48:08.534Z  INFO 45823 --- [beneficiary-service] [5823@majda-hp-1] i.a.a.c.impl.AxonServerManagedChannel    : Failed to get connection to AxonServer. Scheduling a reconnect in 2000ms
+2026-12-07T09:48:08.797Z ERROR 45823 --- [beneficiary-service] [io-18081-exec-3] o.a.c.c.C.[.[.[/].[dispatcherServlet]    : Servlet.service() for servlet [dispatcherServlet] in context with path [] threw exception [Request processing failed: java.util.concurrent.CompletionException: org.axonframework.axonserver.connector.query.AxonServerQueryDispatchException: UNAVAILABLE] with root cause
+
+org.axonframework.axonserver.connector.query.AxonServerQueryDispatchException: UNAVAILABLE
+	at org.axonframework.axonserver.connector.ErrorCode.lambda$static$17(ErrorCode.java:123) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.ErrorCode.convert(ErrorCode.java:201) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.ErrorCode.convert(ErrorCode.java:232) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.ErrorCode.convert(ErrorCode.java:221) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at java.base/java.util.Optional.map(Optional.java:260) ~[na:na]
+	at org.axonframework.axonserver.connector.query.AxonServerQueryBus$ResponseProcessingTask.run(AxonServerQueryBus.java:1030) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.PriorityRunnable.run(PriorityRunnable.java:58) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136) ~[na:na]
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635) ~[na:na]
+	at java.base/java.lang.Thread.run(Thread.java:840) ~[na:na]
+
+2026-12-07T09:48:09.306Z ERROR 45823 --- [beneficiary-service] [io-18081-exec-2] o.a.c.c.C.[.[.[/].[dispatcherServlet]    : Servlet.service() for servlet [dispatcherServlet] in context with path [] threw exception [Request processing failed: java.util.concurrent.CompletionException: org.axonframework.axonserver.connector.query.AxonServerQueryDispatchException: UNAVAILABLE] with root cause
+
+org.axonframework.axonserver.connector.query.AxonServerQueryDispatchException: UNAVAILABLE
+	at org.axonframework.axonserver.connector.ErrorCode.lambda$static$17(ErrorCode.java:123) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.ErrorCode.convert(ErrorCode.java:201) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.ErrorCode.convert(ErrorCode.java:232) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.ErrorCode.convert(ErrorCode.java:221) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at java.base/java.util.Optional.map(Optional.java:260) ~[na:na]
+	at org.axonframework.axonserver.connector.query.AxonServerQueryBus$ResponseProcessingTask.run(AxonServerQueryBus.java:1030) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.PriorityRunnable.run(PriorityRunnable.java:58) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136) ~[na:na]
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635) ~[na:na]
+	at java.base/java.lang.Thread.run(Thread.java:840) ~[na:na]
+
+2026-12-07T09:48:09.821Z ERROR 45823 --- [beneficiary-service] [io-18081-exec-4] o.a.c.c.C.[.[.[/].[dispatcherServlet]    : Servlet.service() for servlet [dispatcherServlet] in context with path [] threw exception [Request processing failed: java.util.concurrent.CompletionException: org.axonframework.axonserver.connector.query.AxonServerQueryDispatchException: UNAVAILABLE] with root cause
+
+org.axonframework.axonserver.connector.query.AxonServerQueryDispatchException: UNAVAILABLE
+	at org.axonframework.axonserver.connector.ErrorCode.lambda$static$17(ErrorCode.java:123) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.ErrorCode.convert(ErrorCode.java:201) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.ErrorCode.convert(ErrorCode.java:232) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.ErrorCode.convert(ErrorCode.java:221) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at java.base/java.util.Optional.map(Optional.java:260) ~[na:na]
+	at org.axonframework.axonserver.connector.query.AxonServerQueryBus$ResponseProcessingTask.run(AxonServerQueryBus.java:1030) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.PriorityRunnable.run(PriorityRunnable.java:58) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136) ~[na:na]
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635) ~[na:na]
+	at java.base/java.lang.Thread.run(Thread.java:840) ~[na:na]
+
+2026-12-07T09:48:10.342Z ERROR 45823 --- [beneficiary-service] [io-18081-exec-5] o.a.c.c.C.[.[.[/].[dispatcherServlet]    : Servlet.service() for servlet [dispatcherServlet] in context with path [] threw exception [Request processing failed: java.util.concurrent.CompletionException: org.axonframework.axonserver.connector.query.AxonServerQueryDispatchException: UNAVAILABLE] with root cause
+
+org.axonframework.axonserver.connector.query.AxonServerQueryDispatchException: UNAVAILABLE
+	at org.axonframework.axonserver.connector.ErrorCode.lambda$static$17(ErrorCode.java:123) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.ErrorCode.convert(ErrorCode.java:201) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.ErrorCode.convert(ErrorCode.java:232) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.ErrorCode.convert(ErrorCode.java:221) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at java.base/java.util.Optional.map(Optional.java:260) ~[na:na]
+	at org.axonframework.axonserver.connector.query.AxonServerQueryBus$ResponseProcessingTask.run(AxonServerQueryBus.java:1030) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.PriorityRunnable.run(PriorityRunnable.java:58) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136) ~[na:na]
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635) ~[na:na]
+	at java.base/java.lang.Thread.run(Thread.java:840) ~[na:na]
+
+2026-12-07T09:48:10.537Z  INFO 45823 --- [beneficiary-service] [5823@majda-hp-1] i.a.a.c.impl.AxonServerManagedChannel    : Requesting connection details from localhost:8124
+**********************************************
+*                                            *
+*  !!! UNABLE TO CONNECT TO AXON SERVER !!!  *
+*                                            *
+* Are you sure it's running?                 *
+* Don't have Axon Server yet?                *
+* Go to:  https://axoniq.io/go-axon          *
+*                                            *
+**********************************************
+
+To suppress this message, you can
+ - explicitly configure an AxonServer location,
+ - start with -Daxon.axonserver.suppressDownloadMessage=true
+2026-12-07T09:48:10.593Z  WARN 45823 --- [beneficiary-service] [5823@majda-hp-1] i.a.a.c.impl.AxonServerManagedChannel    : Connecting to AxonServer node [localhost:8124] failed: UNAVAILABLE: io exception
+2026-12-07T09:48:10.593Z  INFO 45823 --- [beneficiary-service] [5823@majda-hp-1] i.a.a.c.impl.AxonServerManagedChannel    : Failed to get connection to AxonServer. Scheduling a reconnect in 2000ms
+2026-12-07T09:48:10.872Z ERROR 45823 --- [beneficiary-service] [io-18081-exec-6] o.a.c.c.C.[.[.[/].[dispatcherServlet]    : Servlet.service() for servlet [dispatcherServlet] in context with path [] threw exception [Request processing failed: java.util.concurrent.CompletionException: org.axonframework.axonserver.connector.query.AxonServerQueryDispatchException: UNAVAILABLE] with root cause
+
+org.axonframework.axonserver.connector.query.AxonServerQueryDispatchException: UNAVAILABLE
+	at org.axonframework.axonserver.connector.ErrorCode.lambda$static$17(ErrorCode.java:123) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.ErrorCode.convert(ErrorCode.java:201) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.ErrorCode.convert(ErrorCode.java:232) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.ErrorCode.convert(ErrorCode.java:221) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at java.base/java.util.Optional.map(Optional.java:260) ~[na:na]
+	at org.axonframework.axonserver.connector.query.AxonServerQueryBus$ResponseProcessingTask.run(AxonServerQueryBus.java:1030) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.PriorityRunnable.run(PriorityRunnable.java:58) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136) ~[na:na]
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635) ~[na:na]
+	at java.base/java.lang.Thread.run(Thread.java:840) ~[na:na]
+
+2026-12-07T09:48:11.390Z ERROR 45823 --- [beneficiary-service] [io-18081-exec-7] o.a.c.c.C.[.[.[/].[dispatcherServlet]    : Servlet.service() for servlet [dispatcherServlet] in context with path [] threw exception [Request processing failed: java.util.concurrent.CompletionException: org.axonframework.axonserver.connector.query.AxonServerQueryDispatchException: UNAVAILABLE] with root cause
+
+org.axonframework.axonserver.connector.query.AxonServerQueryDispatchException: UNAVAILABLE
+	at org.axonframework.axonserver.connector.ErrorCode.lambda$static$17(ErrorCode.java:123) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.ErrorCode.convert(ErrorCode.java:201) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.ErrorCode.convert(ErrorCode.java:232) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.ErrorCode.convert(ErrorCode.java:221) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at java.base/java.util.Optional.map(Optional.java:260) ~[na:na]
+	at org.axonframework.axonserver.connector.query.AxonServerQueryBus$ResponseProcessingTask.run(AxonServerQueryBus.java:1030) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.PriorityRunnable.run(PriorityRunnable.java:58) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136) ~[na:na]
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635) ~[na:na]
+	at java.base/java.lang.Thread.run(Thread.java:840) ~[na:na]
+
+2026-12-07T09:48:11.899Z ERROR 45823 --- [beneficiary-service] [io-18081-exec-8] o.a.c.c.C.[.[.[/].[dispatcherServlet]    : Servlet.service() for servlet [dispatcherServlet] in context with path [] threw exception [Request processing failed: java.util.concurrent.CompletionException: org.axonframework.axonserver.connector.query.AxonServerQueryDispatchException: UNAVAILABLE] with root cause
+
+org.axonframework.axonserver.connector.query.AxonServerQueryDispatchException: UNAVAILABLE
+	at org.axonframework.axonserver.connector.ErrorCode.lambda$static$17(ErrorCode.java:123) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.ErrorCode.convert(ErrorCode.java:201) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.ErrorCode.convert(ErrorCode.java:232) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.ErrorCode.convert(ErrorCode.java:221) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at java.base/java.util.Optional.map(Optional.java:260) ~[na:na]
+	at org.axonframework.axonserver.connector.query.AxonServerQueryBus$ResponseProcessingTask.run(AxonServerQueryBus.java:1030) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.PriorityRunnable.run(PriorityRunnable.java:58) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136) ~[na:na]
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635) ~[na:na]
+	at java.base/java.lang.Thread.run(Thread.java:840) ~[na:na]
+
+2026-12-07T09:48:12.410Z ERROR 45823 --- [beneficiary-service] [io-18081-exec-9] o.a.c.c.C.[.[.[/].[dispatcherServlet]    : Servlet.service() for servlet [dispatcherServlet] in context with path [] threw exception [Request processing failed: java.util.concurrent.CompletionException: org.axonframework.axonserver.connector.query.AxonServerQueryDispatchException: UNAVAILABLE] with root cause
+
+org.axonframework.axonserver.connector.query.AxonServerQueryDispatchException: UNAVAILABLE
+	at org.axonframework.axonserver.connector.ErrorCode.lambda$static$17(ErrorCode.java:123) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.ErrorCode.convert(ErrorCode.java:201) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.ErrorCode.convert(ErrorCode.java:232) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.ErrorCode.convert(ErrorCode.java:221) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at java.base/java.util.Optional.map(Optional.java:260) ~[na:na]
+	at org.axonframework.axonserver.connector.query.AxonServerQueryBus$ResponseProcessingTask.run(AxonServerQueryBus.java:1030) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.PriorityRunnable.run(PriorityRunnable.java:58) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136) ~[na:na]
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635) ~[na:na]
+	at java.base/java.lang.Thread.run(Thread.java:840) ~[na:na]
+
+2026-12-07T09:48:12.600Z  INFO 45823 --- [beneficiary-service] [5823@majda-hp-1] i.a.a.c.impl.AxonServerManagedChannel    : Requesting connection details from localhost:8124
+**********************************************
+*                                            *
+*  !!! UNABLE TO CONNECT TO AXON SERVER !!!  *
+*                                            *
+* Are you sure it's running?                 *
+* Don't have Axon Server yet?                *
+* Go to:  https://axoniq.io/go-axon          *
+*                                            *
+**********************************************
+
+To suppress this message, you can
+ - explicitly configure an AxonServer location,
+ - start with -Daxon.axonserver.suppressDownloadMessage=true
+2026-12-07T09:48:12.623Z  WARN 45823 --- [beneficiary-service] [5823@majda-hp-1] i.a.a.c.impl.AxonServerManagedChannel    : Connecting to AxonServer node [localhost:8124] failed: UNAVAILABLE: io exception
+2026-12-07T09:48:12.624Z  INFO 45823 --- [beneficiary-service] [5823@majda-hp-1] i.a.a.c.impl.AxonServerManagedChannel    : Failed to get connection to AxonServer. Scheduling a reconnect in 2000ms
+2026-12-07T09:48:12.927Z ERROR 45823 --- [beneficiary-service] [o-18081-exec-10] o.a.c.c.C.[.[.[/].[dispatcherServlet]    : Servlet.service() for servlet [dispatcherServlet] in context with path [] threw exception [Request processing failed: java.util.concurrent.CompletionException: org.axonframework.axonserver.connector.query.AxonServerQueryDispatchException: UNAVAILABLE] with root cause
+
+org.axonframework.axonserver.connector.query.AxonServerQueryDispatchException: UNAVAILABLE
+	at org.axonframework.axonserver.connector.ErrorCode.lambda$static$17(ErrorCode.java:123) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.ErrorCode.convert(ErrorCode.java:201) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.ErrorCode.convert(ErrorCode.java:232) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.ErrorCode.convert(ErrorCode.java:221) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at java.base/java.util.Optional.map(Optional.java:260) ~[na:na]
+	at org.axonframework.axonserver.connector.query.AxonServerQueryBus$ResponseProcessingTask.run(AxonServerQueryBus.java:1030) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.PriorityRunnable.run(PriorityRunnable.java:58) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136) ~[na:na]
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635) ~[na:na]
+	at java.base/java.lang.Thread.run(Thread.java:840) ~[na:na]
+
+2026-12-07T09:48:13.446Z ERROR 45823 --- [beneficiary-service] [io-18081-exec-1] o.a.c.c.C.[.[.[/].[dispatcherServlet]    : Servlet.service() for servlet [dispatcherServlet] in context with path [] threw exception [Request processing failed: java.util.concurrent.CompletionException: org.axonframework.axonserver.connector.query.AxonServerQueryDispatchException: UNAVAILABLE] with root cause
+
+org.axonframework.axonserver.connector.query.AxonServerQueryDispatchException: UNAVAILABLE
+	at org.axonframework.axonserver.connector.ErrorCode.lambda$static$17(ErrorCode.java:123) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.ErrorCode.convert(ErrorCode.java:201) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.ErrorCode.convert(ErrorCode.java:232) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.ErrorCode.convert(ErrorCode.java:221) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at java.base/java.util.Optional.map(Optional.java:260) ~[na:na]
+	at org.axonframework.axonserver.connector.query.AxonServerQueryBus$ResponseProcessingTask.run(AxonServerQueryBus.java:1030) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.PriorityRunnable.run(PriorityRunnable.java:58) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136) ~[na:na]
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635) ~[na:na]
+	at java.base/java.lang.Thread.run(Thread.java:840) ~[na:na]
+
+2026-12-07T09:48:13.961Z ERROR 45823 --- [beneficiary-service] [io-18081-exec-3] o.a.c.c.C.[.[.[/].[dispatcherServlet]    : Servlet.service() for servlet [dispatcherServlet] in context with path [] threw exception [Request processing failed: java.util.concurrent.CompletionException: org.axonframework.axonserver.connector.query.AxonServerQueryDispatchException: UNAVAILABLE] with root cause
+
+org.axonframework.axonserver.connector.query.AxonServerQueryDispatchException: UNAVAILABLE
+	at org.axonframework.axonserver.connector.ErrorCode.lambda$static$17(ErrorCode.java:123) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.ErrorCode.convert(ErrorCode.java:201) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.ErrorCode.convert(ErrorCode.java:232) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.ErrorCode.convert(ErrorCode.java:221) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at java.base/java.util.Optional.map(Optional.java:260) ~[na:na]
+	at org.axonframework.axonserver.connector.query.AxonServerQueryBus$ResponseProcessingTask.run(AxonServerQueryBus.java:1030) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.PriorityRunnable.run(PriorityRunnable.java:58) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136) ~[na:na]
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635) ~[na:na]
+	at java.base/java.lang.Thread.run(Thread.java:840) ~[na:na]
+
+2026-12-07T09:48:14.478Z ERROR 45823 --- [beneficiary-service] [io-18081-exec-2] o.a.c.c.C.[.[.[/].[dispatcherServlet]    : Servlet.service() for servlet [dispatcherServlet] in context with path [] threw exception [Request processing failed: java.util.concurrent.CompletionException: org.axonframework.axonserver.connector.query.AxonServerQueryDispatchException: UNAVAILABLE] with root cause
+
+org.axonframework.axonserver.connector.query.AxonServerQueryDispatchException: UNAVAILABLE
+	at org.axonframework.axonserver.connector.ErrorCode.lambda$static$17(ErrorCode.java:123) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.ErrorCode.convert(ErrorCode.java:201) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.ErrorCode.convert(ErrorCode.java:232) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.ErrorCode.convert(ErrorCode.java:221) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at java.base/java.util.Optional.map(Optional.java:260) ~[na:na]
+	at org.axonframework.axonserver.connector.query.AxonServerQueryBus$ResponseProcessingTask.run(AxonServerQueryBus.java:1030) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.PriorityRunnable.run(PriorityRunnable.java:58) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136) ~[na:na]
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635) ~[na:na]
+	at java.base/java.lang.Thread.run(Thread.java:840) ~[na:na]
+
+2026-12-07T09:48:14.629Z  INFO 45823 --- [beneficiary-service] [5823@majda-hp-1] i.a.a.c.impl.AxonServerManagedChannel    : Requesting connection details from localhost:8124
+**********************************************
+*                                            *
+*  !!! UNABLE TO CONNECT TO AXON SERVER !!!  *
+*                                            *
+* Are you sure it's running?                 *
+* Don't have Axon Server yet?                *
+* Go to:  https://axoniq.io/go-axon          *
+*                                            *
+**********************************************
+
+To suppress this message, you can
+ - explicitly configure an AxonServer location,
+ - start with -Daxon.axonserver.suppressDownloadMessage=true
+2026-12-07T09:48:14.649Z  WARN 45823 --- [beneficiary-service] [5823@majda-hp-1] i.a.a.c.impl.AxonServerManagedChannel    : Connecting to AxonServer node [localhost:8124] failed: UNAVAILABLE: io exception
+2026-12-07T09:48:14.649Z  INFO 45823 --- [beneficiary-service] [5823@majda-hp-1] i.a.a.c.impl.AxonServerManagedChannel    : Failed to get connection to AxonServer. Scheduling a reconnect in 2000ms
+2026-12-07T09:48:14.989Z ERROR 45823 --- [beneficiary-service] [io-18081-exec-4] o.a.c.c.C.[.[.[/].[dispatcherServlet]    : Servlet.service() for servlet [dispatcherServlet] in context with path [] threw exception [Request processing failed: java.util.concurrent.CompletionException: org.axonframework.axonserver.connector.query.AxonServerQueryDispatchException: UNAVAILABLE] with root cause
+
+org.axonframework.axonserver.connector.query.AxonServerQueryDispatchException: UNAVAILABLE
+	at org.axonframework.axonserver.connector.ErrorCode.lambda$static$17(ErrorCode.java:123) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.ErrorCode.convert(ErrorCode.java:201) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.ErrorCode.convert(ErrorCode.java:232) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.ErrorCode.convert(ErrorCode.java:221) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at java.base/java.util.Optional.map(Optional.java:260) ~[na:na]
+	at org.axonframework.axonserver.connector.query.AxonServerQueryBus$ResponseProcessingTask.run(AxonServerQueryBus.java:1030) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.PriorityRunnable.run(PriorityRunnable.java:58) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136) ~[na:na]
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635) ~[na:na]
+	at java.base/java.lang.Thread.run(Thread.java:840) ~[na:na]
+
+2026-12-07T09:48:15.498Z ERROR 45823 --- [beneficiary-service] [io-18081-exec-5] o.a.c.c.C.[.[.[/].[dispatcherServlet]    : Servlet.service() for servlet [dispatcherServlet] in context with path [] threw exception [Request processing failed: java.util.concurrent.CompletionException: org.axonframework.axonserver.connector.query.AxonServerQueryDispatchException: UNAVAILABLE] with root cause
+
+org.axonframework.axonserver.connector.query.AxonServerQueryDispatchException: UNAVAILABLE
+	at org.axonframework.axonserver.connector.ErrorCode.lambda$static$17(ErrorCode.java:123) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.ErrorCode.convert(ErrorCode.java:201) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.ErrorCode.convert(ErrorCode.java:232) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.ErrorCode.convert(ErrorCode.java:221) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at java.base/java.util.Optional.map(Optional.java:260) ~[na:na]
+	at org.axonframework.axonserver.connector.query.AxonServerQueryBus$ResponseProcessingTask.run(AxonServerQueryBus.java:1030) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.PriorityRunnable.run(PriorityRunnable.java:58) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136) ~[na:na]
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635) ~[na:na]
+	at java.base/java.lang.Thread.run(Thread.java:840) ~[na:na]
+
+2026-12-07T09:48:16.010Z ERROR 45823 --- [beneficiary-service] [io-18081-exec-6] o.a.c.c.C.[.[.[/].[dispatcherServlet]    : Servlet.service() for servlet [dispatcherServlet] in context with path [] threw exception [Request processing failed: java.util.concurrent.CompletionException: org.axonframework.axonserver.connector.query.AxonServerQueryDispatchException: UNAVAILABLE] with root cause
+
+org.axonframework.axonserver.connector.query.AxonServerQueryDispatchException: UNAVAILABLE
+	at org.axonframework.axonserver.connector.ErrorCode.lambda$static$17(ErrorCode.java:123) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.ErrorCode.convert(ErrorCode.java:201) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.ErrorCode.convert(ErrorCode.java:232) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.ErrorCode.convert(ErrorCode.java:221) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at java.base/java.util.Optional.map(Optional.java:260) ~[na:na]
+	at org.axonframework.axonserver.connector.query.AxonServerQueryBus$ResponseProcessingTask.run(AxonServerQueryBus.java:1030) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.PriorityRunnable.run(PriorityRunnable.java:58) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136) ~[na:na]
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635) ~[na:na]
+	at java.base/java.lang.Thread.run(Thread.java:840) ~[na:na]
+
+2026-12-07T09:48:16.519Z ERROR 45823 --- [beneficiary-service] [io-18081-exec-7] o.a.c.c.C.[.[.[/].[dispatcherServlet]    : Servlet.service() for servlet [dispatcherServlet] in context with path [] threw exception [Request processing failed: java.util.concurrent.CompletionException: org.axonframework.axonserver.connector.query.AxonServerQueryDispatchException: UNAVAILABLE] with root cause
+
+org.axonframework.axonserver.connector.query.AxonServerQueryDispatchException: UNAVAILABLE
+	at org.axonframework.axonserver.connector.ErrorCode.lambda$static$17(ErrorCode.java:123) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.ErrorCode.convert(ErrorCode.java:201) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.ErrorCode.convert(ErrorCode.java:232) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.ErrorCode.convert(ErrorCode.java:221) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at java.base/java.util.Optional.map(Optional.java:260) ~[na:na]
+	at org.axonframework.axonserver.connector.query.AxonServerQueryBus$ResponseProcessingTask.run(AxonServerQueryBus.java:1030) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.PriorityRunnable.run(PriorityRunnable.java:58) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136) ~[na:na]
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635) ~[na:na]
+	at java.base/java.lang.Thread.run(Thread.java:840) ~[na:na]
+
+2026-12-07T09:48:16.653Z  INFO 45823 --- [beneficiary-service] [5823@majda-hp-1] i.a.a.c.impl.AxonServerManagedChannel    : Requesting connection details from localhost:8124
+**********************************************
+*                                            *
+*  !!! UNABLE TO CONNECT TO AXON SERVER !!!  *
+*                                            *
+* Are you sure it's running?                 *
+* Don't have Axon Server yet?                *
+* Go to:  https://axoniq.io/go-axon          *
+*                                            *
+**********************************************
+
+To suppress this message, you can
+ - explicitly configure an AxonServer location,
+ - start with -Daxon.axonserver.suppressDownloadMessage=true
+2026-12-07T09:48:16.670Z  WARN 45823 --- [beneficiary-service] [5823@majda-hp-1] i.a.a.c.impl.AxonServerManagedChannel    : Connecting to AxonServer node [localhost:8124] failed: UNAVAILABLE: io exception
+2026-12-07T09:48:16.671Z  INFO 45823 --- [beneficiary-service] [5823@majda-hp-1] i.a.a.c.impl.AxonServerManagedChannel    : Failed to get connection to AxonServer. Scheduling a reconnect in 2000ms
+2026-12-07T09:48:17.028Z ERROR 45823 --- [beneficiary-service] [io-18081-exec-8] o.a.c.c.C.[.[.[/].[dispatcherServlet]    : Servlet.service() for servlet [dispatcherServlet] in context with path [] threw exception [Request processing failed: java.util.concurrent.CompletionException: org.axonframework.axonserver.connector.query.AxonServerQueryDispatchException: UNAVAILABLE] with root cause
+
+org.axonframework.axonserver.connector.query.AxonServerQueryDispatchException: UNAVAILABLE
+	at org.axonframework.axonserver.connector.ErrorCode.lambda$static$17(ErrorCode.java:123) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.ErrorCode.convert(ErrorCode.java:201) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.ErrorCode.convert(ErrorCode.java:232) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.ErrorCode.convert(ErrorCode.java:221) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at java.base/java.util.Optional.map(Optional.java:260) ~[na:na]
+	at org.axonframework.axonserver.connector.query.AxonServerQueryBus$ResponseProcessingTask.run(AxonServerQueryBus.java:1030) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.PriorityRunnable.run(PriorityRunnable.java:58) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136) ~[na:na]
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635) ~[na:na]
+	at java.base/java.lang.Thread.run(Thread.java:840) ~[na:na]
+
+2026-12-07T09:48:17.538Z ERROR 45823 --- [beneficiary-service] [io-18081-exec-9] o.a.c.c.C.[.[.[/].[dispatcherServlet]    : Servlet.service() for servlet [dispatcherServlet] in context with path [] threw exception [Request processing failed: java.util.concurrent.CompletionException: org.axonframework.axonserver.connector.query.AxonServerQueryDispatchException: UNAVAILABLE] with root cause
+
+org.axonframework.axonserver.connector.query.AxonServerQueryDispatchException: UNAVAILABLE
+	at org.axonframework.axonserver.connector.ErrorCode.lambda$static$17(ErrorCode.java:123) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.ErrorCode.convert(ErrorCode.java:201) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.ErrorCode.convert(ErrorCode.java:232) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.ErrorCode.convert(ErrorCode.java:221) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at java.base/java.util.Optional.map(Optional.java:260) ~[na:na]
+	at org.axonframework.axonserver.connector.query.AxonServerQueryBus$ResponseProcessingTask.run(AxonServerQueryBus.java:1030) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.PriorityRunnable.run(PriorityRunnable.java:58) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136) ~[na:na]
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635) ~[na:na]
+	at java.base/java.lang.Thread.run(Thread.java:840) ~[na:na]
+
+2026-12-07T09:48:18.051Z ERROR 45823 --- [beneficiary-service] [o-18081-exec-10] o.a.c.c.C.[.[.[/].[dispatcherServlet]    : Servlet.service() for servlet [dispatcherServlet] in context with path [] threw exception [Request processing failed: java.util.concurrent.CompletionException: org.axonframework.axonserver.connector.query.AxonServerQueryDispatchException: UNAVAILABLE] with root cause
+
+org.axonframework.axonserver.connector.query.AxonServerQueryDispatchException: UNAVAILABLE
+	at org.axonframework.axonserver.connector.ErrorCode.lambda$static$17(ErrorCode.java:123) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.ErrorCode.convert(ErrorCode.java:201) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.ErrorCode.convert(ErrorCode.java:232) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.ErrorCode.convert(ErrorCode.java:221) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at java.base/java.util.Optional.map(Optional.java:260) ~[na:na]
+	at org.axonframework.axonserver.connector.query.AxonServerQueryBus$ResponseProcessingTask.run(AxonServerQueryBus.java:1030) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.PriorityRunnable.run(PriorityRunnable.java:58) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136) ~[na:na]
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635) ~[na:na]
+	at java.base/java.lang.Thread.run(Thread.java:840) ~[na:na]
+
+2026-12-07T09:48:18.576Z ERROR 45823 --- [beneficiary-service] [io-18081-exec-1] o.a.c.c.C.[.[.[/].[dispatcherServlet]    : Servlet.service() for servlet [dispatcherServlet] in context with path [] threw exception [Request processing failed: java.util.concurrent.CompletionException: org.axonframework.axonserver.connector.query.AxonServerQueryDispatchException: UNAVAILABLE] with root cause
+
+org.axonframework.axonserver.connector.query.AxonServerQueryDispatchException: UNAVAILABLE
+	at org.axonframework.axonserver.connector.ErrorCode.lambda$static$17(ErrorCode.java:123) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.ErrorCode.convert(ErrorCode.java:201) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.ErrorCode.convert(ErrorCode.java:232) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.ErrorCode.convert(ErrorCode.java:221) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at java.base/java.util.Optional.map(Optional.java:260) ~[na:na]
+	at org.axonframework.axonserver.connector.query.AxonServerQueryBus$ResponseProcessingTask.run(AxonServerQueryBus.java:1030) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.PriorityRunnable.run(PriorityRunnable.java:58) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136) ~[na:na]
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635) ~[na:na]
+	at java.base/java.lang.Thread.run(Thread.java:840) ~[na:na]
+
+2026-12-07T09:48:18.677Z  INFO 45823 --- [beneficiary-service] [5823@majda-hp-0] i.a.a.c.impl.AxonServerManagedChannel    : Requesting connection details from localhost:8124
+2026-12-07T09:48:19.087Z ERROR 45823 --- [beneficiary-service] [io-18081-exec-3] o.a.c.c.C.[.[.[/].[dispatcherServlet]    : Servlet.service() for servlet [dispatcherServlet] in context with path [] threw exception [Request processing failed: java.util.concurrent.CompletionException: org.axonframework.axonserver.connector.query.AxonServerQueryDispatchException: UNAVAILABLE] with root cause
+
+org.axonframework.axonserver.connector.query.AxonServerQueryDispatchException: UNAVAILABLE
+	at org.axonframework.axonserver.connector.ErrorCode.lambda$static$17(ErrorCode.java:123) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.ErrorCode.convert(ErrorCode.java:201) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.ErrorCode.convert(ErrorCode.java:232) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.ErrorCode.convert(ErrorCode.java:221) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at java.base/java.util.Optional.map(Optional.java:260) ~[na:na]
+	at org.axonframework.axonserver.connector.query.AxonServerQueryBus$ResponseProcessingTask.run(AxonServerQueryBus.java:1030) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.PriorityRunnable.run(PriorityRunnable.java:58) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136) ~[na:na]
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635) ~[na:na]
+	at java.base/java.lang.Thread.run(Thread.java:840) ~[na:na]
+
+**********************************************
+*                                            *
+*  !!! UNABLE TO CONNECT TO AXON SERVER !!!  *
+*                                            *
+* Are you sure it's running?                 *
+* Don't have Axon Server yet?                *
+* Go to:  https://axoniq.io/go-axon          *
+*                                            *
+**********************************************
+
+To suppress this message, you can
+ - explicitly configure an AxonServer location,
+ - start with -Daxon.axonserver.suppressDownloadMessage=true
+2026-12-07T09:48:19.295Z  WARN 45823 --- [beneficiary-service] [5823@majda-hp-0] i.a.a.c.impl.AxonServerManagedChannel    : Connecting to AxonServer node [localhost:8124] failed: UNAVAILABLE: [AXONIQ-1400] No active AxonServers found for context "default"
+2026-12-07T09:48:19.295Z  INFO 45823 --- [beneficiary-service] [5823@majda-hp-0] i.a.a.c.impl.AxonServerManagedChannel    : Failed to get connection to AxonServer. Scheduling a reconnect in 2000ms
+2026-12-07T09:48:19.598Z ERROR 45823 --- [beneficiary-service] [io-18081-exec-2] o.a.c.c.C.[.[.[/].[dispatcherServlet]    : Servlet.service() for servlet [dispatcherServlet] in context with path [] threw exception [Request processing failed: java.util.concurrent.CompletionException: org.axonframework.axonserver.connector.query.AxonServerQueryDispatchException: UNAVAILABLE] with root cause
+
+org.axonframework.axonserver.connector.query.AxonServerQueryDispatchException: UNAVAILABLE
+	at org.axonframework.axonserver.connector.ErrorCode.lambda$static$17(ErrorCode.java:123) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.ErrorCode.convert(ErrorCode.java:201) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.ErrorCode.convert(ErrorCode.java:232) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.ErrorCode.convert(ErrorCode.java:221) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at java.base/java.util.Optional.map(Optional.java:260) ~[na:na]
+	at org.axonframework.axonserver.connector.query.AxonServerQueryBus$ResponseProcessingTask.run(AxonServerQueryBus.java:1030) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.PriorityRunnable.run(PriorityRunnable.java:58) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136) ~[na:na]
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635) ~[na:na]
+	at java.base/java.lang.Thread.run(Thread.java:840) ~[na:na]
+
+2026-12-07T09:48:20.113Z ERROR 45823 --- [beneficiary-service] [io-18081-exec-4] o.a.c.c.C.[.[.[/].[dispatcherServlet]    : Servlet.service() for servlet [dispatcherServlet] in context with path [] threw exception [Request processing failed: java.util.concurrent.CompletionException: org.axonframework.axonserver.connector.query.AxonServerQueryDispatchException: UNAVAILABLE] with root cause
+
+org.axonframework.axonserver.connector.query.AxonServerQueryDispatchException: UNAVAILABLE
+	at org.axonframework.axonserver.connector.ErrorCode.lambda$static$17(ErrorCode.java:123) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.ErrorCode.convert(ErrorCode.java:201) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.ErrorCode.convert(ErrorCode.java:232) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.ErrorCode.convert(ErrorCode.java:221) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at java.base/java.util.Optional.map(Optional.java:260) ~[na:na]
+	at org.axonframework.axonserver.connector.query.AxonServerQueryBus$ResponseProcessingTask.run(AxonServerQueryBus.java:1030) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.PriorityRunnable.run(PriorityRunnable.java:58) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136) ~[na:na]
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635) ~[na:na]
+	at java.base/java.lang.Thread.run(Thread.java:840) ~[na:na]
+
+2026-12-07T09:48:20.627Z ERROR 45823 --- [beneficiary-service] [io-18081-exec-5] o.a.c.c.C.[.[.[/].[dispatcherServlet]    : Servlet.service() for servlet [dispatcherServlet] in context with path [] threw exception [Request processing failed: java.util.concurrent.CompletionException: org.axonframework.axonserver.connector.query.AxonServerQueryDispatchException: UNAVAILABLE] with root cause
+
+org.axonframework.axonserver.connector.query.AxonServerQueryDispatchException: UNAVAILABLE
+	at org.axonframework.axonserver.connector.ErrorCode.lambda$static$17(ErrorCode.java:123) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.ErrorCode.convert(ErrorCode.java:201) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.ErrorCode.convert(ErrorCode.java:232) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.ErrorCode.convert(ErrorCode.java:221) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at java.base/java.util.Optional.map(Optional.java:260) ~[na:na]
+	at org.axonframework.axonserver.connector.query.AxonServerQueryBus$ResponseProcessingTask.run(AxonServerQueryBus.java:1030) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.PriorityRunnable.run(PriorityRunnable.java:58) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136) ~[na:na]
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635) ~[na:na]
+	at java.base/java.lang.Thread.run(Thread.java:840) ~[na:na]
+
+2026-12-07T09:48:20.677Z  INFO 45823 --- [beneficiary-service] [5823@majda-hp-0] i.a.a.c.impl.AxonServerManagedChannel    : Requesting connection details from localhost:8124
+2026-12-07T09:48:20.908Z  INFO 45823 --- [beneficiary-service] [5823@majda-hp-0] i.a.a.c.impl.AxonServerManagedChannel    : Successfully connected to localhost:8124
+2026-12-07T09:48:20.925Z  INFO 45823 --- [beneficiary-service] [5823@majda-hp-0] i.a.a.connector.impl.ControlChannelImpl  : Connected instruction stream for context 'default'. Sending client identification
+2026-12-07T09:48:21.182Z  INFO 45823 --- [beneficiary-service] [ault-executor-0] i.a.a.c.command.impl.CommandChannelImpl  : CommandChannel for context 'default' connected, 1 command handlers registered
+2026-12-07T09:48:21.204Z ERROR 45823 --- [beneficiary-service] [io-18081-exec-6] o.a.c.c.C.[.[.[/].[dispatcherServlet]    : Servlet.service() for servlet [dispatcherServlet] in context with path [] threw exception [Request processing failed: java.util.concurrent.CompletionException: org.axonframework.queryhandling.NoHandlerForQueryException: No handler for query: ma.enset.beneficiary.query.BeneficiaryQueries$All] with root cause
+
+org.axonframework.queryhandling.NoHandlerForQueryException: No handler for query: ma.enset.beneficiary.query.BeneficiaryQueries$All
+	at org.axonframework.axonserver.connector.ErrorCode.lambda$static$15(ErrorCode.java:114) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.ErrorCode.convert(ErrorCode.java:201) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.query.GrpcBackedResponseMessage.<init>(GrpcBackedResponseMessage.java:65) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.query.QuerySerializer.deserializeResponse(QuerySerializer.java:227) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.query.AxonServerQueryBus$ResponseProcessingTask.lambda$run$0(AxonServerQueryBus.java:1026) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.tracing.Span.run(Span.java:101) ~[axon-messaging-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.query.AxonServerQueryBus$ResponseProcessingTask.run(AxonServerQueryBus.java:1025) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.PriorityRunnable.run(PriorityRunnable.java:58) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136) ~[na:na]
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635) ~[na:na]
+	at java.base/java.lang.Thread.run(Thread.java:840) ~[na:na]
+
+2026-12-07T09:48:21.351Z  INFO 45823 --- [beneficiary-service] [ault-executor-0] i.a.a.c.query.impl.QueryChannelImpl      : QueryChannel for context 'default' connected, 2 registrations resubscribed
+2026-12-07T09:48:24.114Z  INFO 45823 --- [beneficiary-service] [eneficiaries]-0] o.a.e.TrackingEventProcessor             : Worker assigned to segment Segment[0/0] for processing
+2026-12-07T09:48:24.138Z  INFO 45823 --- [beneficiary-service] [eneficiaries]-0] o.a.e.TrackingEventProcessor             : Using current Thread for last segment worker: TrackingSegmentWorker{processor=beneficiaries, segment=Segment[0/0]}
+2026-12-07T09:48:24.146Z  INFO 45823 --- [beneficiary-service] [eneficiaries]-0] o.a.e.TrackingEventProcessor             : Fetched token: ReplayToken{currentToken=null, tokenAtReset=IndexTrackingToken{globalIndex=5}, context=null} for segment: Segment[0/0]
+2026-12-07T09:48:24.889Z  INFO 45823 --- [beneficiary-service] [ionShutdownHook] o.s.b.w.e.tomcat.GracefulShutdown        : Commencing graceful shutdown. Waiting for active requests to complete
+2026-12-07T09:48:24.894Z  INFO 45823 --- [beneficiary-service] [tomcat-shutdown] o.s.b.w.e.tomcat.GracefulShutdown        : Graceful shutdown complete
+2026-12-07T09:48:24.897Z  INFO 45823 --- [beneficiary-service] [ionShutdownHook] o.a.e.TrackingEventProcessor             : Shutdown state set for Processor 'beneficiaries'.
+2026-12-07T09:48:24.898Z  INFO 45823 --- [beneficiary-service] [ionShutdownHook] o.a.e.TrackingEventProcessor             : Processor 'beneficiaries' awaiting termination...
+2026-12-07T09:48:25.761Z  INFO 45823 --- [beneficiary-service] [eneficiaries]-0] o.a.e.TrackingEventProcessor             : Released claim
+2026-12-07T09:48:25.763Z  INFO 45823 --- [beneficiary-service] [eneficiaries]-0] o.a.e.TrackingEventProcessor             : Worker for segment Segment[0/0] stopped.
+2026-12-07T09:48:25.790Z  INFO 45823 --- [beneficiary-service] [ionShutdownHook] i.a.a.c.command.impl.CommandChannelImpl  : Deregistered handler for command 'ma.enset.beneficiary.common.CreateBeneficiaryCommand' in context 'default'
+2026-12-07T09:48:26.149Z  INFO 45823 --- [beneficiary-service] [ionShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-12-07T09:48:26.156Z  INFO 45823 --- [beneficiary-service] [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2026-12-07T09:48:26.292Z  INFO 45823 --- [beneficiary-service] [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.

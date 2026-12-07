@@ -1,0 +1,72 @@
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.5.0)
+
+2026-12-07T11:23:50.772Z  INFO 69706 --- [config-service] [           main] ma.enset.config.ConfigApplication        : Starting ConfigApplication v1.0.0-SNAPSHOT using Java 17.0.21.1 with PID 69706 (/home/majdaal/Downloads/mock-exam/output/config-service/target/config-service-1.0.0-SNAPSHOT.jar started by majdaal in /home/majdaal/Downloads/mock-exam/output)
+2026-12-07T11:23:50.779Z  INFO 69706 --- [config-service] [           main] ma.enset.config.ConfigApplication        : The following 1 profile is active: "native"
+2026-12-07T11:23:53.133Z  INFO 69706 --- [config-service] [           main] o.s.cloud.context.scope.GenericScope     : BeanFactory id=381545ca-499c-399e-a81c-ac2c6d84edbd
+2026-12-07T11:23:53.709Z  INFO 69706 --- [config-service] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 20999 (http)
+2026-12-07T11:23:53.747Z  INFO 69706 --- [config-service] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-07T11:23:53.748Z  INFO 69706 --- [config-service] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.41]
+2026-12-07T11:23:53.814Z  INFO 69706 --- [config-service] [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-12-07T11:23:53.818Z  INFO 69706 --- [config-service] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 2891 ms
+2026-12-07T11:23:55.880Z  INFO 69706 --- [config-service] [           main] DiscoveryClientOptionalArgsConfiguration : Eureka HTTP Client uses RestTemplate.
+2026-12-07T11:23:56.181Z  WARN 69706 --- [config-service] [           main] iguration$LoadBalancerCaffeineWarnLogger : Spring Cloud LoadBalancer is currently working with the default cache. While this cache implementation is useful for development and tests, it's recommended to use Caffeine cache in production.You can switch to using Caffeine cache, by adding it and org.springframework.cache.caffeine.CaffeineCacheManager to the classpath.
+2026-12-07T11:23:56.198Z  INFO 69706 --- [config-service] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 2 endpoints beneath base path '/actuator'
+2026-12-07T11:23:56.318Z  INFO 69706 --- [config-service] [           main] o.s.c.n.eureka.InstanceInfoFactory       : Setting initial instance status as: STARTING
+2026-12-07T11:23:56.408Z  INFO 69706 --- [config-service] [           main] com.netflix.discovery.DiscoveryClient    : Initializing Eureka in region us-east-1
+2026-12-07T11:23:56.420Z  INFO 69706 --- [config-service] [           main] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-12-07T11:23:56.445Z  INFO 69706 --- [config-service] [           main] com.netflix.discovery.DiscoveryClient    : Disable delta property : false
+2026-12-07T11:23:56.446Z  INFO 69706 --- [config-service] [           main] com.netflix.discovery.DiscoveryClient    : Single vip registry refresh property : null
+2026-12-07T11:23:56.447Z  INFO 69706 --- [config-service] [           main] com.netflix.discovery.DiscoveryClient    : Force full registry fetch : false
+2026-12-07T11:23:56.447Z  INFO 69706 --- [config-service] [           main] com.netflix.discovery.DiscoveryClient    : Application is null : false
+2026-12-07T11:23:56.448Z  INFO 69706 --- [config-service] [           main] com.netflix.discovery.DiscoveryClient    : Registered Applications size is zero : true
+2026-12-07T11:23:56.448Z  INFO 69706 --- [config-service] [           main] com.netflix.discovery.DiscoveryClient    : Application version is -1: true
+2026-12-07T11:23:56.449Z  INFO 69706 --- [config-service] [           main] com.netflix.discovery.DiscoveryClient    : Getting all instance registry info from the eureka server
+2026-12-07T11:23:57.221Z  INFO 69706 --- [config-service] [           main] com.netflix.discovery.DiscoveryClient    : The response status is 200
+2026-12-07T11:23:57.224Z  INFO 69706 --- [config-service] [           main] com.netflix.discovery.DiscoveryClient    : Starting heartbeat executor: renew interval is: 30
+2026-12-07T11:23:57.228Z  INFO 69706 --- [config-service] [           main] c.n.discovery.InstanceInfoReplicator     : InstanceInfoReplicator onDemand update allowed rate per min is 4
+2026-12-07T11:23:57.231Z  INFO 69706 --- [config-service] [           main] com.netflix.discovery.DiscoveryClient    : Discovery Client initialized at timestamp 1796642637230 with initial instances count: 0
+2026-12-07T11:23:57.237Z  INFO 69706 --- [config-service] [           main] o.s.c.n.e.s.EurekaServiceRegistry        : Registering application CONFIG-SERVICE with eureka with status UP
+2026-12-07T11:23:57.239Z  INFO 69706 --- [config-service] [           main] com.netflix.discovery.DiscoveryClient    : Saw local status change event StatusChangeEvent [timestamp=1796642637239, current=UP, previous=STARTING]
+2026-12-07T11:23:57.241Z  INFO 69706 --- [config-service] [foReplicator-%d] com.netflix.discovery.DiscoveryClient    : DiscoveryClient_CONFIG-SERVICE/config-service:20999: registering service...
+2026-12-07T11:23:57.263Z  INFO 69706 --- [config-service] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 20999 (http) with context path '/'
+2026-12-07T11:23:57.265Z  INFO 69706 --- [config-service] [           main] .s.c.n.e.s.EurekaAutoServiceRegistration : Updating port to 20999
+2026-12-07T11:23:57.327Z  INFO 69706 --- [config-service] [           main] ma.enset.config.ConfigApplication        : Started ConfigApplication in 7.417 seconds (process running for 8.164)
+2026-12-07T11:23:57.529Z  INFO 69706 --- [config-service] [foReplicator-%d] com.netflix.discovery.DiscoveryClient    : DiscoveryClient_CONFIG-SERVICE/config-service:20999 - registration status: 204
+2026-12-07T11:23:57.729Z  INFO 69706 --- [config-service] [io-20999-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-07T11:23:57.730Z  INFO 69706 --- [config-service] [io-20999-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-12-07T11:23:57.731Z  INFO 69706 --- [config-service] [io-20999-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+2026-12-07T11:23:57.845Z  INFO 69706 --- [config-service] [io-20999-exec-1] o.s.c.c.s.e.NativeEnvironmentRepository  : Adding property source: Config resource 'file [/home/majdaal/Downloads/mock-exam/output/config-repo/application.properties]' via location 'file:///home/majdaal/Downloads/mock-exam/output/config-repo/'
+2026-12-07T11:24:00.657Z  INFO 69706 --- [config-service] [io-20999-exec-2] o.s.c.c.s.e.NativeEnvironmentRepository  : Adding property source: Config resource 'file [/home/majdaal/Downloads/mock-exam/output/config-repo/beneficiary-service.properties]' via location 'file:///home/majdaal/Downloads/mock-exam/output/config-repo/'
+2026-12-07T11:24:00.658Z  INFO 69706 --- [config-service] [io-20999-exec-2] o.s.c.c.s.e.NativeEnvironmentRepository  : Adding property source: Config resource 'file [/home/majdaal/Downloads/mock-exam/output/config-repo/application.properties]' via location 'file:///home/majdaal/Downloads/mock-exam/output/config-repo/'
+2026-12-07T11:24:16.123Z  INFO 69706 --- [config-service] [io-20999-exec-3] o.s.c.c.s.e.NativeEnvironmentRepository  : Adding property source: Config resource 'file [/home/majdaal/Downloads/mock-exam/output/config-repo/transfer-service.properties]' via location 'file:///home/majdaal/Downloads/mock-exam/output/config-repo/'
+2026-12-07T11:24:16.124Z  INFO 69706 --- [config-service] [io-20999-exec-3] o.s.c.c.s.e.NativeEnvironmentRepository  : Adding property source: Config resource 'file [/home/majdaal/Downloads/mock-exam/output/config-repo/application.properties]' via location 'file:///home/majdaal/Downloads/mock-exam/output/config-repo/'
+2026-12-07T11:24:27.224Z  INFO 69706 --- [config-service] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : Disable delta property : false
+2026-12-07T11:24:27.224Z  INFO 69706 --- [config-service] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : Single vip registry refresh property : null
+2026-12-07T11:24:27.224Z  INFO 69706 --- [config-service] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : Force full registry fetch : false
+2026-12-07T11:24:27.224Z  INFO 69706 --- [config-service] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : Application is null : false
+2026-12-07T11:24:27.224Z  INFO 69706 --- [config-service] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : Registered Applications size is zero : true
+2026-12-07T11:24:27.224Z  INFO 69706 --- [config-service] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : Application version is -1: false
+2026-12-07T11:24:27.225Z  INFO 69706 --- [config-service] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : Getting all instance registry info from the eureka server
+2026-12-07T11:24:27.247Z  INFO 69706 --- [config-service] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : The response status is 200
+2026-12-07T11:24:29.974Z  INFO 69706 --- [config-service] [io-20999-exec-4] o.s.c.c.s.e.NativeEnvironmentRepository  : Adding property source: Config resource 'file [/home/majdaal/Downloads/mock-exam/output/config-repo/chat-bot-service.properties]' via location 'file:///home/majdaal/Downloads/mock-exam/output/config-repo/'
+2026-12-07T11:24:29.975Z  INFO 69706 --- [config-service] [io-20999-exec-4] o.s.c.c.s.e.NativeEnvironmentRepository  : Adding property source: Config resource 'file [/home/majdaal/Downloads/mock-exam/output/config-repo/application.properties]' via location 'file:///home/majdaal/Downloads/mock-exam/output/config-repo/'
+2026-12-07T11:24:38.516Z  INFO 69706 --- [config-service] [io-20999-exec-5] o.s.c.c.s.e.NativeEnvironmentRepository  : Adding property source: Config resource 'file [/home/majdaal/Downloads/mock-exam/output/config-repo/gateway-service.properties]' via location 'file:///home/majdaal/Downloads/mock-exam/output/config-repo/'
+2026-12-07T11:24:38.516Z  INFO 69706 --- [config-service] [io-20999-exec-5] o.s.c.c.s.e.NativeEnvironmentRepository  : Adding property source: Config resource 'file [/home/majdaal/Downloads/mock-exam/output/config-repo/application.properties]' via location 'file:///home/majdaal/Downloads/mock-exam/output/config-repo/'
+2026-12-07T11:27:31.198Z  INFO 69706 --- [config-service] [ionShutdownHook] o.s.c.n.e.s.EurekaServiceRegistry        : Unregistering application CONFIG-SERVICE with eureka with status DOWN
+2026-12-07T11:27:31.198Z  INFO 69706 --- [config-service] [ionShutdownHook] com.netflix.discovery.DiscoveryClient    : Saw local status change event StatusChangeEvent [timestamp=1796642851198, current=DOWN, previous=UP]
+2026-12-07T11:27:31.198Z  INFO 69706 --- [config-service] [foReplicator-%d] com.netflix.discovery.DiscoveryClient    : DiscoveryClient_CONFIG-SERVICE/config-service:20999: registering service...
+2026-12-07T11:27:31.202Z  INFO 69706 --- [config-service] [ionShutdownHook] o.s.b.w.e.tomcat.GracefulShutdown        : Commencing graceful shutdown. Waiting for active requests to complete
+2026-12-07T11:27:31.205Z  INFO 69706 --- [config-service] [tomcat-shutdown] o.s.b.w.e.tomcat.GracefulShutdown        : Graceful shutdown complete
+2026-12-07T11:27:31.206Z  INFO 69706 --- [config-service] [foReplicator-%d] com.netflix.discovery.DiscoveryClient    : DiscoveryClient_CONFIG-SERVICE/config-service:20999 - registration status: 204
+2026-12-07T11:27:31.211Z  INFO 69706 --- [config-service] [ionShutdownHook] com.netflix.discovery.DiscoveryClient    : Shutting down DiscoveryClient ...
+2026-12-07T11:27:34.213Z  INFO 69706 --- [config-service] [ionShutdownHook] com.netflix.discovery.DiscoveryClient    : Unregistering ...
+2026-12-07T11:27:34.236Z  INFO 69706 --- [config-service] [ionShutdownHook] com.netflix.discovery.DiscoveryClient    : DiscoveryClient_CONFIG-SERVICE/config-service:20999 - deregister  status: 200
+2026-12-07T11:27:34.238Z  INFO 69706 --- [config-service] [ionShutdownHook] com.netflix.discovery.DiscoveryClient    : Completed shut down of DiscoveryClient

@@ -1,0 +1,1082 @@
+{
+  "scope": "Six services Spring Boot réels, Config natif, Eureka, Gateway WebFlux, Axon et H2",
+  "checks": [
+    {
+      "name": "Passerelle empaquetée avec WebFlux, sans Spring MVC",
+      "status": "OK",
+      "response": {
+        "webflux": true,
+        "webmvc": false
+      }
+    },
+    {
+      "name": "Eureka disponible",
+      "status": 200,
+      "response": {
+        "status": "UP"
+      }
+    },
+    {
+      "name": "Config disponible",
+      "status": 200,
+      "response": {
+        "status": "UP"
+      }
+    },
+    {
+      "name": "Configuration distante beneficiary-service",
+      "status": 200,
+      "response": {
+        "name": "beneficiary-service",
+        "profiles": [
+          "default"
+        ],
+        "label": null,
+        "version": null,
+        "state": null,
+        "propertySources": [
+          {
+            "name": "file:/home/majdaal/Downloads/mock-exam/output/.runtime/q6-verification-1drpwvor/config-repo/beneficiary-service.properties",
+            "source": {
+              "server.port": "${SERVER_PORT:8081}",
+              "spring.datasource.url": "${BENEFICIARY_DB_URL:jdbc:h2:file:./.runtime/beneficiary/read-db}",
+              "axon.axonserver.servers": "${AXON_SERVERS:localhost:8124}"
+            }
+          },
+          {
+            "name": "file:/home/majdaal/Downloads/mock-exam/output/.runtime/q6-verification-1drpwvor/config-repo/application.properties",
+            "source": {
+              "eureka.client.enabled": "${DISCOVERY_ENABLED:true}",
+              "eureka.client.service-url.defaultZone": "${EUREKA_URL:http://localhost:8761/eureka/}",
+              "eureka.client.initial-instance-info-replication-interval-seconds": "5",
+              "eureka.client.registry-fetch-interval-seconds": "5",
+              "eureka.instance.prefer-ip-address": "true",
+              "eureka.instance.instance-id": "${spring.application.name}:${server.port}",
+              "management.endpoints.web.exposure.include": "health,info",
+              "management.info.env.enabled": "true",
+              "info.config-source": "q6-verification-native",
+              "info.service": "${spring.application.name}"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "Configuration distante transfer-service",
+      "status": 200,
+      "response": {
+        "name": "transfer-service",
+        "profiles": [
+          "default"
+        ],
+        "label": null,
+        "version": null,
+        "state": null,
+        "propertySources": [
+          {
+            "name": "file:/home/majdaal/Downloads/mock-exam/output/.runtime/q6-verification-1drpwvor/config-repo/transfer-service.properties",
+            "source": {
+              "server.port": "${SERVER_PORT:8082}",
+              "spring.datasource.url": "${TRANSFER_DB_URL:jdbc:h2:file:./.runtime/transfer/read-db}",
+              "axon.axonserver.servers": "${AXON_SERVERS:localhost:8124}"
+            }
+          },
+          {
+            "name": "file:/home/majdaal/Downloads/mock-exam/output/.runtime/q6-verification-1drpwvor/config-repo/application.properties",
+            "source": {
+              "eureka.client.enabled": "${DISCOVERY_ENABLED:true}",
+              "eureka.client.service-url.defaultZone": "${EUREKA_URL:http://localhost:8761/eureka/}",
+              "eureka.client.initial-instance-info-replication-interval-seconds": "5",
+              "eureka.client.registry-fetch-interval-seconds": "5",
+              "eureka.instance.prefer-ip-address": "true",
+              "eureka.instance.instance-id": "${spring.application.name}:${server.port}",
+              "management.endpoints.web.exposure.include": "health,info",
+              "management.info.env.enabled": "true",
+              "info.config-source": "q6-verification-native",
+              "info.service": "${spring.application.name}"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "Configuration distante chat-bot-service",
+      "status": 200,
+      "response": {
+        "name": "chat-bot-service",
+        "profiles": [
+          "default"
+        ],
+        "label": null,
+        "version": null,
+        "state": null,
+        "propertySources": [
+          {
+            "name": "file:/home/majdaal/Downloads/mock-exam/output/.runtime/q6-verification-1drpwvor/config-repo/chat-bot-service.properties",
+            "source": {
+              "server.port": "${SERVER_PORT:8083}",
+              "spring.ai.mcp.client.streamable-http.connections.beneficiaries.url": "${BENEFICIARY_MCP_URL:http://localhost:8081}",
+              "spring.ai.mcp.client.streamable-http.connections.transfers.url": "${TRANSFER_MCP_URL:http://localhost:8082}"
+            }
+          },
+          {
+            "name": "file:/home/majdaal/Downloads/mock-exam/output/.runtime/q6-verification-1drpwvor/config-repo/application.properties",
+            "source": {
+              "eureka.client.enabled": "${DISCOVERY_ENABLED:true}",
+              "eureka.client.service-url.defaultZone": "${EUREKA_URL:http://localhost:8761/eureka/}",
+              "eureka.client.initial-instance-info-replication-interval-seconds": "5",
+              "eureka.client.registry-fetch-interval-seconds": "5",
+              "eureka.instance.prefer-ip-address": "true",
+              "eureka.instance.instance-id": "${spring.application.name}:${server.port}",
+              "management.endpoints.web.exposure.include": "health,info",
+              "management.info.env.enabled": "true",
+              "info.config-source": "q6-verification-native",
+              "info.service": "${spring.application.name}"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "Configuration distante gateway-service",
+      "status": 200,
+      "response": {
+        "name": "gateway-service",
+        "profiles": [
+          "default"
+        ],
+        "label": null,
+        "version": null,
+        "state": null,
+        "propertySources": [
+          {
+            "name": "file:/home/majdaal/Downloads/mock-exam/output/.runtime/q6-verification-1drpwvor/config-repo/gateway-service.properties",
+            "source": {
+              "server.port": "${SERVER_PORT:8888}",
+              "spring.cloud.gateway.server.webflux.routes[0].id": "beneficiaries",
+              "spring.cloud.gateway.server.webflux.routes[0].uri": "lb://beneficiary-service",
+              "spring.cloud.gateway.server.webflux.routes[0].predicates[0]": "Path=/api/beneficiaries/**",
+              "spring.cloud.gateway.server.webflux.routes[1].id": "transfers",
+              "spring.cloud.gateway.server.webflux.routes[1].uri": "lb://transfer-service",
+              "spring.cloud.gateway.server.webflux.routes[1].predicates[0]": "Path=/api/transfers/**",
+              "spring.cloud.gateway.server.webflux.routes[2].id": "chat",
+              "spring.cloud.gateway.server.webflux.routes[2].uri": "lb://chat-bot-service",
+              "spring.cloud.gateway.server.webflux.routes[2].predicates[0]": "Path=/api/chat,/api/chat/**"
+            }
+          },
+          {
+            "name": "file:/home/majdaal/Downloads/mock-exam/output/.runtime/q6-verification-1drpwvor/config-repo/application.properties",
+            "source": {
+              "eureka.client.enabled": "${DISCOVERY_ENABLED:true}",
+              "eureka.client.service-url.defaultZone": "${EUREKA_URL:http://localhost:8761/eureka/}",
+              "eureka.client.initial-instance-info-replication-interval-seconds": "5",
+              "eureka.client.registry-fetch-interval-seconds": "5",
+              "eureka.instance.prefer-ip-address": "true",
+              "eureka.instance.instance-id": "${spring.application.name}:${server.port}",
+              "management.endpoints.web.exposure.include": "health,info",
+              "management.info.env.enabled": "true",
+              "info.config-source": "q6-verification-native",
+              "info.service": "${spring.application.name}"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "Cinq services enregistrés UP dans Eureka",
+      "status": 200,
+      "response": {
+        "BENEFICIARY-SERVICE": [
+          {
+            "instanceId": "beneficiary-service:20081",
+            "hostName": "172.20.10.2",
+            "app": "BENEFICIARY-SERVICE",
+            "ipAddr": "172.20.10.2",
+            "status": "UP",
+            "overriddenStatus": "UNKNOWN",
+            "port": {
+              "$": 20081,
+              "@enabled": "true"
+            },
+            "securePort": {
+              "$": 443,
+              "@enabled": "false"
+            },
+            "countryId": 1,
+            "dataCenterInfo": {
+              "@class": "com.netflix.appinfo.InstanceInfo$DefaultDataCenterInfo",
+              "name": "MyOwn"
+            },
+            "leaseInfo": {
+              "renewalIntervalInSecs": 30,
+              "durationInSecs": 90,
+              "registrationTimestamp": 1796640806912,
+              "lastRenewalTimestamp": 1796640926877,
+              "evictionTimestamp": 0,
+              "serviceUpTimestamp": 1796640806912
+            },
+            "metadata": {
+              "management.port": "20081"
+            },
+            "homePageUrl": "http://172.20.10.2:20081/",
+            "statusPageUrl": "http://172.20.10.2:20081/actuator/info",
+            "healthCheckUrl": "http://172.20.10.2:20081/actuator/health",
+            "vipAddress": "beneficiary-service",
+            "secureVipAddress": "beneficiary-service",
+            "isCoordinatingDiscoveryServer": "false",
+            "lastUpdatedTimestamp": "1796640806912",
+            "lastDirtyTimestamp": "1796640806849",
+            "actionType": "ADDED"
+          }
+        ],
+        "CHAT-BOT-SERVICE": [
+          {
+            "instanceId": "chat-bot-service:20083",
+            "hostName": "172.20.10.2",
+            "app": "CHAT-BOT-SERVICE",
+            "ipAddr": "172.20.10.2",
+            "status": "UP",
+            "overriddenStatus": "UNKNOWN",
+            "port": {
+              "$": 20083,
+              "@enabled": "true"
+            },
+            "securePort": {
+              "$": 443,
+              "@enabled": "false"
+            },
+            "countryId": 1,
+            "dataCenterInfo": {
+              "@class": "com.netflix.appinfo.InstanceInfo$DefaultDataCenterInfo",
+              "name": "MyOwn"
+            },
+            "leaseInfo": {
+              "renewalIntervalInSecs": 30,
+              "durationInSecs": 90,
+              "registrationTimestamp": 1796640831060,
+              "lastRenewalTimestamp": 1796640831060,
+              "evictionTimestamp": 0,
+              "serviceUpTimestamp": 1796640831060
+            },
+            "metadata": {
+              "management.port": "20083"
+            },
+            "homePageUrl": "http://172.20.10.2:20083/",
+            "statusPageUrl": "http://172.20.10.2:20083/actuator/info",
+            "healthCheckUrl": "http://172.20.10.2:20083/actuator/health",
+            "vipAddress": "chat-bot-service",
+            "secureVipAddress": "chat-bot-service",
+            "isCoordinatingDiscoveryServer": "false",
+            "lastUpdatedTimestamp": "1796640831060",
+            "lastDirtyTimestamp": "1796640831008",
+            "actionType": "ADDED"
+          }
+        ],
+        "GATEWAY-SERVICE": [
+          {
+            "instanceId": "gateway-service:18888",
+            "hostName": "172.20.10.2",
+            "app": "GATEWAY-SERVICE",
+            "ipAddr": "172.20.10.2",
+            "status": "UP",
+            "overriddenStatus": "UNKNOWN",
+            "port": {
+              "$": 18888,
+              "@enabled": "true"
+            },
+            "securePort": {
+              "$": 443,
+              "@enabled": "false"
+            },
+            "countryId": 1,
+            "dataCenterInfo": {
+              "@class": "com.netflix.appinfo.InstanceInfo$DefaultDataCenterInfo",
+              "name": "MyOwn"
+            },
+            "leaseInfo": {
+              "renewalIntervalInSecs": 30,
+              "durationInSecs": 90,
+              "registrationTimestamp": 1796640840561,
+              "lastRenewalTimestamp": 1796640840561,
+              "evictionTimestamp": 0,
+              "serviceUpTimestamp": 1796640840561
+            },
+            "metadata": {
+              "management.port": "18888"
+            },
+            "homePageUrl": "http://172.20.10.2:18888/",
+            "statusPageUrl": "http://172.20.10.2:18888/actuator/info",
+            "healthCheckUrl": "http://172.20.10.2:18888/actuator/health",
+            "vipAddress": "gateway-service",
+            "secureVipAddress": "gateway-service",
+            "isCoordinatingDiscoveryServer": "false",
+            "lastUpdatedTimestamp": "1796640840561",
+            "lastDirtyTimestamp": "1796640840475",
+            "actionType": "ADDED"
+          }
+        ],
+        "CONFIG-SERVICE": [
+          {
+            "instanceId": "config-service:19999",
+            "hostName": "172.20.10.2",
+            "app": "CONFIG-SERVICE",
+            "ipAddr": "172.20.10.2",
+            "status": "UP",
+            "overriddenStatus": "UNKNOWN",
+            "port": {
+              "$": 19999,
+              "@enabled": "true"
+            },
+            "securePort": {
+              "$": 443,
+              "@enabled": "false"
+            },
+            "countryId": 1,
+            "dataCenterInfo": {
+              "@class": "com.netflix.appinfo.InstanceInfo$DefaultDataCenterInfo",
+              "name": "MyOwn"
+            },
+            "leaseInfo": {
+              "renewalIntervalInSecs": 30,
+              "durationInSecs": 90,
+              "registrationTimestamp": 1796640793943,
+              "lastRenewalTimestamp": 1796640913800,
+              "evictionTimestamp": 0,
+              "serviceUpTimestamp": 1796640793943
+            },
+            "metadata": {
+              "management.port": "19999"
+            },
+            "homePageUrl": "http://172.20.10.2:19999/",
+            "statusPageUrl": "http://172.20.10.2:19999/actuator/info",
+            "healthCheckUrl": "http://172.20.10.2:19999/actuator/health",
+            "vipAddress": "config-service",
+            "secureVipAddress": "config-service",
+            "isCoordinatingDiscoveryServer": "false",
+            "lastUpdatedTimestamp": "1796640793944",
+            "lastDirtyTimestamp": "1796640793762",
+            "actionType": "ADDED"
+          }
+        ],
+        "TRANSFER-SERVICE": [
+          {
+            "instanceId": "transfer-service:20082",
+            "hostName": "172.20.10.2",
+            "app": "TRANSFER-SERVICE",
+            "ipAddr": "172.20.10.2",
+            "status": "UP",
+            "overriddenStatus": "UNKNOWN",
+            "port": {
+              "$": 20082,
+              "@enabled": "true"
+            },
+            "securePort": {
+              "$": 443,
+              "@enabled": "false"
+            },
+            "countryId": 1,
+            "dataCenterInfo": {
+              "@class": "com.netflix.appinfo.InstanceInfo$DefaultDataCenterInfo",
+              "name": "MyOwn"
+            },
+            "leaseInfo": {
+              "renewalIntervalInSecs": 30,
+              "durationInSecs": 90,
+              "registrationTimestamp": 1796640821313,
+              "lastRenewalTimestamp": 1796640821313,
+              "evictionTimestamp": 0,
+              "serviceUpTimestamp": 1796640821313
+            },
+            "metadata": {
+              "management.port": "20082"
+            },
+            "homePageUrl": "http://172.20.10.2:20082/",
+            "statusPageUrl": "http://172.20.10.2:20082/actuator/info",
+            "healthCheckUrl": "http://172.20.10.2:20082/actuator/health",
+            "vipAddress": "transfer-service",
+            "secureVipAddress": "transfer-service",
+            "isCoordinatingDiscoveryServer": "false",
+            "lastUpdatedTimestamp": "1796640821313",
+            "lastDirtyTimestamp": "1796640821243",
+            "actionType": "ADDED"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Configuration effectivement chargée beneficiary-service",
+      "status": 200,
+      "response": {
+        "config-source": "q6-verification-native",
+        "service": "beneficiary-service"
+      }
+    },
+    {
+      "name": "Configuration effectivement chargée transfer-service",
+      "status": 200,
+      "response": {
+        "config-source": "q6-verification-native",
+        "service": "transfer-service"
+      }
+    },
+    {
+      "name": "Configuration effectivement chargée chat-bot-service",
+      "status": 200,
+      "response": {
+        "config-source": "q6-verification-native",
+        "service": "chat-bot-service"
+      }
+    },
+    {
+      "name": "Configuration effectivement chargée gateway-service",
+      "status": 200,
+      "response": {
+        "config-source": "q6-verification-native",
+        "service": "gateway-service"
+      }
+    },
+    {
+      "name": "Gateway disponible",
+      "status": 200,
+      "response": {
+        "status": "UP"
+      }
+    },
+    {
+      "name": "Routage Eureka /api/beneficiaries/queries",
+      "status": 200,
+      "response": [
+        {
+          "id": "b745f0e4-0e03-4e5f-95ef-f703e6c5a48a",
+          "lastName": "Test",
+          "firstName": "Majda",
+          "rib": "123456789012345678901234",
+          "personType": "PHYSIQUE"
+        },
+        {
+          "id": "f3c031ed-6163-4201-90d5-ab54d56378ff",
+          "lastName": "Test",
+          "firstName": "Majda",
+          "rib": "987654321098765432109876",
+          "personType": "MORALE"
+        },
+        {
+          "id": "b5b35230-af08-4788-8db8-ab463f3c5d24",
+          "lastName": "Test",
+          "firstName": "Majda",
+          "rib": "123456789012345678901234",
+          "personType": "PHYSIQUE"
+        },
+        {
+          "id": "3c40c63b-7830-437a-bce6-fdf184586492",
+          "lastName": "Test",
+          "firstName": "Majda",
+          "rib": "987654321098765432109876",
+          "personType": "MORALE"
+        },
+        {
+          "id": "0b8f5451-c95c-4a33-8d3b-aa9fb9696c62",
+          "lastName": "Test",
+          "firstName": "Majda",
+          "rib": "123456789012345678901234",
+          "personType": "PHYSIQUE"
+        },
+        {
+          "id": "078eaa78-41ea-4dda-b411-084ce8d71820",
+          "lastName": "Test",
+          "firstName": "Majda",
+          "rib": "987654321098765432109876",
+          "personType": "MORALE"
+        },
+        {
+          "id": "6b15b8a7-943b-446e-a985-aea89af8d42d",
+          "lastName": "Test",
+          "firstName": "Majda",
+          "rib": "123456789012345678901234",
+          "personType": "PHYSIQUE"
+        }
+      ]
+    },
+    {
+      "name": "Routage Eureka /api/transfers/queries",
+      "status": 200,
+      "response": [
+        {
+          "id": "adb1cc87-467a-4370-8d66-13b8c866db22",
+          "beneficiaryId": "0b8f5451-c95c-4a33-8d3b-aa9fb9696c62",
+          "sourceRib": "123456789012345678901234",
+          "amount": 100.01,
+          "description": "Virement de test",
+          "createdAt": "2026-12-07T10:05:35.065236Z",
+          "type": "NORMAL",
+          "status": "EXECUTED"
+        },
+        {
+          "id": "f5496c58-f97e-4c0e-8600-a71659fca454",
+          "beneficiaryId": "0b8f5451-c95c-4a33-8d3b-aa9fb9696c62",
+          "sourceRib": "123456789012345678901234",
+          "amount": 10000.0,
+          "description": "Virement de test",
+          "createdAt": "2026-12-07T10:05:35.795399Z",
+          "type": "INSTANTANE",
+          "status": "REJECTED"
+        },
+        {
+          "id": "ded05f2a-a3f2-47b4-ae8b-da789f24f62b",
+          "beneficiaryId": "0b8f5451-c95c-4a33-8d3b-aa9fb9696c62",
+          "sourceRib": "123456789012345678901234",
+          "amount": 250.0,
+          "description": "Virement de test",
+          "createdAt": "2026-12-07T10:05:35.867018Z",
+          "type": "NORMAL",
+          "status": "CANCELED"
+        },
+        {
+          "id": "52914d34-a515-4976-b6e9-4b60decc7c27",
+          "beneficiaryId": "00000000-0000-0000-0000-000000000001",
+          "sourceRib": "123456789012345678901234",
+          "amount": 100.01,
+          "description": "Virement de démonstration",
+          "createdAt": "2026-12-07T10:30:28.726925Z",
+          "type": "NORMAL",
+          "status": "EXECUTED"
+        }
+      ]
+    },
+    {
+      "name": "Outils MCP via Gateway",
+      "status": 200,
+      "response": [
+        {
+          "name": "list_beneficiaries",
+          "description": "Consulter la liste des bénéficiaires. Lecture seule."
+        },
+        {
+          "name": "get_beneficiary",
+          "description": "Consulter un bénéficiaire par son UUID. Lecture seule."
+        },
+        {
+          "name": "list_transfers",
+          "description": "Consulter la liste des virements, avec montants en DH et états. Lecture seule."
+        },
+        {
+          "name": "get_transfer",
+          "description": "Consulter un virement par son UUID. Lecture seule."
+        }
+      ]
+    },
+    {
+      "name": "404 métier transmis /api/beneficiaries/queries/",
+      "status": 404,
+      "response": {
+        "type": "about:blank",
+        "title": "Not Found",
+        "status": 404,
+        "detail": "Bénéficiaire introuvable",
+        "instance": "/api/beneficiaries/queries/98bf71bd-2907-46e6-83ce-545aa207b804"
+      }
+    },
+    {
+      "name": "404 métier transmis /api/transfers/queries/",
+      "status": 404,
+      "response": {
+        "type": "about:blank",
+        "title": "Not Found",
+        "status": 404,
+        "detail": "Virement introuvable",
+        "instance": "/api/transfers/queries/84b49ea4-3cae-4e12-91e3-dc715807b75e"
+      }
+    },
+    {
+      "name": "Validation bénéficiaire transmise",
+      "status": 400,
+      "response": {
+        "type": "about:blank",
+        "title": "Bad Request",
+        "status": 400,
+        "detail": "Les données du bénéficiaire sont invalides.",
+        "instance": "/api/beneficiaries/commands",
+        "fields": [
+          "lastName: must not be blank"
+        ]
+      }
+    },
+    {
+      "name": "Validation montant transmise",
+      "status": 400,
+      "response": {
+        "type": "about:blank",
+        "title": "Bad Request",
+        "status": 400,
+        "detail": "Le montant doit être strictement supérieur à 100 DH.",
+        "instance": "/api/transfers/commands",
+        "code": "INVALID_AMOUNT"
+      }
+    },
+    {
+      "name": "Création bénéficiaire via Gateway",
+      "status": 201,
+      "response": {
+        "id": "01b9feea-e38e-43df-b933-d29f6aacb8be"
+      }
+    },
+    {
+      "name": "Lecture bénéficiaire créé via Gateway",
+      "status": 200,
+      "response": {
+        "id": "01b9feea-e38e-43df-b933-d29f6aacb8be",
+        "lastName": "TestGateway",
+        "firstName": "Majda",
+        "rib": "123456789012345678901234",
+        "personType": "PHYSIQUE"
+      }
+    },
+    {
+      "name": "Création virement via Gateway",
+      "status": 201,
+      "response": {
+        "id": "150f020c-5a98-4480-a801-a072e47fb172",
+        "status": "PENDING"
+      }
+    },
+    {
+      "name": "Lecture virement créé via Gateway",
+      "status": 200,
+      "response": {
+        "id": "150f020c-5a98-4480-a801-a072e47fb172",
+        "beneficiaryId": "01b9feea-e38e-43df-b933-d29f6aacb8be",
+        "sourceRib": "123456789012345678901234",
+        "amount": 250.0,
+        "description": "Q6 Gateway",
+        "createdAt": "2026-12-07T10:54:08.353967Z",
+        "type": "NORMAL",
+        "status": "PENDING"
+      }
+    },
+    {
+      "name": "Transition via Gateway",
+      "status": 204,
+      "response": null
+    },
+    {
+      "name": "État EXECUTED via Gateway",
+      "status": 200,
+      "response": {
+        "id": "150f020c-5a98-4480-a801-a072e47fb172",
+        "beneficiaryId": "01b9feea-e38e-43df-b933-d29f6aacb8be",
+        "sourceRib": "123456789012345678901234",
+        "amount": 250.0,
+        "description": "Q6 Gateway",
+        "createdAt": "2026-12-07T10:54:08.353967Z",
+        "type": "NORMAL",
+        "status": "EXECUTED"
+      }
+    },
+    {
+      "name": "Conflit 409 transmis",
+      "status": 409,
+      "response": {
+        "type": "about:blank",
+        "title": "Conflict",
+        "status": 409,
+        "detail": "Seules les transitions PENDING vers EXECUTED, REJECTED ou CANCELED sont autorisées.",
+        "instance": "/api/transfers/commands/150f020c-5a98-4480-a801-a072e47fb172/status",
+        "code": "INVALID_TRANSITION"
+      }
+    },
+    {
+      "name": "503 diagnostic du chatbot transmis",
+      "status": 503,
+      "response": {
+        "type": "about:blank",
+        "title": "Service Unavailable",
+        "status": 503,
+        "detail": "Modèle IA non configuré : définir OPENAI_API_KEY et activer le profil llm.",
+        "instance": "/api/chat"
+      }
+    },
+    {
+      "name": "Route inexistante",
+      "status": 404,
+      "response": {
+        "timestamp": "2026-12-07T10:54:09.140+00:00",
+        "path": "/route-inconnue",
+        "status": 404,
+        "error": "Not Found",
+        "requestId": "ded3cfb0-19"
+      }
+    },
+    {
+      "name": "Désenregistrement du service virements",
+      "status": 200,
+      "response": {
+        "BENEFICIARY-SERVICE": [
+          {
+            "instanceId": "beneficiary-service:20081",
+            "hostName": "172.20.10.2",
+            "app": "BENEFICIARY-SERVICE",
+            "ipAddr": "172.20.10.2",
+            "status": "UP",
+            "overriddenStatus": "UNKNOWN",
+            "port": {
+              "$": 20081,
+              "@enabled": "true"
+            },
+            "securePort": {
+              "$": 443,
+              "@enabled": "false"
+            },
+            "countryId": 1,
+            "dataCenterInfo": {
+              "@class": "com.netflix.appinfo.InstanceInfo$DefaultDataCenterInfo",
+              "name": "MyOwn"
+            },
+            "leaseInfo": {
+              "renewalIntervalInSecs": 30,
+              "durationInSecs": 90,
+              "registrationTimestamp": 1796640806912,
+              "lastRenewalTimestamp": 1796640926877,
+              "evictionTimestamp": 0,
+              "serviceUpTimestamp": 1796640806912
+            },
+            "metadata": {
+              "management.port": "20081"
+            },
+            "homePageUrl": "http://172.20.10.2:20081/",
+            "statusPageUrl": "http://172.20.10.2:20081/actuator/info",
+            "healthCheckUrl": "http://172.20.10.2:20081/actuator/health",
+            "vipAddress": "beneficiary-service",
+            "secureVipAddress": "beneficiary-service",
+            "isCoordinatingDiscoveryServer": "false",
+            "lastUpdatedTimestamp": "1796640806912",
+            "lastDirtyTimestamp": "1796640806849",
+            "actionType": "ADDED"
+          }
+        ],
+        "CHAT-BOT-SERVICE": [
+          {
+            "instanceId": "chat-bot-service:20083",
+            "hostName": "172.20.10.2",
+            "app": "CHAT-BOT-SERVICE",
+            "ipAddr": "172.20.10.2",
+            "status": "UP",
+            "overriddenStatus": "UNKNOWN",
+            "port": {
+              "$": 20083,
+              "@enabled": "true"
+            },
+            "securePort": {
+              "$": 443,
+              "@enabled": "false"
+            },
+            "countryId": 1,
+            "dataCenterInfo": {
+              "@class": "com.netflix.appinfo.InstanceInfo$DefaultDataCenterInfo",
+              "name": "MyOwn"
+            },
+            "leaseInfo": {
+              "renewalIntervalInSecs": 30,
+              "durationInSecs": 90,
+              "registrationTimestamp": 1796640831060,
+              "lastRenewalTimestamp": 1796640831060,
+              "evictionTimestamp": 0,
+              "serviceUpTimestamp": 1796640831060
+            },
+            "metadata": {
+              "management.port": "20083"
+            },
+            "homePageUrl": "http://172.20.10.2:20083/",
+            "statusPageUrl": "http://172.20.10.2:20083/actuator/info",
+            "healthCheckUrl": "http://172.20.10.2:20083/actuator/health",
+            "vipAddress": "chat-bot-service",
+            "secureVipAddress": "chat-bot-service",
+            "isCoordinatingDiscoveryServer": "false",
+            "lastUpdatedTimestamp": "1796640831060",
+            "lastDirtyTimestamp": "1796640831008",
+            "actionType": "ADDED"
+          }
+        ],
+        "GATEWAY-SERVICE": [
+          {
+            "instanceId": "gateway-service:18888",
+            "hostName": "172.20.10.2",
+            "app": "GATEWAY-SERVICE",
+            "ipAddr": "172.20.10.2",
+            "status": "UP",
+            "overriddenStatus": "UNKNOWN",
+            "port": {
+              "$": 18888,
+              "@enabled": "true"
+            },
+            "securePort": {
+              "$": 443,
+              "@enabled": "false"
+            },
+            "countryId": 1,
+            "dataCenterInfo": {
+              "@class": "com.netflix.appinfo.InstanceInfo$DefaultDataCenterInfo",
+              "name": "MyOwn"
+            },
+            "leaseInfo": {
+              "renewalIntervalInSecs": 30,
+              "durationInSecs": 90,
+              "registrationTimestamp": 1796640840561,
+              "lastRenewalTimestamp": 1796640840561,
+              "evictionTimestamp": 0,
+              "serviceUpTimestamp": 1796640840561
+            },
+            "metadata": {
+              "management.port": "18888"
+            },
+            "homePageUrl": "http://172.20.10.2:18888/",
+            "statusPageUrl": "http://172.20.10.2:18888/actuator/info",
+            "healthCheckUrl": "http://172.20.10.2:18888/actuator/health",
+            "vipAddress": "gateway-service",
+            "secureVipAddress": "gateway-service",
+            "isCoordinatingDiscoveryServer": "false",
+            "lastUpdatedTimestamp": "1796640840561",
+            "lastDirtyTimestamp": "1796640840475",
+            "actionType": "ADDED"
+          }
+        ],
+        "CONFIG-SERVICE": [
+          {
+            "instanceId": "config-service:19999",
+            "hostName": "172.20.10.2",
+            "app": "CONFIG-SERVICE",
+            "ipAddr": "172.20.10.2",
+            "status": "UP",
+            "overriddenStatus": "UNKNOWN",
+            "port": {
+              "$": 19999,
+              "@enabled": "true"
+            },
+            "securePort": {
+              "$": 443,
+              "@enabled": "false"
+            },
+            "countryId": 1,
+            "dataCenterInfo": {
+              "@class": "com.netflix.appinfo.InstanceInfo$DefaultDataCenterInfo",
+              "name": "MyOwn"
+            },
+            "leaseInfo": {
+              "renewalIntervalInSecs": 30,
+              "durationInSecs": 90,
+              "registrationTimestamp": 1796640793943,
+              "lastRenewalTimestamp": 1796640913800,
+              "evictionTimestamp": 0,
+              "serviceUpTimestamp": 1796640793943
+            },
+            "metadata": {
+              "management.port": "19999"
+            },
+            "homePageUrl": "http://172.20.10.2:19999/",
+            "statusPageUrl": "http://172.20.10.2:19999/actuator/info",
+            "healthCheckUrl": "http://172.20.10.2:19999/actuator/health",
+            "vipAddress": "config-service",
+            "secureVipAddress": "config-service",
+            "isCoordinatingDiscoveryServer": "false",
+            "lastUpdatedTimestamp": "1796640793944",
+            "lastDirtyTimestamp": "1796640793762",
+            "actionType": "ADDED"
+          }
+        ],
+        "TRANSFER-SERVICE": [
+          {
+            "instanceId": "transfer-service:20082",
+            "hostName": "172.20.10.2",
+            "app": "TRANSFER-SERVICE",
+            "ipAddr": "172.20.10.2",
+            "status": "DOWN",
+            "overriddenStatus": "UNKNOWN",
+            "port": {
+              "$": 20082,
+              "@enabled": "true"
+            },
+            "securePort": {
+              "$": 443,
+              "@enabled": "false"
+            },
+            "countryId": 1,
+            "dataCenterInfo": {
+              "@class": "com.netflix.appinfo.InstanceInfo$DefaultDataCenterInfo",
+              "name": "MyOwn"
+            },
+            "leaseInfo": {
+              "renewalIntervalInSecs": 30,
+              "durationInSecs": 90,
+              "registrationTimestamp": 1796640849203,
+              "lastRenewalTimestamp": 1796640849203,
+              "evictionTimestamp": 0,
+              "serviceUpTimestamp": 1796640821313
+            },
+            "metadata": {
+              "management.port": "20082"
+            },
+            "homePageUrl": "http://172.20.10.2:20082/",
+            "statusPageUrl": "http://172.20.10.2:20082/actuator/info",
+            "healthCheckUrl": "http://172.20.10.2:20082/actuator/health",
+            "vipAddress": "transfer-service",
+            "secureVipAddress": "transfer-service",
+            "isCoordinatingDiscoveryServer": "false",
+            "lastUpdatedTimestamp": "1796640849204",
+            "lastDirtyTimestamp": "1796640849185",
+            "actionType": "ADDED"
+          }
+        ]
+      }
+    },
+    {
+      "name": "503 faute d’instance disponible",
+      "status": 503,
+      "response": {
+        "timestamp": "2026-12-07T10:54:42.032+00:00",
+        "path": "/api/transfers/queries",
+        "status": 503,
+        "error": "Service Unavailable",
+        "requestId": "ec11ea28-69"
+      }
+    },
+    {
+      "name": "Bénéficiaires accessibles malgré la panne virements",
+      "status": 200,
+      "response": [
+        {
+          "id": "b745f0e4-0e03-4e5f-95ef-f703e6c5a48a",
+          "lastName": "Test",
+          "firstName": "Majda",
+          "rib": "123456789012345678901234",
+          "personType": "PHYSIQUE"
+        },
+        {
+          "id": "f3c031ed-6163-4201-90d5-ab54d56378ff",
+          "lastName": "Test",
+          "firstName": "Majda",
+          "rib": "987654321098765432109876",
+          "personType": "MORALE"
+        },
+        {
+          "id": "b5b35230-af08-4788-8db8-ab463f3c5d24",
+          "lastName": "Test",
+          "firstName": "Majda",
+          "rib": "123456789012345678901234",
+          "personType": "PHYSIQUE"
+        },
+        {
+          "id": "3c40c63b-7830-437a-bce6-fdf184586492",
+          "lastName": "Test",
+          "firstName": "Majda",
+          "rib": "987654321098765432109876",
+          "personType": "MORALE"
+        },
+        {
+          "id": "0b8f5451-c95c-4a33-8d3b-aa9fb9696c62",
+          "lastName": "Test",
+          "firstName": "Majda",
+          "rib": "123456789012345678901234",
+          "personType": "PHYSIQUE"
+        },
+        {
+          "id": "078eaa78-41ea-4dda-b411-084ce8d71820",
+          "lastName": "Test",
+          "firstName": "Majda",
+          "rib": "987654321098765432109876",
+          "personType": "MORALE"
+        },
+        {
+          "id": "6b15b8a7-943b-446e-a985-aea89af8d42d",
+          "lastName": "Test",
+          "firstName": "Majda",
+          "rib": "123456789012345678901234",
+          "personType": "PHYSIQUE"
+        },
+        {
+          "id": "01b9feea-e38e-43df-b933-d29f6aacb8be",
+          "lastName": "TestGateway",
+          "firstName": "Majda",
+          "rib": "123456789012345678901234",
+          "personType": "PHYSIQUE"
+        }
+      ]
+    },
+    {
+      "name": "Réenregistrement et état conservé après redémarrage",
+      "status": 200,
+      "response": {
+        "id": "150f020c-5a98-4480-a801-a072e47fb172",
+        "beneficiaryId": "01b9feea-e38e-43df-b933-d29f6aacb8be",
+        "sourceRib": "123456789012345678901234",
+        "amount": 250.0,
+        "description": "Q6 Gateway",
+        "createdAt": "2026-12-07T10:54:08.353967Z",
+        "type": "NORMAL",
+        "status": "EXECUTED"
+      }
+    },
+    {
+      "name": "Modification servie par Config sans redémarrer Config",
+      "status": 200,
+      "response": {
+        "name": "gateway-service",
+        "profiles": [
+          "default"
+        ],
+        "label": null,
+        "version": null,
+        "state": null,
+        "propertySources": [
+          {
+            "name": "file:/home/majdaal/Downloads/mock-exam/output/.runtime/q6-verification-1drpwvor/config-repo/gateway-service.properties",
+            "source": {
+              "server.port": "${SERVER_PORT:8888}",
+              "spring.cloud.gateway.server.webflux.routes[0].id": "beneficiaries",
+              "spring.cloud.gateway.server.webflux.routes[0].uri": "lb://beneficiary-service",
+              "spring.cloud.gateway.server.webflux.routes[0].predicates[0]": "Path=/api/beneficiaries/**",
+              "spring.cloud.gateway.server.webflux.routes[1].id": "transfers",
+              "spring.cloud.gateway.server.webflux.routes[1].uri": "lb://transfer-service",
+              "spring.cloud.gateway.server.webflux.routes[1].predicates[0]": "Path=/api/transfers/**",
+              "spring.cloud.gateway.server.webflux.routes[2].id": "chat",
+              "spring.cloud.gateway.server.webflux.routes[2].uri": "lb://chat-bot-service",
+              "spring.cloud.gateway.server.webflux.routes[2].predicates[0]": "Path=/api/chat,/api/chat/**"
+            }
+          },
+          {
+            "name": "file:/home/majdaal/Downloads/mock-exam/output/.runtime/q6-verification-1drpwvor/config-repo/application.properties",
+            "source": {
+              "eureka.client.enabled": "${DISCOVERY_ENABLED:true}",
+              "eureka.client.service-url.defaultZone": "${EUREKA_URL:http://localhost:8761/eureka/}",
+              "eureka.client.initial-instance-info-replication-interval-seconds": "5",
+              "eureka.client.registry-fetch-interval-seconds": "5",
+              "eureka.instance.prefer-ip-address": "true",
+              "eureka.instance.instance-id": "${spring.application.name}:${server.port}",
+              "management.endpoints.web.exposure.include": "health,info",
+              "management.info.env.enabled": "true",
+              "info.config-source": "q6-verification-updated",
+              "info.service": "${spring.application.name}"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "Client existant inchangé sans redémarrage ni refresh",
+      "status": 200,
+      "response": {
+        "config-source": "q6-verification-native",
+        "service": "gateway-service"
+      }
+    },
+    {
+      "name": "Lancement autonome avec Config absent",
+      "status": 200,
+      "response": []
+    },
+    {
+      "name": "Aucune configuration distante dans le lancement autonome",
+      "status": 200,
+      "response": {}
+    }
+  ],
+  "result": "PASS"
+}

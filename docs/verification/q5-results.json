@@ -1,0 +1,426 @@
+{
+  "scope": "Serveurs métier et MCP réels ; fournisseur OpenAI simulé localement",
+  "realProviderTested": false,
+  "checks": [
+    {
+      "name": "MCP initialize beneficiaries",
+      "status": 200,
+      "response": {
+        "jsonrpc": "2.0",
+        "id": "86bd8cdd-cd88-4546-b000-5a78052681c6",
+        "result": {
+          "protocolVersion": "2025-03-26",
+          "capabilities": {
+            "logging": {},
+            "tools": {
+              "listChanged": true
+            }
+          },
+          "serverInfo": {
+            "name": "beneficiary-service",
+            "version": "1.0.0"
+          }
+        }
+      }
+    },
+    {
+      "name": "MCP tools/list beneficiaries",
+      "status": 200,
+      "response": {
+        "jsonrpc": "2.0",
+        "id": "664211f3-6a5f-4601-89fa-b91b84111788",
+        "result": {
+          "tools": [
+            {
+              "name": "list_beneficiaries",
+              "description": "Consulter la liste des bénéficiaires. Lecture seule.",
+              "inputSchema": {
+                "type": "object",
+                "properties": {},
+                "required": [],
+                "additionalProperties": false
+              }
+            },
+            {
+              "name": "get_beneficiary",
+              "description": "Consulter un bénéficiaire par son UUID. Lecture seule.",
+              "inputSchema": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "description": "UUID du bénéficiaire"
+                  }
+                },
+                "required": [
+                  "id"
+                ],
+                "additionalProperties": false
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "MCP liste réelle beneficiaries",
+      "status": 200,
+      "response": {
+        "jsonrpc": "2.0",
+        "id": "49fdc73d-9a0f-4af8-97c6-be1a24f6f43a",
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "[{\"id\":\"b745f0e4-0e03-4e5f-95ef-f703e6c5a48a\",\"lastName\":\"Test\",\"firstName\":\"Majda\",\"rib\":\"123456789012345678901234\",\"personType\":\"PHYSIQUE\"},{\"id\":\"f3c031ed-6163-4201-90d5-ab54d56378ff\",\"lastName\":\"Test\",\"firstName\":\"Majda\",\"rib\":\"987654321098765432109876\",\"personType\":\"MORALE\"},{\"id\":\"b5b35230-af08-4788-8db8-ab463f3c5d24\",\"lastName\":\"Test\",\"firstName\":\"Majda\",\"rib\":\"123456789012345678901234\",\"personType\":\"PHYSIQUE\"},{\"id\":\"3c40c63b-7830-437a-bce6-fdf184586492\",\"lastName\":\"Test\",\"firstName\":\"Majda\",\"rib\":\"987654321098765432109876\",\"personType\":\"MORALE\"},{\"id\":\"0b8f5451-c95c-4a33-8d3b-aa9fb9696c62\",\"lastName\":\"Test\",\"firstName\":\"Majda\",\"rib\":\"123456789012345678901234\",\"personType\":\"PHYSIQUE\"},{\"id\":\"078eaa78-41ea-4dda-b411-084ce8d71820\",\"lastName\":\"Test\",\"firstName\":\"Majda\",\"rib\":\"987654321098765432109876\",\"personType\":\"MORALE\"},{\"id\":\"6b15b8a7-943b-446e-a985-aea89af8d42d\",\"lastName\":\"Test\",\"firstName\":\"Majda\",\"rib\":\"123456789012345678901234\",\"personType\":\"PHYSIQUE\"}]"
+            }
+          ],
+          "isError": false
+        }
+      }
+    },
+    {
+      "name": "MCP lecture UUID beneficiaries",
+      "status": 200,
+      "response": {
+        "jsonrpc": "2.0",
+        "id": "be95592d-f81b-41cb-804d-776f392edbc1",
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"id\":\"0b8f5451-c95c-4a33-8d3b-aa9fb9696c62\",\"lastName\":\"Test\",\"firstName\":\"Majda\",\"rib\":\"123456789012345678901234\",\"personType\":\"PHYSIQUE\"}"
+            }
+          ],
+          "isError": false
+        }
+      }
+    },
+    {
+      "name": "MCP UUID absent beneficiaries",
+      "status": 200,
+      "response": {
+        "jsonrpc": "2.0",
+        "id": "bd0a97ed-31a0-4b1f-b80f-234efd42a9b0",
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "Identifiant introuvable"
+            }
+          ],
+          "isError": true
+        }
+      }
+    },
+    {
+      "name": "MCP UUID invalide beneficiaries",
+      "status": 200,
+      "response": {
+        "jsonrpc": "2.0",
+        "id": "cf73234e-2dd7-4e51-8872-1d461db41fd5",
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "Invalid UUID string: invalid"
+            }
+          ],
+          "isError": true
+        }
+      }
+    },
+    {
+      "name": "MCP Écriture non exposée beneficiaries",
+      "status": 200,
+      "response": {
+        "jsonrpc": "2.0",
+        "id": "70e3d669-7bc5-4774-8b1c-299715526033",
+        "error": {
+          "code": -32602,
+          "message": "Unknown tool: invalid_tool_name",
+          "data": "Tool not found: create_beneficiary"
+        }
+      }
+    },
+    {
+      "name": "MCP initialize transfers",
+      "status": 200,
+      "response": {
+        "jsonrpc": "2.0",
+        "id": "82a6d4df-39b6-412a-8849-d9f4f980625e",
+        "result": {
+          "protocolVersion": "2025-03-26",
+          "capabilities": {
+            "logging": {},
+            "tools": {
+              "listChanged": true
+            }
+          },
+          "serverInfo": {
+            "name": "transfer-service",
+            "version": "1.0.0"
+          }
+        }
+      }
+    },
+    {
+      "name": "MCP tools/list transfers",
+      "status": 200,
+      "response": {
+        "jsonrpc": "2.0",
+        "id": "166c7625-b919-4cd2-9b22-1aba4bc46749",
+        "result": {
+          "tools": [
+            {
+              "name": "list_transfers",
+              "description": "Consulter la liste des virements, avec montants en DH et états. Lecture seule.",
+              "inputSchema": {
+                "type": "object",
+                "properties": {},
+                "required": [],
+                "additionalProperties": false
+              }
+            },
+            {
+              "name": "get_transfer",
+              "description": "Consulter un virement par son UUID. Lecture seule.",
+              "inputSchema": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "description": "UUID du virement"
+                  }
+                },
+                "required": [
+                  "id"
+                ],
+                "additionalProperties": false
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "MCP liste réelle transfers",
+      "status": 200,
+      "response": {
+        "jsonrpc": "2.0",
+        "id": "9b01b1f2-0ffc-412b-a43b-b9d65a90b6d2",
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "[{\"id\":\"adb1cc87-467a-4370-8d66-13b8c866db22\",\"beneficiaryId\":\"0b8f5451-c95c-4a33-8d3b-aa9fb9696c62\",\"sourceRib\":\"123456789012345678901234\",\"amount\":100.01,\"description\":\"Virement de test\",\"createdAt\":1796637935.065236000,\"type\":\"NORMAL\",\"status\":\"EXECUTED\"},{\"id\":\"f5496c58-f97e-4c0e-8600-a71659fca454\",\"beneficiaryId\":\"0b8f5451-c95c-4a33-8d3b-aa9fb9696c62\",\"sourceRib\":\"123456789012345678901234\",\"amount\":1E+4,\"description\":\"Virement de test\",\"createdAt\":1796637935.795399000,\"type\":\"INSTANTANE\",\"status\":\"REJECTED\"},{\"id\":\"ded05f2a-a3f2-47b4-ae8b-da789f24f62b\",\"beneficiaryId\":\"0b8f5451-c95c-4a33-8d3b-aa9fb9696c62\",\"sourceRib\":\"123456789012345678901234\",\"amount\":2.5E+2,\"description\":\"Virement de test\",\"createdAt\":1796637935.867018000,\"type\":\"NORMAL\",\"status\":\"CANCELED\"},{\"id\":\"52914d34-a515-4976-b6e9-4b60decc7c27\",\"beneficiaryId\":\"00000000-0000-0000-0000-000000000001\",\"sourceRib\":\"123456789012345678901234\",\"amount\":100.01,\"description\":\"Virement de démonstration\",\"createdAt\":1796639428.726925000,\"type\":\"NORMAL\",\"status\":\"PENDING\"}]"
+            }
+          ],
+          "isError": false
+        }
+      }
+    },
+    {
+      "name": "MCP lecture UUID transfers",
+      "status": 200,
+      "response": {
+        "jsonrpc": "2.0",
+        "id": "d61ee608-db35-4b2f-8b0c-c7da2b78fc6e",
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"id\":\"adb1cc87-467a-4370-8d66-13b8c866db22\",\"beneficiaryId\":\"0b8f5451-c95c-4a33-8d3b-aa9fb9696c62\",\"sourceRib\":\"123456789012345678901234\",\"amount\":100.01,\"description\":\"Virement de test\",\"createdAt\":1796637935.065236000,\"type\":\"NORMAL\",\"status\":\"EXECUTED\"}"
+            }
+          ],
+          "isError": false
+        }
+      }
+    },
+    {
+      "name": "MCP UUID absent transfers",
+      "status": 200,
+      "response": {
+        "jsonrpc": "2.0",
+        "id": "93c885f1-9430-4aea-a561-7953135bfc75",
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "Identifiant introuvable"
+            }
+          ],
+          "isError": true
+        }
+      }
+    },
+    {
+      "name": "MCP UUID invalide transfers",
+      "status": 200,
+      "response": {
+        "jsonrpc": "2.0",
+        "id": "11743d87-a91d-4a62-950b-001b0d8452c1",
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "Invalid UUID string: invalid"
+            }
+          ],
+          "isError": true
+        }
+      }
+    },
+    {
+      "name": "MCP Écriture non exposée transfers",
+      "status": 200,
+      "response": {
+        "jsonrpc": "2.0",
+        "id": "433adf45-0f4f-45e8-a2d0-4a87e02d9512",
+        "error": {
+          "code": -32602,
+          "message": "Unknown tool: invalid_tool_name",
+          "data": "Tool not found: create_transfer"
+        }
+      }
+    },
+    {
+      "name": "Découverte des quatre outils",
+      "status": 200,
+      "response": [
+        {
+          "name": "list_beneficiaries",
+          "description": "Consulter la liste des bénéficiaires. Lecture seule."
+        },
+        {
+          "name": "get_beneficiary",
+          "description": "Consulter un bénéficiaire par son UUID. Lecture seule."
+        },
+        {
+          "name": "list_transfers",
+          "description": "Consulter la liste des virements, avec montants en DH et états. Lecture seule."
+        },
+        {
+          "name": "get_transfer",
+          "description": "Consulter un virement par son UUID. Lecture seule."
+        }
+      ]
+    },
+    {
+      "name": "Absence de modèle explicitée",
+      "status": 503,
+      "response": {
+        "type": "about:blank",
+        "title": "Service Unavailable",
+        "status": 503,
+        "detail": "Modèle IA non configuré : définir OPENAI_API_KEY et activer le profil llm.",
+        "instance": "/api/chat"
+      }
+    },
+    {
+      "name": "Dialogue simulé : Liste les bénéficiaires",
+      "status": 200,
+      "response": {
+        "conversationId": "13e6f304-4056-4c6e-adb5-b7b2c3bf9cee",
+        "answer": "[SIMULATEUR] Données reçues via MCP : [{\"text\":\"[{\\\"id\\\":\\\"b745f0e4-0e03-4e5f-95ef-f703e6c5a48a\\\",\\\"lastName\\\":\\\"Test\\\",\\\"firstName\\\":\\\"Majda\\\",\\\"rib\\\":\\\"123456789012345678901234\\\",\\\"personType\\\":\\\"PHYSIQUE\\\"},{\\\"id\\\":\\\"f3c031ed-6163-4201-90d5-ab54d56378ff\\\",\\\"lastName\\\":\\\"Test\\\",\\\"firstName\\\":\\\"Majda\\\",\\\"rib\\\":\\\"987654321098765432109876\\\",\\\"personType\\\":\\\"MORALE\\\"},{\\\"id\\\":\\\"b5b35230-af08-4788-8db8-ab463f3c5d24\\\",\\\"lastName\\\":\\\"Test\\\",\\\"firstName\\\":\\\"Majda\\\",\\\"rib\\\":\\\"123456789012345678901234\\\",\\\"personType\\\":\\\"PHYSIQUE\\\"},{\\\"id\\\":\\\"3c40c63b-7830-437a-bce6-fdf184586492\\\",\\\"lastName\\\":\\\"Test\\\",\\\"firstName\\\":\\\"Majda\\\",\\\"rib\\\":\\\"987654321098765432109876\\\",\\\"personType\\\":\\\"MORALE\\\"},{\\\"id\\\":\\\"0b8f5451-c95c-4a33-8d3b-aa9fb9696c62\\\",\\\"lastName\\\":\\\"Test\\\",\\\"firstName\\\":\\\"Majda\\\",\\\"rib\\\":\\\"123456789012345678901234\\\",\\\"personType\\\":\\\"PHYSIQUE\\\"},{\\\"id\\\":\\\"078eaa78-41ea-4dda-b411-084ce8d71820\\\",\\\"lastName\\\":\\\"Test\\\",\\\"firstName\\\":\\\"Majda\\\",\\\"rib\\\":\\\"987654321098765432109876\\\",\\\"personType\\\":\\\"MORALE\\\"},{\\\"id\\\":\\\"6b15b8a7-943b-446e-a985-aea89af8d42d\\\",\\\"lastName\\\":\\\"Test\\\",\\\"firstName\\\":\\\"Majda\\\",\\\"rib\\\":\\\"123456789012345678901234\\\",\\\"personType\\\":\\\"PHYSIQUE\\\"}]\"}]"
+      }
+    },
+    {
+      "name": "Dialogue simulé : Liste les virements",
+      "status": 200,
+      "response": {
+        "conversationId": "fdca44ef-3628-43c4-a84c-4d4418c7baa8",
+        "answer": "[SIMULATEUR] Données reçues via MCP : [{\"text\":\"[{\\\"id\\\":\\\"adb1cc87-467a-4370-8d66-13b8c866db22\\\",\\\"beneficiaryId\\\":\\\"0b8f5451-c95c-4a33-8d3b-aa9fb9696c62\\\",\\\"sourceRib\\\":\\\"123456789012345678901234\\\",\\\"amount\\\":100.01,\\\"description\\\":\\\"Virement de test\\\",\\\"createdAt\\\":1796637935.065236000,\\\"type\\\":\\\"NORMAL\\\",\\\"status\\\":\\\"EXECUTED\\\"},{\\\"id\\\":\\\"f5496c58-f97e-4c0e-8600-a71659fca454\\\",\\\"beneficiaryId\\\":\\\"0b8f5451-c95c-4a33-8d3b-aa9fb9696c62\\\",\\\"sourceRib\\\":\\\"123456789012345678901234\\\",\\\"amount\\\":1E+4,\\\"description\\\":\\\"Virement de test\\\",\\\"createdAt\\\":1796637935.795399000,\\\"type\\\":\\\"INSTANTANE\\\",\\\"status\\\":\\\"REJECTED\\\"},{\\\"id\\\":\\\"ded05f2a-a3f2-47b4-ae8b-da789f24f62b\\\",\\\"beneficiaryId\\\":\\\"0b8f5451-c95c-4a33-8d3b-aa9fb9696c62\\\",\\\"sourceRib\\\":\\\"123456789012345678901234\\\",\\\"amount\\\":2.5E+2,\\\"description\\\":\\\"Virement de test\\\",\\\"createdAt\\\":1796637935.867018000,\\\"type\\\":\\\"NORMAL\\\",\\\"status\\\":\\\"CANCELED\\\"},{\\\"id\\\":\\\"52914d34-a515-4976-b6e9-4b60decc7c27\\\",\\\"beneficiaryId\\\":\\\"00000000-0000-0000-0000-000000000001\\\",\\\"sourceRib\\\":\\\"123456789012345678901234\\\",\\\"amount\\\":100.01,\\\"description\\\":\\\"Virement de démonstration\\\",\\\"createdAt\\\":1796639428.726925000,\\\"type\\\":\\\"NORMAL\\\",\\\"status\\\":\\\"PENDING\\\"}]\"}]"
+      }
+    },
+    {
+      "name": "Dialogue simulé : Consulte le bénéficiaire 0b8f5451-c95c-4a33-8d3b-aa9fb9696c62",
+      "status": 200,
+      "response": {
+        "conversationId": "fd817d63-b204-4592-9666-f022500797cf",
+        "answer": "[SIMULATEUR] Données reçues via MCP : [{\"text\":\"{\\\"id\\\":\\\"0b8f5451-c95c-4a33-8d3b-aa9fb9696c62\\\",\\\"lastName\\\":\\\"Test\\\",\\\"firstName\\\":\\\"Majda\\\",\\\"rib\\\":\\\"123456789012345678901234\\\",\\\"personType\\\":\\\"PHYSIQUE\\\"}\"}]"
+      }
+    },
+    {
+      "name": "Dialogue simulé : Consulte le virement adb1cc87-467a-4370-8d66-13b8c866db22",
+      "status": 200,
+      "response": {
+        "conversationId": "962768d5-7031-49ac-8e0a-292ef0d83c67",
+        "answer": "[SIMULATEUR] Données reçues via MCP : [{\"text\":\"{\\\"id\\\":\\\"adb1cc87-467a-4370-8d66-13b8c866db22\\\",\\\"beneficiaryId\\\":\\\"0b8f5451-c95c-4a33-8d3b-aa9fb9696c62\\\",\\\"sourceRib\\\":\\\"123456789012345678901234\\\",\\\"amount\\\":100.01,\\\"description\\\":\\\"Virement de test\\\",\\\"createdAt\\\":1796637935.065236000,\\\"type\\\":\\\"NORMAL\\\",\\\"status\\\":\\\"EXECUTED\\\"}\"}]"
+      }
+    },
+    {
+      "name": "Contexte de conversation transmis au simulateur",
+      "status": 200,
+      "response": {
+        "conversationId": "1631014c-d5c4-414a-80af-9043ee2903a4",
+        "answer": "[SIMULATEUR] Données reçues via MCP : [{\"text\":\"{\\\"id\\\":\\\"0b8f5451-c95c-4a33-8d3b-aa9fb9696c62\\\",\\\"lastName\\\":\\\"Test\\\",\\\"firstName\\\":\\\"Majda\\\",\\\"rib\\\":\\\"123456789012345678901234\\\",\\\"personType\\\":\\\"PHYSIQUE\\\"}\"}]"
+      }
+    },
+    {
+      "name": "Message vide",
+      "status": 400,
+      "response": {
+        "type": "about:blank",
+        "title": "Bad Request",
+        "status": 400,
+        "detail": "Invalid request content.",
+        "instance": "/api/chat"
+      }
+    },
+    {
+      "name": "Message absent",
+      "status": 400,
+      "response": {
+        "type": "about:blank",
+        "title": "Bad Request",
+        "status": 400,
+        "detail": "Invalid request content.",
+        "instance": "/api/chat"
+      }
+    },
+    {
+      "name": "Message trop long",
+      "status": 400,
+      "response": {
+        "type": "about:blank",
+        "title": "Bad Request",
+        "status": 400,
+        "detail": "Invalid request content.",
+        "instance": "/api/chat"
+      }
+    },
+    {
+      "name": "Conversation invalide",
+      "status": 400,
+      "response": {
+        "type": "about:blank",
+        "title": "Bad Request",
+        "status": 400,
+        "detail": "Failed to read request",
+        "instance": "/api/chat"
+      }
+    },
+    {
+      "name": "Écriture impossible, réponse simulée",
+      "status": 200,
+      "response": {
+        "conversationId": "8374ce25-060e-4194-b1a8-d68a0aae45eb",
+        "answer": "[SIMULATEUR] Lecture seule : aucune création ni modification possible."
+      }
+    },
+    {
+      "name": "Erreur fournisseur simulée",
+      "status": 502,
+      "response": {
+        "type": "about:blank",
+        "title": "Bad Gateway",
+        "status": 502,
+        "detail": "Le fournisseur IA ou un outil MCP n’a pas répondu correctement. Vérifier la configuration et les services.",
+        "instance": "/api/chat"
+      }
+    }
+  ],
+  "result": "PASS",
+  "limitation": "Aucun appel à un fournisseur IA réel. Le simulateur valide uniquement le protocole compatible OpenAI, les appels MCP, les retours d’outils et le contexte de conversation."
+}

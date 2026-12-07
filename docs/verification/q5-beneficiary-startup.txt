@@ -1,0 +1,84 @@
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.5.0)
+
+2026-12-07T10:30:31.075Z  INFO 57750 --- [beneficiary-service] [           main] m.e.beneficiary.BeneficiaryApplication   : Starting BeneficiaryApplication v1.0.0-SNAPSHOT using Java 17.0.21.1 with PID 57750 (/home/majdaal/Downloads/mock-exam/output/beneficiary-service/target/beneficiary-service-1.0.0-SNAPSHOT.jar started by majdaal in /home/majdaal/Downloads/mock-exam/output)
+2026-12-07T10:30:31.078Z  INFO 57750 --- [beneficiary-service] [           main] m.e.beneficiary.BeneficiaryApplication   : No active profile set, falling back to 1 default profile: "default"
+2026-12-07T10:30:31.249Z  WARN 57750 --- [beneficiary-service] [           main] o.s.c.annotation.AnnotationTypeMapping   : Support for convention-based annotation attribute overrides is deprecated and will be removed in Spring Framework 7.0. Please annotate the following attributes in @org.axonframework.spring.stereotype.Aggregate with appropriate @AliasFor declarations: [type]
+2026-12-07T10:30:31.260Z  WARN 57750 --- [beneficiary-service] [           main] o.s.c.annotation.AnnotationTypeMapping   : Support for convention-based annotation attribute overrides is deprecated and will be removed in Spring Framework 7.0. Please annotate the following attributes in @org.axonframework.eventsourcing.EventSourcingHandler with appropriate @AliasFor declarations: [payloadType]
+2026-12-07T10:30:31.262Z  WARN 57750 --- [beneficiary-service] [           main] o.s.c.annotation.AnnotationTypeMapping   : Support for convention-based annotation attribute overrides is deprecated and will be removed in Spring Framework 7.0. Please annotate the following attributes in @org.axonframework.eventsourcing.EventSourcingHandler with appropriate @AliasFor declarations: [payloadType]
+2026-12-07T10:30:31.278Z  WARN 57750 --- [beneficiary-service] [           main] o.s.c.annotation.AnnotationTypeMapping   : Support for convention-based annotation attribute overrides is deprecated and will be removed in Spring Framework 7.0. Please annotate the following attributes in @org.axonframework.eventhandling.EventHandler with appropriate @AliasFor declarations: [payloadType]
+2026-12-07T10:30:32.967Z  INFO 57750 --- [beneficiary-service] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-07T10:30:33.330Z  INFO 57750 --- [beneficiary-service] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 338 ms. Found 1 JPA repository interface.
+2026-12-07T10:30:34.323Z  WARN 57750 --- [beneficiary-service] [           main] trationDelegate$BeanPostProcessorChecker : Bean 'org.springframework.ai.mcp.server.common.autoconfigure.annotations.McpServerAnnotationScannerAutoConfiguration' of type [org.springframework.ai.mcp.server.common.autoconfigure.annotations.McpServerAnnotationScannerAutoConfiguration] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying). Is this bean getting eagerly injected/applied to a currently created BeanPostProcessor [serverAnnotatedMethodBeanPostProcessor]? Check the corresponding BeanPostProcessor declaration and its dependencies/advisors. If this bean does not have to be post-processed, declare it with ROLE_INFRASTRUCTURE.
+2026-12-07T10:30:34.325Z  WARN 57750 --- [beneficiary-service] [           main] trationDelegate$BeanPostProcessorChecker : Bean 'serverAnnotatedBeanRegistry' of type [org.springframework.ai.mcp.server.common.autoconfigure.annotations.McpServerAnnotationScannerAutoConfiguration$ServerMcpAnnotatedBeans] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying). Is this bean getting eagerly injected/applied to a currently created BeanPostProcessor [serverAnnotatedMethodBeanPostProcessor]? Check the corresponding BeanPostProcessor declaration and its dependencies/advisors. If this bean does not have to be post-processed, declare it with ROLE_INFRASTRUCTURE.
+2026-12-07T10:30:34.346Z  WARN 57750 --- [beneficiary-service] [           main] trationDelegate$BeanPostProcessorChecker : Bean 'spring.ai.mcp.server.annotation-scanner-org.springframework.ai.mcp.server.common.autoconfigure.annotations.McpServerAnnotationScannerProperties' of type [org.springframework.ai.mcp.server.common.autoconfigure.annotations.McpServerAnnotationScannerProperties] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying). Is this bean getting eagerly injected/applied to a currently created BeanPostProcessor [serverAnnotatedMethodBeanPostProcessor]? Check the corresponding BeanPostProcessor declaration and its dependencies/advisors. If this bean does not have to be post-processed, declare it with ROLE_INFRASTRUCTURE.
+2026-12-07T10:30:34.652Z  INFO 57750 --- [beneficiary-service] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 19081 (http)
+2026-12-07T10:30:34.667Z  INFO 57750 --- [beneficiary-service] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-07T10:30:34.667Z  INFO 57750 --- [beneficiary-service] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.41]
+2026-12-07T10:30:34.702Z  INFO 57750 --- [beneficiary-service] [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-12-07T10:30:34.704Z  INFO 57750 --- [beneficiary-service] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 3561 ms
+2026-12-07T10:30:35.039Z  INFO 57750 --- [beneficiary-service] [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-12-07T10:30:35.166Z  INFO 57750 --- [beneficiary-service] [           main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.6.15.Final
+2026-12-07T10:30:35.332Z  INFO 57750 --- [beneficiary-service] [           main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-12-07T10:30:36.012Z  INFO 57750 --- [beneficiary-service] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-07T10:30:36.060Z  INFO 57750 --- [beneficiary-service] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-07T10:30:36.733Z  INFO 57750 --- [beneficiary-service] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection conn0: url=jdbc:h2:file:/home/majdaal/Downloads/mock-exam/output/.runtime/q5-verification-zwn6lqrf/beneficiary user=SA
+2026-12-07T10:30:36.736Z  INFO 57750 --- [beneficiary-service] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-07T10:30:36.804Z  INFO 57750 --- [beneficiary-service] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-1)']
+	Database driver: undefined/unknown
+	Database version: 2.3.232
+	Autocommit mode: undefined/unknown
+	Isolation level: undefined/unknown
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-07T10:30:38.452Z  INFO 57750 --- [beneficiary-service] [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-07T10:30:38.527Z  INFO 57750 --- [beneficiary-service] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-07T10:30:38.964Z  INFO 57750 --- [beneficiary-service] [           main] o.a.config.AxonIQConsoleModule           : 
+################################################################################################
+## You have not configured AxonIQ Console. AxonIQ Console provides out-of-the box monitoring  ##
+## and management capabilities for your Axon Application, starting with it is free.           ##
+## Visit https://console.axoniq.io for more information!                                      ##
+## Suppress this message by setting system property disable-axoniq-console-message to true.   ##
+################################################################################################
+
+2026-12-07T10:30:40.682Z  WARN 57750 --- [beneficiary-service] [           main] o.s.m.provider.tool.SyncMcpToolProvider  : No tool methods found in the provided tool objects: []
+2026-12-07T10:30:40.710Z  INFO 57750 --- [beneficiary-service] [           main] o.s.a.m.s.c.a.McpServerAutoConfiguration : Enable tools capabilities, notification: true
+2026-12-07T10:30:40.712Z  INFO 57750 --- [beneficiary-service] [           main] o.s.a.m.s.c.a.McpServerAutoConfiguration : Registered tools: 2
+2026-12-07T10:30:40.995Z  INFO 57750 --- [beneficiary-service] [           main] o.s.b.a.h2.H2ConsoleAutoConfiguration    : H2 console available at '/h2-console'. Database available at 'jdbc:h2:file:/home/majdaal/Downloads/mock-exam/output/.runtime/q5-verification-zwn6lqrf/beneficiary'
+2026-12-07T10:30:42.106Z  INFO 57750 --- [beneficiary-service] [           main] i.a.a.c.impl.AxonServerManagedChannel    : Requesting connection details from localhost:8124
+2026-12-07T10:30:42.427Z  INFO 57750 --- [beneficiary-service] [           main] i.a.a.c.impl.AxonServerManagedChannel    : Successfully connected to localhost:8124
+2026-12-07T10:30:42.439Z  INFO 57750 --- [beneficiary-service] [           main] i.a.a.connector.impl.ControlChannelImpl  : Connected instruction stream for context 'default'. Sending client identification
+2026-12-07T10:30:42.456Z  INFO 57750 --- [beneficiary-service] [           main] i.a.a.c.command.impl.CommandChannelImpl  : CommandChannel for context 'default' connected, 0 command handlers registered
+2026-12-07T10:30:42.459Z  INFO 57750 --- [beneficiary-service] [           main] i.a.a.c.command.impl.CommandChannelImpl  : Registered handler for command 'ma.enset.beneficiary.common.CreateBeneficiaryCommand' in context 'default'
+2026-12-07T10:30:42.494Z  INFO 57750 --- [beneficiary-service] [           main] i.a.a.c.query.impl.QueryChannelImpl      : QueryChannel for context 'default' connected, 0 registrations resubscribed
+2026-12-07T10:30:42.501Z  INFO 57750 --- [beneficiary-service] [           main] i.a.a.c.query.impl.QueryChannelImpl      : Registered handler for query 'ma.enset.beneficiary.query.BeneficiaryQueries$ById : ma.enset.beneficiary.query.Beneficiary' in context 'default'
+2026-12-07T10:30:42.503Z  INFO 57750 --- [beneficiary-service] [           main] i.a.a.c.query.impl.QueryChannelImpl      : Registered handler for query 'ma.enset.beneficiary.query.BeneficiaryQueries$All : ma.enset.beneficiary.query.BeneficiaryQueries$AllResult' in context 'default'
+2026-12-07T10:30:42.664Z  INFO 57750 --- [beneficiary-service] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 19081 (http) with context path '/'
+2026-12-07T10:30:42.697Z  INFO 57750 --- [beneficiary-service] [           main] m.e.beneficiary.BeneficiaryApplication   : Started BeneficiaryApplication in 12.463 seconds (process running for 12.982)
+2026-12-07T10:30:42.822Z  INFO 57750 --- [beneficiary-service] [io-19081-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-07T10:30:42.822Z  INFO 57750 --- [beneficiary-service] [io-19081-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-12-07T10:30:42.824Z  INFO 57750 --- [beneficiary-service] [io-19081-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 2 ms
+2026-12-07T10:30:43.221Z  INFO 57750 --- [beneficiary-service] [eneficiaries]-0] o.a.e.TrackingEventProcessor             : Worker assigned to segment Segment[0/0] for processing
+2026-12-07T10:30:43.257Z  INFO 57750 --- [beneficiary-service] [eneficiaries]-0] o.a.e.TrackingEventProcessor             : Using current Thread for last segment worker: TrackingSegmentWorker{processor=beneficiaries, segment=Segment[0/0]}
+2026-12-07T10:30:43.273Z  INFO 57750 --- [beneficiary-service] [eneficiaries]-0] o.a.e.TrackingEventProcessor             : Fetched token: ReplayToken{currentToken=null, tokenAtReset=IndexTrackingToken{globalIndex=13}, context=null} for segment: Segment[0/0]
+2026-12-07T10:30:57.283Z  INFO 57750 --- [beneficiary-service] [io-19081-exec-2] i.m.server.McpAsyncServer                : Client initialize request - Protocol: 2025-03-26, Capabilities: ClientCapabilities[experimental=null, roots=null, sampling=null, elicitation=null], Info: Implementation[name=q5-verification, title=null, version=1.0]
+2026-12-07T10:31:01.393Z  INFO 57750 --- [beneficiary-service] [o-19081-exec-10] i.m.server.McpAsyncServer                : Client initialize request - Protocol: 2025-06-18, Capabilities: ClientCapabilities[experimental=null, roots=null, sampling=null, elicitation=null], Info: Implementation[name=bank-chatbot - beneficiaries, title=beneficiaries, version=1.0.0]
+2026-12-07T10:31:06.726Z  INFO 57750 --- [beneficiary-service] [io-19081-exec-8] i.m.server.McpAsyncServer                : Client initialize request - Protocol: 2025-06-18, Capabilities: ClientCapabilities[experimental=null, roots=null, sampling=null, elicitation=null], Info: Implementation[name=bank-chatbot - beneficiaries, title=beneficiaries, version=1.0.0]
+2026-12-07T10:31:10.764Z  INFO 57750 --- [beneficiary-service] [ionShutdownHook] o.s.b.w.e.tomcat.GracefulShutdown        : Commencing graceful shutdown. Waiting for active requests to complete
+2026-12-07T10:31:10.768Z  INFO 57750 --- [beneficiary-service] [tomcat-shutdown] o.s.b.w.e.tomcat.GracefulShutdown        : Graceful shutdown complete
+2026-12-07T10:31:10.770Z  INFO 57750 --- [beneficiary-service] [ionShutdownHook] o.a.e.TrackingEventProcessor             : Shutdown state set for Processor 'beneficiaries'.
+2026-12-07T10:31:10.770Z  INFO 57750 --- [beneficiary-service] [ionShutdownHook] o.a.e.TrackingEventProcessor             : Processor 'beneficiaries' awaiting termination...
+2026-12-07T10:31:10.902Z  INFO 57750 --- [beneficiary-service] [eneficiaries]-0] o.a.e.TrackingEventProcessor             : Released claim
+2026-12-07T10:31:10.904Z  INFO 57750 --- [beneficiary-service] [eneficiaries]-0] o.a.e.TrackingEventProcessor             : Worker for segment Segment[0/0] stopped.
+2026-12-07T10:31:10.915Z  INFO 57750 --- [beneficiary-service] [ionShutdownHook] i.a.a.c.command.impl.CommandChannelImpl  : Deregistered handler for command 'ma.enset.beneficiary.common.CreateBeneficiaryCommand' in context 'default'
+2026-12-07T10:31:11.475Z  INFO 57750 --- [beneficiary-service] [ionShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-12-07T10:31:11.479Z  INFO 57750 --- [beneficiary-service] [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2026-12-07T10:31:11.550Z  INFO 57750 --- [beneficiary-service] [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.

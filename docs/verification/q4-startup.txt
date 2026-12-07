@@ -1,0 +1,160 @@
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.5.0)
+
+2026-12-07T10:05:20.488Z  INFO 50250 --- [transfer-service] [           main] ma.enset.transfer.TransferApplication    : Starting TransferApplication v1.0.0-SNAPSHOT using Java 17.0.21.1 with PID 50250 (/home/majdaal/Downloads/mock-exam/output/transfer-service/target/transfer-service-1.0.0-SNAPSHOT.jar started by majdaal in /home/majdaal/Downloads/mock-exam/output)
+2026-12-07T10:05:20.495Z  INFO 50250 --- [transfer-service] [           main] ma.enset.transfer.TransferApplication    : No active profile set, falling back to 1 default profile: "default"
+2026-12-07T10:05:20.816Z  WARN 50250 --- [transfer-service] [           main] o.s.c.annotation.AnnotationTypeMapping   : Support for convention-based annotation attribute overrides is deprecated and will be removed in Spring Framework 7.0. Please annotate the following attributes in @org.axonframework.spring.stereotype.Aggregate with appropriate @AliasFor declarations: [type]
+2026-12-07T10:05:20.831Z  WARN 50250 --- [transfer-service] [           main] o.s.c.annotation.AnnotationTypeMapping   : Support for convention-based annotation attribute overrides is deprecated and will be removed in Spring Framework 7.0. Please annotate the following attributes in @org.axonframework.eventsourcing.EventSourcingHandler with appropriate @AliasFor declarations: [payloadType]
+2026-12-07T10:05:20.833Z  WARN 50250 --- [transfer-service] [           main] o.s.c.annotation.AnnotationTypeMapping   : Support for convention-based annotation attribute overrides is deprecated and will be removed in Spring Framework 7.0. Please annotate the following attributes in @org.axonframework.eventsourcing.EventSourcingHandler with appropriate @AliasFor declarations: [payloadType]
+2026-12-07T10:05:20.837Z  WARN 50250 --- [transfer-service] [           main] o.s.c.annotation.AnnotationTypeMapping   : Support for convention-based annotation attribute overrides is deprecated and will be removed in Spring Framework 7.0. Please annotate the following attributes in @org.axonframework.commandhandling.CommandHandler with appropriate @AliasFor declarations: [payloadType]
+2026-12-07T10:05:20.854Z  WARN 50250 --- [transfer-service] [           main] o.s.c.annotation.AnnotationTypeMapping   : Support for convention-based annotation attribute overrides is deprecated and will be removed in Spring Framework 7.0. Please annotate the following attributes in @org.axonframework.eventhandling.EventHandler with appropriate @AliasFor declarations: [payloadType]
+2026-12-07T10:05:22.953Z  INFO 50250 --- [transfer-service] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-07T10:05:23.160Z  INFO 50250 --- [transfer-service] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 181 ms. Found 1 JPA repository interface.
+2026-12-07T10:05:25.140Z  INFO 50250 --- [transfer-service] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 18082 (http)
+2026-12-07T10:05:25.171Z  INFO 50250 --- [transfer-service] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-07T10:05:25.173Z  INFO 50250 --- [transfer-service] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.41]
+2026-12-07T10:05:25.242Z  INFO 50250 --- [transfer-service] [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-12-07T10:05:25.245Z  INFO 50250 --- [transfer-service] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 4608 ms
+2026-12-07T10:05:25.713Z  INFO 50250 --- [transfer-service] [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-12-07T10:05:25.854Z  INFO 50250 --- [transfer-service] [           main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.6.15.Final
+2026-12-07T10:05:25.954Z  INFO 50250 --- [transfer-service] [           main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-12-07T10:05:26.633Z  INFO 50250 --- [transfer-service] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-07T10:05:26.710Z  INFO 50250 --- [transfer-service] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-07T10:05:27.336Z  INFO 50250 --- [transfer-service] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection conn0: url=jdbc:h2:file:/home/majdaal/Downloads/mock-exam/output/.runtime/q4-verification-g01jp3px/first-read user=SA
+2026-12-07T10:05:27.341Z  INFO 50250 --- [transfer-service] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-07T10:05:27.472Z  INFO 50250 --- [transfer-service] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-1)']
+	Database driver: undefined/unknown
+	Database version: 2.3.232
+	Autocommit mode: undefined/unknown
+	Isolation level: undefined/unknown
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-07T10:05:29.821Z  INFO 50250 --- [transfer-service] [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-07T10:05:29.929Z  INFO 50250 --- [transfer-service] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-07T10:05:30.392Z  INFO 50250 --- [transfer-service] [           main] o.a.config.AxonIQConsoleModule           : 
+################################################################################################
+## You have not configured AxonIQ Console. AxonIQ Console provides out-of-the box monitoring  ##
+## and management capabilities for your Axon Application, starting with it is free.           ##
+## Visit https://console.axoniq.io for more information!                                      ##
+## Suppress this message by setting system property disable-axoniq-console-message to true.   ##
+################################################################################################
+
+2026-12-07T10:05:31.684Z  INFO 50250 --- [transfer-service] [           main] o.s.b.a.h2.H2ConsoleAutoConfiguration    : H2 console available at '/h2-console'. Database available at 'jdbc:h2:file:/home/majdaal/Downloads/mock-exam/output/.runtime/q4-verification-g01jp3px/first-read'
+2026-12-07T10:05:32.752Z  INFO 50250 --- [transfer-service] [           main] i.a.a.c.impl.AxonServerManagedChannel    : Requesting connection details from localhost:8124
+2026-12-07T10:05:33.534Z  INFO 50250 --- [transfer-service] [           main] i.a.a.c.impl.AxonServerManagedChannel    : Successfully connected to localhost:8124
+2026-12-07T10:05:33.562Z  INFO 50250 --- [transfer-service] [           main] i.a.a.connector.impl.ControlChannelImpl  : Connected instruction stream for context 'default'. Sending client identification
+2026-12-07T10:05:33.592Z  INFO 50250 --- [transfer-service] [           main] i.a.a.c.command.impl.CommandChannelImpl  : CommandChannel for context 'default' connected, 0 command handlers registered
+2026-12-07T10:05:33.598Z  INFO 50250 --- [transfer-service] [           main] i.a.a.c.command.impl.CommandChannelImpl  : Registered handler for command 'ma.enset.transfer.common.CreateTransferCommand' in context 'default'
+2026-12-07T10:05:33.618Z  INFO 50250 --- [transfer-service] [           main] i.a.a.c.command.impl.CommandChannelImpl  : Registered handler for command 'ma.enset.transfer.common.ChangeTransferStatusCommand' in context 'default'
+2026-12-07T10:05:33.696Z  INFO 50250 --- [transfer-service] [           main] i.a.a.c.query.impl.QueryChannelImpl      : QueryChannel for context 'default' connected, 0 registrations resubscribed
+2026-12-07T10:05:33.706Z  INFO 50250 --- [transfer-service] [           main] i.a.a.c.query.impl.QueryChannelImpl      : Registered handler for query 'ma.enset.transfer.query.TransferQueries$ById : ma.enset.transfer.query.Transfer' in context 'default'
+2026-12-07T10:05:33.709Z  INFO 50250 --- [transfer-service] [           main] i.a.a.c.query.impl.QueryChannelImpl      : Registered handler for query 'ma.enset.transfer.query.TransferQueries$All : ma.enset.transfer.query.TransferQueries$AllResult' in context 'default'
+2026-12-07T10:05:34.170Z  INFO 50250 --- [transfer-service] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 18082 (http) with context path '/'
+2026-12-07T10:05:34.202Z  INFO 50250 --- [transfer-service] [           main] ma.enset.transfer.TransferApplication    : Started TransferApplication in 15.155 seconds (process running for 16.397)
+2026-12-07T10:05:34.456Z  INFO 50250 --- [transfer-service] [io-18082-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-07T10:05:34.456Z  INFO 50250 --- [transfer-service] [io-18082-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-12-07T10:05:34.460Z  INFO 50250 --- [transfer-service] [io-18082-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 3 ms
+2026-12-07T10:05:34.661Z  INFO 50250 --- [transfer-service] [or[transfers]-0] o.a.e.TrackingEventProcessor             : Worker assigned to segment Segment[0/0] for processing
+2026-12-07T10:05:34.686Z  INFO 50250 --- [transfer-service] [or[transfers]-0] o.a.e.TrackingEventProcessor             : Using current Thread for last segment worker: TrackingSegmentWorker{processor=transfers, segment=Segment[0/0]}
+2026-12-07T10:05:34.696Z  INFO 50250 --- [transfer-service] [or[transfers]-0] o.a.e.TrackingEventProcessor             : Fetched token: ReplayToken{currentToken=null, tokenAtReset=IndexTrackingToken{globalIndex=6}, context=null} for segment: Segment[0/0]
+2026-12-07T10:05:35.940Z  WARN 50250 --- [transfer-service] [mandProcessor-3] o.a.m.command.AbstractRepository         : Exception occurred while trying to create an aggregate.
+
+org.axonframework.commandhandling.CommandExecutionException: Montant strictement supérieur à 100 DH requis
+
+2026-12-07T10:05:35.989Z  WARN 50250 --- [transfer-service] [mandProcessor-4] o.a.m.command.AbstractRepository         : Exception occurred while trying to create an aggregate.
+
+org.axonframework.commandhandling.CommandExecutionException: Montant strictement supérieur à 100 DH requis
+
+2026-12-07T10:05:36.010Z  WARN 50250 --- [transfer-service] [mandProcessor-5] o.a.m.command.AbstractRepository         : Exception occurred while trying to create an aggregate.
+
+org.axonframework.commandhandling.CommandExecutionException: Montant strictement supérieur à 100 DH requis
+
+2026-12-07T10:05:36.032Z  WARN 50250 --- [transfer-service] [mandProcessor-6] o.a.m.command.AbstractRepository         : Exception occurred while trying to create an aggregate.
+
+org.axonframework.commandhandling.CommandExecutionException: Montant strictement supérieur à 100 DH requis
+
+2026-12-07T10:05:36.054Z  WARN 50250 --- [transfer-service] [mandProcessor-7] o.a.m.command.AbstractRepository         : Exception occurred while trying to create an aggregate.
+
+org.axonframework.commandhandling.CommandExecutionException: Solde simulé insuffisant
+
+2026-12-07T10:05:36.181Z  WARN 50250 --- [transfer-service] [mandProcessor-8] o.a.m.command.AbstractRepository         : Exception occurred while trying to create an aggregate.
+
+org.axonframework.commandhandling.CommandExecutionException: RIB source invalide
+
+2026-12-07T10:05:36.202Z  WARN 50250 --- [transfer-service] [mandProcessor-9] o.a.m.command.AbstractRepository         : Exception occurred while trying to create an aggregate.
+
+org.axonframework.commandhandling.CommandExecutionException: RIB source invalide
+
+2026-12-07T10:05:36.225Z  WARN 50250 --- [transfer-service] [mandProcessor-0] o.a.m.command.AbstractRepository         : Exception occurred while trying to create an aggregate.
+
+org.axonframework.commandhandling.CommandExecutionException: RIB source invalide
+
+2026-12-07T10:05:36.461Z  WARN 50250 --- [transfer-service] [mandProcessor-1] o.s.c.annotation.AnnotationTypeMapping   : Support for convention-based annotation attribute overrides is deprecated and will be removed in Spring Framework 7.0. Please annotate the following attributes in @org.axonframework.modelling.command.AggregateIdentifier with appropriate @AliasFor declarations: [routingKey]
+2026-12-07T10:05:37.295Z  WARN 50250 --- [transfer-service] [mandProcessor-7] o.a.m.command.AbstractRepository         : Exception occurred while trying to load a aggregate with identifier [c7a6129a-ea66-481c-a337-b3d7a9bcc1b0].
+
+org.axonframework.modelling.command.AggregateNotFoundException: The aggregate was not found in the event store
+	at org.axonframework.eventsourcing.EventSourcingRepository.doLoadWithLock(EventSourcingRepository.java:133) ~[axon-eventsourcing-4.11.2.jar!/:4.11.2]
+	at org.axonframework.eventsourcing.EventSourcingRepository.doLoadWithLock(EventSourcingRepository.java:56) ~[axon-eventsourcing-4.11.2.jar!/:4.11.2]
+	at org.axonframework.modelling.command.LockingRepository.doLoad(LockingRepository.java:137) ~[axon-modelling-4.11.2.jar!/:4.11.2]
+	at org.axonframework.modelling.command.LockingRepository.doLoad(LockingRepository.java:60) ~[axon-modelling-4.11.2.jar!/:4.11.2]
+	at org.axonframework.modelling.command.AbstractRepository.lambda$null$5(AbstractRepository.java:151) ~[axon-modelling-4.11.2.jar!/:4.11.2]
+	at java.base/java.util.HashMap.computeIfAbsent(HashMap.java:1220) ~[na:na]
+	at org.axonframework.modelling.command.AbstractRepository.lambda$load$7(AbstractRepository.java:148) ~[axon-modelling-4.11.2.jar!/:4.11.2]
+	at org.axonframework.tracing.Span.runSupplier(Span.java:163) ~[axon-messaging-4.11.2.jar!/:4.11.2]
+	at org.axonframework.modelling.command.AbstractRepository.load(AbstractRepository.java:145) ~[axon-modelling-4.11.2.jar!/:4.11.2]
+	at org.axonframework.modelling.command.AbstractRepository.load(AbstractRepository.java:231) ~[axon-modelling-4.11.2.jar!/:4.11.2]
+	at ma.enset.transfer.command.TransferStatusCommandHandler.handle(TransferStatusCommandHandler.java:21) ~[!/:1.0.0-SNAPSHOT]
+	at jdk.internal.reflect.GeneratedMethodAccessor58.invoke(Unknown Source) ~[na:na]
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43) ~[na:na]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569) ~[na:na]
+	at org.axonframework.messaging.annotation.AnnotatedMessageHandlingMember.handle(AnnotatedMessageHandlingMember.java:153) ~[axon-messaging-4.11.2.jar!/:4.11.2]
+	at org.axonframework.messaging.annotation.WrappedMessageHandlingMember.handle(WrappedMessageHandlingMember.java:64) ~[axon-messaging-4.11.2.jar!/:4.11.2]
+	at org.axonframework.messaging.annotation.WrappedMessageHandlingMember.handle(WrappedMessageHandlingMember.java:64) ~[axon-messaging-4.11.2.jar!/:4.11.2]
+	at org.axonframework.tracing.TracingHandlerEnhancerDefinition$1.lambda$handle$1(TracingHandlerEnhancerDefinition.java:84) ~[axon-messaging-4.11.2.jar!/:4.11.2]
+	at org.axonframework.tracing.Span.runCallable(Span.java:132) ~[axon-messaging-4.11.2.jar!/:4.11.2]
+	at org.axonframework.tracing.TracingHandlerEnhancerDefinition$1.handle(TracingHandlerEnhancerDefinition.java:84) ~[axon-messaging-4.11.2.jar!/:4.11.2]
+	at org.axonframework.messaging.annotation.WrappedMessageHandlingMember.handle(WrappedMessageHandlingMember.java:64) ~[axon-messaging-4.11.2.jar!/:4.11.2]
+	at org.axonframework.messaging.timeout.TimeoutWrappedMessageHandlingMember.handle(TimeoutWrappedMessageHandlingMember.java:76) ~[axon-messaging-4.11.2.jar!/:4.11.2]
+	at org.axonframework.messaging.annotation.NoMoreInterceptors.handle(NoMoreInterceptors.java:46) ~[axon-messaging-4.11.2.jar!/:4.11.2]
+	at org.axonframework.commandhandling.AnnotationCommandHandlerAdapter.handle(AnnotationCommandHandlerAdapter.java:125) ~[axon-messaging-4.11.2.jar!/:4.11.2]
+	at org.axonframework.commandhandling.AnnotationCommandHandlerAdapter.handle(AnnotationCommandHandlerAdapter.java:45) ~[axon-messaging-4.11.2.jar!/:4.11.2]
+	at org.axonframework.messaging.DefaultInterceptorChain.proceed(DefaultInterceptorChain.java:57) ~[axon-messaging-4.11.2.jar!/:4.11.2]
+	at org.axonframework.messaging.timeout.UnitOfWorkTimeoutInterceptor.handle(UnitOfWorkTimeoutInterceptor.java:122) ~[axon-messaging-4.11.2.jar!/:4.11.2]
+	at org.axonframework.messaging.DefaultInterceptorChain.proceed(DefaultInterceptorChain.java:55) ~[axon-messaging-4.11.2.jar!/:4.11.2]
+	at org.axonframework.messaging.interceptors.CorrelationDataInterceptor.handle(CorrelationDataInterceptor.java:67) ~[axon-messaging-4.11.2.jar!/:4.11.2]
+	at org.axonframework.messaging.DefaultInterceptorChain.proceed(DefaultInterceptorChain.java:55) ~[axon-messaging-4.11.2.jar!/:4.11.2]
+	at org.axonframework.messaging.unitofwork.DefaultUnitOfWork.executeWithResult(DefaultUnitOfWork.java:77) ~[axon-messaging-4.11.2.jar!/:4.11.2]
+	at org.axonframework.commandhandling.SimpleCommandBus.lambda$handle$2(SimpleCommandBus.java:200) ~[axon-messaging-4.11.2.jar!/:4.11.2]
+	at org.axonframework.tracing.Span.runSupplier(Span.java:163) ~[axon-messaging-4.11.2.jar!/:4.11.2]
+	at org.axonframework.commandhandling.SimpleCommandBus.handle(SimpleCommandBus.java:191) ~[axon-messaging-4.11.2.jar!/:4.11.2]
+	at org.axonframework.commandhandling.SimpleCommandBus.doDispatch(SimpleCommandBus.java:165) ~[axon-messaging-4.11.2.jar!/:4.11.2]
+	at org.axonframework.commandhandling.SimpleCommandBus.lambda$dispatch$1(SimpleCommandBus.java:131) ~[axon-messaging-4.11.2.jar!/:4.11.2]
+	at org.axonframework.tracing.Span.run(Span.java:101) ~[axon-messaging-4.11.2.jar!/:4.11.2]
+	at org.axonframework.commandhandling.SimpleCommandBus.dispatch(SimpleCommandBus.java:125) ~[axon-messaging-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.command.AxonServerCommandBus$CommandProcessingTask.lambda$run$1(AxonServerCommandBus.java:310) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.tracing.Span.run(Span.java:101) ~[axon-messaging-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.command.AxonServerCommandBus$CommandProcessingTask.run(AxonServerCommandBus.java:308) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at org.axonframework.axonserver.connector.PriorityRunnable.run(PriorityRunnable.java:58) ~[axon-server-connector-4.11.2.jar!/:4.11.2]
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136) ~[na:na]
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635) ~[na:na]
+	at java.base/java.lang.Thread.run(Thread.java:840) ~[na:na]
+
+2026-12-07T10:05:37.392Z  INFO 50250 --- [transfer-service] [ionShutdownHook] o.s.b.w.e.tomcat.GracefulShutdown        : Commencing graceful shutdown. Waiting for active requests to complete
+2026-12-07T10:05:37.401Z  INFO 50250 --- [transfer-service] [tomcat-shutdown] o.s.b.w.e.tomcat.GracefulShutdown        : Graceful shutdown complete
+2026-12-07T10:05:37.406Z  INFO 50250 --- [transfer-service] [ionShutdownHook] o.a.e.TrackingEventProcessor             : Shutdown state set for Processor 'transfers'.
+2026-12-07T10:05:37.406Z  INFO 50250 --- [transfer-service] [ionShutdownHook] o.a.e.TrackingEventProcessor             : Processor 'transfers' awaiting termination...
+2026-12-07T10:05:38.114Z  INFO 50250 --- [transfer-service] [or[transfers]-0] o.a.e.TrackingEventProcessor             : Released claim
+2026-12-07T10:05:38.116Z  INFO 50250 --- [transfer-service] [or[transfers]-0] o.a.e.TrackingEventProcessor             : Worker for segment Segment[0/0] stopped.
+2026-12-07T10:05:38.133Z  INFO 50250 --- [transfer-service] [ionShutdownHook] i.a.a.c.command.impl.CommandChannelImpl  : Deregistered handler for command 'ma.enset.transfer.common.CreateTransferCommand' in context 'default'
+2026-12-07T10:05:38.136Z  INFO 50250 --- [transfer-service] [ionShutdownHook] i.a.a.c.command.impl.CommandChannelImpl  : Deregistered handler for command 'ma.enset.transfer.common.ChangeTransferStatusCommand' in context 'default'
+2026-12-07T10:05:38.632Z  INFO 50250 --- [transfer-service] [ionShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-12-07T10:05:38.639Z  INFO 50250 --- [transfer-service] [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2026-12-07T10:05:38.785Z  INFO 50250 --- [transfer-service] [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.

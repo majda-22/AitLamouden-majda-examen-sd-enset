@@ -1,0 +1,13 @@
+
+> banking-poc-web@1.0.0 build
+> vite build
+
+vite v7.3.8 building client environment for production...
+transforming...
+✓ 25 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.66 kB │ gzip:  0.40 kB
+dist/assets/index-B-tErjhd.css   20.10 kB │ gzip:  5.54 kB
+dist/assets/index-NyOQ0TkR.js   255.40 kB │ gzip: 78.64 kB
+✓ built in 1.24s

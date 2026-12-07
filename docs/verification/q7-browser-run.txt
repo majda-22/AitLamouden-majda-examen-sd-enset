@@ -1,0 +1,13 @@
+Prêt : discovery
+Prêt : config
+Prêt : beneficiary
+Prêt : transfer
+Prêt : chat
+Prêt : gateway
+Traceback (most recent call last):
+  File "/home/majdaal/Downloads/mock-exam/output/.runtime/q7-run.py", line 95, in <module>
+    wait('http://127.0.0.1:15173');print('Prêt : interface React',flush=True)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/majdaal/Downloads/mock-exam/output/.runtime/q7-run.py", line 24, in wait
+    raise AssertionError('Service non prêt : '+url)
+AssertionError: Service non prêt : http://127.0.0.1:15173

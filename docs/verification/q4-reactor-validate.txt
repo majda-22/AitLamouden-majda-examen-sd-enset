@@ -1,0 +1,62 @@
+[INFO] Scanning for projects...
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Build Order:
+[INFO] 
+[INFO] Examen Systèmes Distribués Agentiques                              [pom]
+[INFO] beneficiary-service                                                [jar]
+[INFO] transfer-service                                                   [jar]
+[INFO] chat-bot-service                                                   [jar]
+[INFO] discovery-service                                                  [jar]
+[INFO] gateway-service                                                    [jar]
+[INFO] config-service                                                     [jar]
+[INFO] 
+[INFO] -------------------< ma.enset:examen-sd-agentiques >--------------------
+[INFO] Building Examen Systèmes Distribués Agentiques 1.0.0-SNAPSHOT      [1/7]
+[INFO]   from pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --------------------< ma.enset:beneficiary-service >--------------------
+[INFO] Building beneficiary-service 1.0.0-SNAPSHOT                        [2/7]
+[INFO]   from beneficiary-service/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] ---------------------< ma.enset:transfer-service >----------------------
+[INFO] Building transfer-service 1.0.0-SNAPSHOT                           [3/7]
+[INFO]   from transfer-service/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] ---------------------< ma.enset:chat-bot-service >----------------------
+[INFO] Building chat-bot-service 1.0.0-SNAPSHOT                           [4/7]
+[INFO]   from chat-bot-service/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] ---------------------< ma.enset:discovery-service >---------------------
+[INFO] Building discovery-service 1.0.0-SNAPSHOT                          [5/7]
+[INFO]   from discovery-service/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] ----------------------< ma.enset:gateway-service >----------------------
+[INFO] Building gateway-service 1.0.0-SNAPSHOT                            [6/7]
+[INFO]   from gateway-service/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] ----------------------< ma.enset:config-service >-----------------------
+[INFO] Building config-service 1.0.0-SNAPSHOT                             [7/7]
+[INFO]   from config-service/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Summary for Examen Systèmes Distribués Agentiques 1.0.0-SNAPSHOT:
+[INFO] 
+[INFO] Examen Systèmes Distribués Agentiques .............. SUCCESS [  0.004 s]
+[INFO] beneficiary-service ................................ SUCCESS [  0.048 s]
+[INFO] transfer-service ................................... SUCCESS [  0.001 s]
+[INFO] chat-bot-service ................................... SUCCESS [  0.001 s]
+[INFO] discovery-service .................................. SUCCESS [  0.001 s]
+[INFO] gateway-service .................................... SUCCESS [  0.001 s]
+[INFO] config-service ..................................... SUCCESS [  0.001 s]
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  0.936 s
+[INFO] Finished at: 2026-12-07T10:09:23Z
+[INFO] ------------------------------------------------------------------------

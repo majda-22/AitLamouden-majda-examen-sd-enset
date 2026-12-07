@@ -1,0 +1,33 @@
+\documentclass[tikz,border=5mm]{standalone}
+\usepackage{fontspec}
+\setmainfont{DejaVu Sans}
+\usetikzlibrary{arrows.meta}
+\definecolor{navy}{HTML}{334FA0}
+\definecolor{green}{HTML}{60A53E}
+\definecolor{orange}{HTML}{D86C35}
+\begin{document}
+\begin{tikzpicture}[font=\small,
+  box/.style={draw=navy,fill=navy!5,rounded corners,align=center,text width=5.6cm,minimum width=6cm,minimum height=1.2cm},
+  flow/.style={-{Stealth},thick,draw=navy},
+  label/.style={fill=white,font=\footnotesize,align=center,inner sep=2pt}]
+\node[font=\Large\bfseries,text=navy] at (7,16) {Bénéficiaires : de la commande à la lecture};
+\node[box] (post) at (3,14) {POST /api/beneficiaries/commands\\DTO validé · UUID généré};
+\node[box] (command) at (3,11.5) {CommandGateway\\CreateBeneficiaryCommand};
+\node[box,draw=orange,fill=orange!10] (aggregate) at (3,9) {BeneficiaryAggregate\\Validation métier + RIB simulé\\apply(BeneficiaryCreatedEvent)};
+\node[box,fill=navy,text=white] (eventstore) at (3,5.8) {Axon Server\\Événements persistants\\Source de vérité};
+\node[box] (projection) at (11,5.8) {BeneficiaryProjection\\@EventHandler · groupe beneficiaries};
+\node[box,draw=green,fill=green!10] (db) at (11,9) {H2 · BeneficiaryRepository\\Modèle de lecture indépendant};
+\node[box] (query) at (11,11.5) {QueryGateway → @QueryHandler\\All / ById};
+\node[box] (get) at (11,14) {GET /api/beneficiaries/queries\\GET /api/beneficiaries/queries/\{id\}};
+\draw[flow] (post) -- (command);
+\draw[flow] (command) -- (aggregate);
+\draw[flow] (aggregate) -- node[label]{événement accepté} (eventstore);
+\draw[flow,dashed] (eventstore) -- node[label,font=\scriptsize]{flux\\asynchrone} (projection);
+\draw[flow] (projection) -- node[label]{save / transaction} (db);
+\draw[flow] (db) -- node[label]{résultat} (query);
+\draw[flow] (query) -- node[label]{réponse JSON} (get);
+\node[text=orange!80!black,align=center] at (7,3.6) {RIB refusé ou données invalides : HTTP 400, aucun événement émis.};
+\node[align=center,text=navy,font=\footnotesize] at (7,2.2) {Event Sourcing : l’état de l’agrégat est reconstruit par @EventSourcingHandler.\\
+Une nouvelle base de lecture et de nouveaux jetons permettent le rejeu des événements conservés.};
+\end{tikzpicture}
+\end{document}
