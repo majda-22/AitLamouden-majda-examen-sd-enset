@@ -1,0 +1,49 @@
+\documentclass[tikz,border=5mm]{standalone}
+\usepackage{fontspec}
+\setmainfont{DejaVu Sans}
+\usetikzlibrary{arrows.meta,shapes.geometric,shapes.symbols}
+\definecolor{navy}{HTML}{334FA0}
+\definecolor{green}{HTML}{60A53E}
+\definecolor{orange}{HTML}{D86C35}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,
+  box/.style={draw=navy,rounded corners,fill=navy!5,align=center,minimum height=1cm},
+  tech/.style={box,fill=green!15,draw=green!70!black},
+  business/.style={box,fill=orange!10,draw=orange,minimum width=7cm,minimum height=2.2cm},
+  flow/.style={-{Stealth},thick,draw=orange!85!black},
+  mcp/.style={-{Stealth},thick,dashed,draw=navy},
+  infra/.style={-{Stealth},dashed,draw=green!60!black},
+  label/.style={fill=white,inner sep=2pt,font=\footnotesize,align=center}]
+\node[font=\Large\bfseries,text=navy] at (10,19) {Architecture technique cible du POC};
+\node[box,minimum width=6cm] (ui) at (10,17.3) {Interface web React\\Navigateur Web / mobile · 5173};
+\node[tech,minimum width=6cm] (gateway) at (10,14.7) {gateway-service · 8888\\Spring Cloud Gateway réactive (WebFlux)};
+\node[tech,minimum width=4.2cm] (discovery) at (2,17.3) {discovery-service · 8761\\Eureka Server};
+\node[tech,minimum width=4.2cm] (config) at (18,17.3) {config-service · 9999\\Spring Cloud Config · fichiers locaux};
+\node[box,minimum width=6cm] (chat) at (10,11.9) {chat-bot-service · 8083\\Assistant IA · client MCP};
+\node[box,minimum width=4.2cm] (llm) at (18,11.9) {Fournisseur de modèle IA\\Paramètres externes / secrets};
+\node[business] (ben) at (5,8.6) {\textbf{beneficiary-service · 8081}\\Commandes → agrégat → événements\\Projections → lectures / serveur MCP};
+\node[business] (transfer) at (15,8.6) {\textbf{transfer-service · 8082}\\Commandes → agrégat → événements\\Projections → lectures / serveur MCP};
+\node[box,shape=cylinder,shape border rotate=90,aspect=.25,minimum width=3.6cm,minimum height=1.3cm] (bendb) at (3,5.1) {H2 bénéficiaires\\Modèle de lecture};
+\node[box,shape=cylinder,shape border rotate=90,aspect=.25,minimum width=3.6cm,minimum height=1.3cm] (transferdb) at (17,5.1) {H2 virements\\Modèle de lecture};
+\node[box,fill=navy,text=white,minimum width=9cm,minimum height=1.4cm] (axon) at (10,2.5) {\textbf{Axon Server}\\Bus de messages + Event Store persistant\\8124 : gRPC · 8024 : administration};
+
+\draw[flow] (ui) -- node[label]{HTTP / JSON} (gateway);
+\draw[infra] (gateway.north west) -- node[label,pos=.55]{découverte} (discovery.south east);
+\draw[infra] (config.south west) -- node[label,pos=.55]{configuration} (gateway.north east);
+\draw[flow] (gateway) -- node[label]{HTTP / chat} (chat);
+\draw[flow] (gateway.west) -- (.0,14.7) -- (0,10.4) -- (3,10.4) -- node[label,pos=.5]{HTTP / JSON} (3,9.7);
+\draw[flow] (gateway.east) -- (21,14.7) -- (21,10.4) -- (17,10.4) -- node[label,pos=.5]{HTTP / JSON} (17,9.7);
+\draw[flow,<->] (chat) -- node[label]{API du modèle} (llm);
+\draw[mcp] (chat.south west) -- node[label,pos=.4]{MCP · lecture seule} (ben.north east);
+\draw[mcp] (chat.south east) -- node[label,pos=.4]{MCP · lecture seule} (transfer.north west);
+\draw[flow,<->] (ben.south west) -- (bendb.north);
+\draw[flow,<->] (transfer.south east) -- (transferdb.north);
+\draw[flow,->] (5.8,7.5) -- node[label,pos=.75]{commandes / événements} (7,3.2);
+\draw[flow,->] (14.2,7.5) -- node[label,pos=.75]{commandes / événements} (13,3.2);
+\draw[mcp] (8.2,3.2) -- node[label,pos=.7]{événements vers\\projections} (7.5,7.5);
+\draw[mcp] (11.8,3.2) -- node[label,pos=.7]{événements vers\\projections} (12.5,7.5);
+\node[align=center,font=\footnotesize,text=navy] at (10,.4) {Tous les services applicatifs utilisent Config et s’enregistrent dans Eureka.\\
+Les commandes valident les règles ; les projections H2 sont reconstruites depuis l’Event Store.\\
+Architecture proposée : composants non encore déployés. Les flèches MCP représentent les appels de lecture.};
+\end{tikzpicture}
+\end{document}

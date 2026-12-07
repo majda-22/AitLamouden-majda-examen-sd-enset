@@ -51,12 +51,12 @@
 \end{tabular}
 \vfill
 \fcolorbox{navy}{navy!5}{\parbox{0.93\linewidth}{
-\textbf{Livraison intermédiaire — Question 1}\\[2mm]
-Socle Maven validé. Formalités externes à compléter.\\
-Les captures de preuve restent à fournir manuellement.}}\par
+\textbf{Livraison intermédiaire — Questions 1 et 2}\\[2mm]
+Socle Maven validé et conception documentée.\\
+Capture Maven fournie ; formalités externes à compléter.}}\par
 \vspace{10mm}
 {\small Spring Boot · Spring Cloud · Axon Framework / Server\\
-Technologies prévues par le sujet ; services à développer aux étapes suivantes.}
+Services à développer aux étapes suivantes ; interface React retenue pour le POC.}
 \end{titlepage}
 
 \section*{1. Préparation et consignes à respecter}
@@ -85,12 +85,42 @@ Cette vérification contrôle les POM et le réacteur. Elle ne constitue ni une 
 Dépôt GitHub & \href{https://github.com/majda-22/AitLamouden-majda-examen-sd-enset}{AitLamouden-majda-examen-sd-enset} existe ;\\
 \end{tabularx}}
 
+\subsection*{Vérification du commit}
+Le commit local \texttt{be19bde} contient les livrables de la question 1. La capture Maven fournie montre le succès du parent et des six modules ; elle est intégrée à la fin de ce rapport.
+
 \subsection*{Suite du travail, sur accord explicite}
-Q2 Architecture et UML → Q3 Bénéficiaires → Q4 Virements → Q5 MCP → Q6 Services techniques → Q7 Interface web → Q8 DevOps → Q9 Sécurité.
+Q3 Bénéficiaires → Q4 Virements → Q5 MCP → Q6 Services techniques → Q7 Interface web → Q8 DevOps → Q9 Sécurité.
+
+\newpage
+\section*{2. Architecture technique du projet}
+\textbf{Conception cible.} React pour l’interface, Spring Boot / Axon pour les services métier, Eureka pour la découverte et H2 pour chaque base de lecture. Les composants ne sont pas encore déployés.
+
+\begin{center}
+\includegraphics[width=\linewidth,height=155mm,keepaspectratio]{docs/diagrams/q2-architecture.pdf}
+\end{center}
+{\small\textbf{CQRS / Event Sourcing.} Les commandes passent par \texttt{CommandGateway} et les agrégats. Axon Server conserve les événements ; les projections alimentent les vues H2. Les lectures passent par \texttt{QueryGateway}. La projection asynchrone implique une cohérence éventuelle.}
+
+{\small\textbf{Assistant.} Le chatbot consulte uniquement les lectures métier par MCP. Il appelle un fournisseur de modèle IA configuré extérieurement. Le RIB et le solde seront contrôlés par des méthodes privées simulées.}
+
+{\small\textbf{Infrastructure.} La passerelle est réactive. Config distribue des fichiers locaux pour le POC et les services applicatifs s’enregistrent dans Eureka. Ports prévus indiqués sur le diagramme.}
+
+{\footnotesize Source éditable : \texttt{docs/diagrams/q2-architecture.tex}.}
+
+\newpage
+\section*{2. Diagramme de classes global}
+\begin{center}
+\includegraphics[width=\linewidth,height=172mm,keepaspectratio]{docs/diagrams/q2-classes.pdf}
+\end{center}
+{\small Un bénéficiaire peut recevoir zéro à plusieurs virements ; un virement cible un bénéficiaire par \texttt{beneficiaryId}. Cette référence est logique, sans clé étrangère ni association JPA entre bases. Les montants utilisent \texttt{BigDecimal}, en DH.}
+
+{\small\textbf{Règles prévues.} RIB valide ; montant strictement supérieur à 100 DH ; solde simulé suffisant. Statut initial \texttt{PENDING}, puis \texttt{EXECUTED}, \texttt{REJECTED} ou \texttt{CANCELED}, états terminaux proposés. Les transitions seront implémentées et testées en question 4.}
+
+{\footnotesize Les flèches entre agrégats et vues représentent les projections d’événements, pas une relation persistante. Événements : \texttt{BeneficiaryCreatedEvent}, \texttt{TransferCreatedEvent}, \texttt{TransferStatusChangedEvent} (abrégé dans le schéma).\\
+Source éditable : \texttt{docs/diagrams/q2-classes.tex}.}
 
 
 \newpage
-\section*{Preuves à compléter manuellement}
-\evidence{1 · Validation du projet Maven}{q1-maven-validation.png}{Afficher la commande, les sept statuts SUCCESS et BUILD SUCCESS dans le terminal. Cette preuve porte uniquement sur la validation Maven.}
+\section*{Preuve fournie et captures complémentaires}
+\evidence{Q1 · Validation du projet Maven — capture fournie}{q1-maven-validation.png}{La capture fournie montre les sept statuts SUCCESS et BUILD SUCCESS. Cette preuve porte uniquement sur la validation Maven.}
 
 \end{document}

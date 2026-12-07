@@ -5,3 +5,6 @@
 docs/report/*.aux
 docs/report/*.log
 docs/report/*.out
+docs/diagrams/*.aux
+docs/diagrams/*.log
+docs/diagrams/*.out

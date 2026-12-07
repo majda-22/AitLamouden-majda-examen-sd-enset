@@ -1,6 +1,6 @@
-# Guide manuel des captures — Question 1
+# Guide manuel des captures — Questions 1 et 2
 
-Aucune capture n’a été réalisée par l’assistant. Les trois emplacements du rapport attendent vos images réelles.
+Aucune capture n’a été réalisée par l’assistant. Votre capture `q1-maven-validation.png` a été fournie, vérifiée et intégrée. Les autres emplacements attendent vos images réelles. Les diagrammes générés sont des livrables de conception, distincts des captures manuelles.
 
 ## 1. Validation Maven
 
@@ -64,3 +64,34 @@ Aucune capture n’a été réalisée par l’assistant. Les trois emplacements 
 4. Toutes les 15 minutes de travail, inspecter `git status` et `git diff`, sélectionner uniquement les changements voulus puis effectuer votre commit manuellement. Le dépôt contient des suppressions antérieures : les examiner avant toute sélection globale.
 5. Message proposé pour cette étape : `chore(q1): préparer les six modules Maven et le rapport initial`.
 6. Après ajout des preuves et publication finale du code, déposer le code source et le PDF dans Classroom. Aucun dépôt Classroom n’a été effectué par l’assistant.
+
+## Question 2 — Consultation des diagrammes (captures facultatives)
+
+Les deux diagrammes sont déjà intégrés directement au PDF ; aucune capture de test de service n’est requise pour cette question de conception. Ces captures facultatives servent uniquement à illustrer votre consultation des livrables.
+
+### Architecture technique
+
+1. Ouvrir le gestionnaire de fichiers et naviguer vers `output/docs/diagrams/`.
+2. Ouvrir `q2-architecture.pdf` dans votre lecteur PDF habituel. Aucune commande n’est nécessaire.
+3. Ajuster la page entière ou le zoom pour rendre lisibles le frontend, la passerelle, les trois services fonctionnels, Eureka, Config, les bases H2, Axon Server et les flèches MCP.
+4. Lorsque le diagramme est entièrement affiché, utiliser manuellement l’outil de capture du système. Ce visuel documente la conception, sans prouver un déploiement.
+5. Enregistrer au format PNG : `output/docs/screenshots/q2-architecture-consultation.png`.
+6. Dans `output/README.md`, décommenter l’image correspondante :
+
+   ```markdown
+   ![Consultation de l’architecture technique](docs/screenshots/q2-architecture-consultation.png)
+   ```
+
+### Diagramme de classes global
+
+1. Dans le même dossier, ouvrir `q2-classes.pdf` avec le lecteur PDF.
+2. Ajuster le zoom pour voir les deux agrégats, les attributs de `Beneficiary` et `Transfer`, les trois énumérations et la référence par identifiant. Aucune commande n’est nécessaire.
+3. Attendre que les textes soient nets ; effectuer votre capture manuellement. Aucun serveur ne doit être démarré.
+4. Enregistrer : `output/docs/screenshots/q2-classes-consultation.png`.
+5. Dans `output/README.md`, décommenter :
+
+   ```markdown
+   ![Consultation du diagramme de classes](docs/screenshots/q2-classes-consultation.png)
+   ```
+
+Pour intégrer ces captures au rapport, relancer la commande XeLaTeX indiquée plus haut. Les emplacements facultatifs sont remplacés automatiquement lorsque les fichiers existent. Message de commit proposé : `docs(q2): ajouter l’architecture technique et le diagramme de classes global`.
